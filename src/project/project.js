@@ -62,7 +62,13 @@ export function render(el, id) {
       if (dead) return;
       stop = mount(root);
     })
-    .catch(() => {});
+    .catch(() => {
+      if (dead) return;
+      const p = document.createElement("p");
+      p.className = "sk-fallback";
+      p.textContent = "This sketch failed to load. The note below still explains it — try refreshing.";
+      root.replaceChildren(p);
+    });
   return () => {
     dead = true;
     if (stop) stop();

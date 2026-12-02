@@ -141,8 +141,8 @@ export class Additive {
     await this.ready;
     this.sync(scene, "set");
     this.on = true;
-    if (!scene.paused) this.ctx.resume();
     scene.setClock(this.ctx);
+    this.setPaused(scene.paused);
     const t = this.ctx.currentTime;
     this.master.gain.cancelScheduledValues(t);
     this.master.gain.setTargetAtTime(1, t, 0.03);
@@ -153,12 +153,25 @@ export class Additive {
     if (!this.on) return;
     this.on = false;
     scene.setClock(null);
-    const t = this.ctx.currentTime;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
     this.master.gain.cancelScheduledValues(t);
     this.master.gain.setTargetAtTime(0, t, 0.015);
     setTimeout(() => {
-      if (!this.on && this.ctx.state === "running") this.ctx.suspend();
+      if (!this.on && ctx.state === "running") ctx.suspend();
     }, 150);
+  }
+
+  dispose() {
+    if (!this.ctx) return;
+    const ctx = this.ctx;
+    this.ctx = null;
+    this.node = null;
+    this.ready = null;
+    this.on = false;
+    try {
+      ctx.close();
+    } catch {}
   }
 
   setPaused(p) {

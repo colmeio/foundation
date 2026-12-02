@@ -317,7 +317,8 @@ export function mount(root) {
     }
     const d = parseInt(e.key, 10);
     const cat = catalog();
-    if (d >= 1 && d <= cat.length) load(cat[d - 1]);
+    const next = d >= 1 && d <= cat.length ? cat[d - 1] : null;
+    if (next && !next.disabled) load(next);
   };
   window.addEventListener("keydown", onKey);
 
@@ -338,6 +339,7 @@ export function mount(root) {
     stopRamp();
     window.removeEventListener("keydown", onKey);
     if (audio.on) audio.disable(scene);
+    audio.dispose();
     scene.destroy();
     root.innerHTML = "";
   };

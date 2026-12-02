@@ -23,7 +23,7 @@ export const sketches = [
       sound:
         "Turn sound on and the drawing becomes a chord. Every circle in the chain is one oscillator: the pen's horizontal motion feeds your left ear, its vertical motion your right, and the tempo slider sets the pitch — a faster pen is a higher tone. What you hear is literally the same sum of circles, played through air instead of ink. It starts only when you press the button, and the button turns it off again.",
       play:
-        "Draw on the canvas and the machine rebuilds your line from circles. Open strokes are retraced backwards so they close without a seam. The side bar tunes the machine: circles trades fidelity for abstraction, tempo sets the pace, target dots show the samples. Keyboard: space pauses, s toggles sound, 1–6 load lines.",
+        "Draw on the canvas and the machine rebuilds your line from circles. Open strokes are retraced backwards so they close without a seam. The side bar tunes the machine: circles trades fidelity for abstraction, tempo sets the pace, target dots show the samples. Keyboard: space pauses, s toggles sound, number keys load lines — 1–5 are the presets, 6 becomes your line once you have drawn one.",
     },
   },
   {
