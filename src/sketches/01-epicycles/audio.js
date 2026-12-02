@@ -139,6 +139,7 @@ export class Additive {
       });
     }
     await this.ready;
+    if (!this.ctx) return false;
     this.sync(scene, "set");
     this.on = true;
     scene.setClock(this.ctx);
@@ -167,6 +168,7 @@ export class Additive {
     const ctx = this.ctx;
     this.ctx = null;
     this.node = null;
+    this.master = null;
     this.ready = null;
     this.on = false;
     try {
