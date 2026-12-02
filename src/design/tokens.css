@@ -1,0 +1,95 @@
+:root {
+  --paper: #faf9f5;
+  --paper-raised: #ffffff;
+  --paper-dim: #f1efe7;
+  --hairline: #e7e4da;
+  --ink: #191710;
+  --ink-soft: #55524a;
+  --ink-faint: #6f6c63;
+
+  --ember: #e8590c;
+  --ember-ink: #8f2c04;
+  --ember-soft: #ffe7d1;
+  --tide: #0e8aa0;
+  --tide-ink: #0b5563;
+  --tide-soft: #d7eef2;
+  --moss: #3d9750;
+  --moss-ink: #2b5f31;
+  --moss-soft: #dff0e2;
+  --nebula: #845ef7;
+  --nebula-ink: #4b3f9e;
+  --nebula-soft: #e8e3ff;
+
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --t-fast: 180ms;
+  --t-med: 480ms;
+  --t-slow: 1100ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.33, 0, 0.2, 1);
+  --stagger: 80ms;
+
+  --r-s: 8px;
+  --r-m: 14px;
+  --shadow: 0 1px 2px rgb(25 23 16 / 0.05), 0 18px 40px -18px rgb(25 23 16 / 0.22);
+}
+
+[data-accent="ember"] {
+  --accent: var(--ember);
+  --accent-ink: var(--ember-ink);
+  --accent-soft: var(--ember-soft);
+}
+
+[data-accent="tide"] {
+  --accent: var(--tide);
+  --accent-ink: var(--tide-ink);
+  --accent-soft: var(--tide-soft);
+}
+
+[data-accent="moss"] {
+  --accent: var(--moss);
+  --accent-ink: var(--moss-ink);
+  --accent-soft: var(--moss-soft);
+}
+
+[data-accent="nebula"] {
+  --accent: var(--nebula);
+  --accent-ink: var(--nebula-ink);
+  --accent-soft: var(--nebula-soft);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
