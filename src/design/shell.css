@@ -92,6 +92,9 @@
 }
 
 .app-footer a {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 0;
   color: var(--ink-soft);
   transition: color var(--t-fast) var(--ease-soft);
 }
@@ -178,6 +181,9 @@
 }
 
 .text-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 0;
   color: var(--ink);
   font-weight: 650;
   text-decoration: underline;

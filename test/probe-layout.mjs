@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 
-const exe = "/root/.cache/ms-playwright/chromium-1255/chrome-linux-arm64/chrome";
+const exe = process.env.PROBE_CHROME || "/root/.cache/ms-playwright/chromium-1255/chrome-linux-arm64/chrome";
 const base = process.env.PROBE_BASE || "http://localhost:4173/";
 const outDir = process.env.PROBE_SHOTS || "/root/foundation-ops/shots";
 const widths = process.argv[2] ? process.argv[2].split(",").map(Number) : [390, 320, 1440];

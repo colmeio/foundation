@@ -17,7 +17,7 @@ const views = {
 
 const titles = {
   gallery: "Foundation",
-  project: "Sketch",
+  project: "Sketch — Foundation",
   docs: "Docs — Foundation",
   now: "Now — Foundation",
 };
@@ -84,9 +84,6 @@ function render() {
   view.dataset.view = route.name;
   cleanup = views[route.name](view, route.param) || null;
   document.title = titles[route.name];
-  if (route.name === "project") {
-    document.title = "Sketch — Foundation";
-  }
   for (const link of document.querySelectorAll(".app-nav a")) {
     if (link.dataset.nav === route.name) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");

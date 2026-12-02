@@ -27,7 +27,7 @@ export const sketches = [
     status: "live",
     shot: shot02,
     shotW: 1200,
-    shotH: 823,
+    shotH: 822,
     mount: null,
   },
   {
@@ -40,7 +40,7 @@ export const sketches = [
     status: "live",
     shot: shot03,
     shotW: 1200,
-    shotH: 823,
+    shotH: 822,
     mount: null,
   },
   {
