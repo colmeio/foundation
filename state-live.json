@@ -1,27 +1,27 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796219117,
- "phase": "1-scaffold",
+ "ts": 1796226645,
+ "phase": "2-reskins",
  "current": {
-  "id": "P1",
-  "item": "scaffold: app shell + gallery + first deploy"
+  "id": "P2.1",
+  "item": "reskin 01-epicycles (sound stays, D-P1)"
  },
  "last_tick": {
-  "ts": 1796219117,
+  "ts": 1796226645,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "13:44Z tick: OP1 pages GET 404 (owner enablement still pending, no flag), heartbeat+state refreshed; creator 14Z owns P2.1"
+  "summary": "OP1 recovered: owner enabled Pages, dispatch run 46919140595 green, SITE LIVE (P1 done); P2.1 PR#4 open (creator)"
  },
- "heartbeat": 1796219097,
+ "heartbeat": 1796226700,
  "queue": [
   {
    "id": "P1",
-   "status": "in_progress"
+   "status": "done"
   },
   {
    "id": "P2.1",
-   "status": "queued"
+   "status": "in_progress"
   },
   {
    "id": "P2.2",
