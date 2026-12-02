@@ -29,6 +29,10 @@ jobs:
         with:
           path: dist
 
+      - uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
   deploy:
     needs: build
     uses: colmeio/.github/.github/workflows/deploy-pages.yml@v1
