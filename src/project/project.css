@@ -1,0 +1,81 @@
+.project {
+  max-width: 860px;
+  padding: 16px 0 24px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 2px;
+  margin: 20px 0 6px;
+  color: var(--ink-faint);
+  font-size: 14px;
+  font-weight: 650;
+  transition: color var(--t-fast) var(--ease-soft);
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.back svg {
+  width: 15px;
+  height: 15px;
+}
+
+.project-head {
+  padding: 18px 0 26px;
+}
+
+.project-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.6vw, 58px);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.022em;
+  margin: 8px 0 14px;
+}
+
+.project-pitch {
+  color: var(--ink-soft);
+  font-size: clamp(16.5px, 1.6vw, 19px);
+  max-width: 54ch;
+  margin: 0;
+}
+
+.project-shot {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-m);
+  overflow: hidden;
+  background: var(--paper-dim);
+}
+
+.project-shot img {
+  width: 100%;
+}
+
+.project-note {
+  max-width: 640px;
+  margin: 36px 0 0;
+  padding: 6px 0 6px 22px;
+  border-left: 2px solid var(--accent);
+}
+
+.project-note h2 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 640;
+  letter-spacing: -0.005em;
+  margin: 18px 0 8px;
+}
+
+.project-note h2:first-child {
+  margin-top: 4px;
+}
+
+.project-note p {
+  color: var(--ink-soft);
+  margin: 0;
+}

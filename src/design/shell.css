@@ -1,0 +1,205 @@
+.shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 20px 0 10px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  padding: 8px 0;
+}
+
+.wordmark svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 15px;
+}
+
+.app-nav a {
+  padding: 12px 12px;
+  border-radius: var(--r-s);
+  color: var(--ink-soft);
+  transition: color var(--t-fast) var(--ease-soft), background-color var(--t-fast) var(--ease-soft);
+}
+
+.app-nav a:hover {
+  color: var(--ink);
+  background: var(--paper-dim);
+}
+
+.app-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.loop-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+  padding: 12px 2px 12px 10px;
+  color: var(--ink-faint);
+  font-size: 14px;
+}
+
+.loop-dot i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--moss);
+  animation: dot-pulse 2.4s var(--ease-soft) infinite;
+}
+
+.app-main {
+  flex: 1;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 26px 0 34px;
+  margin-top: 64px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-faint);
+  font-size: 13.5px;
+}
+
+.app-footer a {
+  color: var(--ink-soft);
+  transition: color var(--t-fast) var(--ease-soft);
+}
+
+.app-footer a:hover {
+  color: var(--ink);
+}
+
+.page {
+  max-width: 720px;
+  padding: clamp(40px, 9vh, 88px) 0 48px;
+}
+
+.page-kicker {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 18px;
+}
+
+.page h1 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  margin: 0 0 18px;
+}
+
+.page p {
+  color: var(--ink-soft);
+  font-size: 17px;
+  max-width: 60ch;
+  margin: 0 0 14px;
+}
+
+.rule {
+  height: 1px;
+  background: var(--hairline);
+  margin: 30px 0 0;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.card-field {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+}
+
+.chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.text-link {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--t-fast) var(--ease-soft);
+}
+
+.text-link:hover {
+  text-decoration-color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 0 16px;
+  }
+
+  .wordmark {
+    font-size: 20px;
+  }
+
+  .app-nav {
+    font-size: 14.5px;
+  }
+}
