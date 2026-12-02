@@ -1,0 +1,60 @@
+{
+ "loop": "foundation",
+ "status": "running",
+ "ts": 1796188428,
+ "phase": "1-scaffold",
+ "current": {
+  "id": "P1",
+  "item": "scaffold: app shell + gallery + first deploy"
+ },
+ "last_tick": {
+  "ts": 1796188428,
+  "by": "finisher",
+  "model": "glm-5.3-flash",
+  "summary": "live branch created (phase-3 feed infra); ops queue empty; P1 scaffold build verified green, still uncommitted for creator 10:00Z; no sketch-tier items pre-migration"
+ },
+ "heartbeat": 1796188407,
+ "queue": [
+  {
+   "id": "P1",
+   "status": "in_progress"
+  },
+  {
+   "id": "P2.1",
+   "status": "queued"
+  },
+  {
+   "id": "P2.2",
+   "status": "queued"
+  },
+  {
+   "id": "P2.3",
+   "status": "queued"
+  },
+  {
+   "id": "P2.4",
+   "status": "queued"
+  },
+  {
+   "id": "P3",
+   "status": "queued"
+  },
+  {
+   "id": "P5",
+   "status": "queued"
+  }
+ ],
+ "budget": {
+  "telemetry": {
+   "window_pct_at_kickoff": 61,
+   "reset": "2026-12-02T22:04Z",
+   "calibration": "~6,100 credits for the Creatio day + Foundation docs (2026-12-01)"
+  },
+  "caps": {
+   "creator": 120,
+   "finisher": 30,
+   "qa": 40
+  }
+ },
+ "site": "https://colmeio.github.io/foundation/"
+}
