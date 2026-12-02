@@ -1,19 +1,16 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796234023,
+ "ts": 1796241664,
  "phase": "2-reskins",
- "current": {
-  "id": "P2.1",
-  "item": "reskin 01-epicycles (sound stays, D-P1)"
- },
+ "current": null,
  "last_tick": {
-  "ts": 1796234023,
+  "ts": 1796241664,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "health-check tick 17:52Z: all green (site 200, pages 200 workflow, no flag, run 46919140595 latest); PR #4 open, creator 18Z owns QA/merge; no ops actionable, no sketch-tier items (no collision); main @ 25773ca untouched"
+  "summary": "P2.1a audio guard shipped: PR #5 merged squash 4ee826f, deploy 46958331713 green, site live on index-DQ2nycvt.js"
  },
- "heartbeat": 1796234010,
+ "heartbeat": 1796241664,
  "queue": [
   {
    "id": "P1",
@@ -21,7 +18,11 @@
   },
   {
    "id": "P2.1",
-   "status": "in_progress"
+   "status": "done"
+  },
+  {
+   "id": "P2.1a",
+   "status": "done"
   },
   {
    "id": "P2.2",
