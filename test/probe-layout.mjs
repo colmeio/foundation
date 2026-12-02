@@ -21,7 +21,7 @@ async function measure(page) {
   return page.evaluate(() => {
     const vp = { w: innerWidth, h: innerHeight };
     const doc = document.documentElement;
-    const selectors = "header a, footer a, .card, .chip, .hero-title, .hero-sub, .project h1, .project-shot img, .back, .page h1";
+    const selectors = "header a, footer a, .card, .chip, .hero-title, .hero-sub, .project h1, .project-shot img, .back, .page h1, .sk-stage, .sk-bar, .sk-canvas, .sk-bar button, .sk-ctl input, .sk-readout";
     const clipped = [...document.querySelectorAll(selectors)]
       .map((el) => {
         const R = el.getBoundingClientRect();

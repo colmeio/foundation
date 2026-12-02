@@ -44,6 +44,10 @@
   margin: 0;
 }
 
+.project.interactive {
+  max-width: 1064px;
+}
+
 .project-shot {
   margin: 0;
   border: 1px solid var(--hairline);
@@ -54,6 +58,14 @@
 
 .project-shot img {
   width: 100%;
+}
+
+.sk-fallback {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-m);
+  color: var(--ink-soft);
 }
 
 .project-note {
