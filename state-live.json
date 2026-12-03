@@ -1,16 +1,16 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796263835,
+ "ts": 1796271494,
  "phase": "2-reskins",
  "current": null,
  "last_tick": {
-  "ts": 1796263835,
+  "ts": 1796271494,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "02Z mechanical: health all green (pages workflow, site 200, run 46958331713, no flag); 22Z creator no-trace (presumed rate-limit tail); ops empty, no sketch item (P2.2 = in-flight creator); state+usage updated"
+  "summary": "04Z mechanical: health all green; creator no-show 22Z+02Z on fresh window -> ESCALATED to user; watchdog hardened with creator_last_seen guard; no sketch-tier (scope)"
  },
- "heartbeat": 1796263831,
+ "heartbeat": 1796271363,
  "queue": [
   {
    "id": "P1",
