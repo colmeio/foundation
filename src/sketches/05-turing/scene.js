@@ -64,7 +64,6 @@ export class Scene {
     this.g = canvas.getContext("2d");
     this.k = palette();
     this.lut = buildLut(this.k);
-    this.gh = gh;
     this.w = 0;
     this.h = 0;
     this.dpr = 0;
@@ -129,7 +128,7 @@ export class Scene {
     this.bctx.putImageData(this.img, 0, 0);
   }
 
-  render(world, params) {
+  render(params) {
     const g = this.g;
     const { w, h } = this;
     g.fillStyle = `rgb(${this.k.paper})`;

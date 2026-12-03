@@ -86,7 +86,7 @@ export function mount(root) {
     last = ts;
     if (!params.paused) step(world, stepsFor());
     scene.raster(world);
-    scene.render(world, params);
+    scene.render(params);
     if (ts - lastHud > 250) {
       lastHud = ts;
       hud();
