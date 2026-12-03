@@ -19,6 +19,9 @@
   --nebula: #845ef7;
   --nebula-ink: #4b3f9e;
   --nebula-soft: #e8e3ff;
+  --coral: #d6456b;
+  --coral-ink: #8c2440;
+  --coral-soft: #ffe4ea;
 
   --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -57,6 +60,12 @@
   --accent: var(--nebula);
   --accent-ink: var(--nebula-ink);
   --accent-soft: var(--nebula-soft);
+}
+
+[data-accent="coral"] {
+  --accent: var(--coral);
+  --accent-ink: var(--coral-ink);
+  --accent-soft: var(--coral-soft);
 }
 
 * {
