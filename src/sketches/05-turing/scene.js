@@ -1,12 +1,7 @@
 import { GRID_W, V_FULL } from "./engine.js";
 
 function cssRgb(name, fallback) {
-  let v = "";
-  try {
-    v = getComputedStyle(document.documentElement).getPropertyValue(name);
-  } catch {
-    v = "";
-  }
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name);
   const m = /^#([0-9a-f]{6})$/i.exec(String(v).trim());
   if (!m) return fallback;
   const n = parseInt(m[1], 16);

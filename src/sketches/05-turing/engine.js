@@ -1,6 +1,6 @@
 export const GRID_W = 192;
-export const DU = 1.0;
-export const DV = 0.5;
+const DU = 1.0;
+const DV = 0.5;
 export const STEPS_BASE = 8;
 export const V_FULL = 0.42;
 
@@ -27,7 +27,7 @@ export function gridH(w, h) {
   return Math.min(260, Math.max(96, Math.round((GRID_W * h) / w)));
 }
 
-export function presetById(id) {
+function presetById(id) {
   return PRESETS.find((p) => p.id === id) || PRESETS[0];
 }
 
