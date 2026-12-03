@@ -25,11 +25,9 @@ export function derive(state, live) {
     updatedMin: state.ts ? Math.round(ageSeconds(state.ts) / 60) : 0,
     by: last.by || "",
     model: last.model || "",
-    tickAt: last.ts || 0,
     summary: last.summary || "",
     queue: Array.isArray(state.queue) ? state.queue : [],
     budget: state.budget || null,
-    site: state.site || "",
   };
 }
 

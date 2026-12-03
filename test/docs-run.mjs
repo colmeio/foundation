@@ -30,7 +30,6 @@ ok(
 ok(intro.includes('<blockquote class="doc-quote">This is a long read'), "intro blockquote missing");
 ok((intro.match(/<p>/g) || []).length >= 2, "intro paragraphs missing");
 
-const sectionHtml = sections.map((s) => `<section class="doc-section" id="${s.id}">`).join("");
 for (const t of toc) {
   ok(html.includes(`<section class="doc-section" id="${t.id}">`), "section missing: " + t.id);
 }
@@ -41,7 +40,7 @@ ok((html.match(/<figcaption>/g) || []).length === 4, "figcaption count != 4");
 ok((html.match(/<svg /g) || []).length === 4, "svg count != 4");
 ok((html.match(/<div class="doc-table-wrap">/g) || []).length === 2, "table count != 2");
 ok((html.match(/<ul class="doc-list">/g) || []).length >= 4, "ul count < 4");
-ok((html.match(/<ol class="doc-list doc-ol">/g) || []).length === 1, "ol count != 1");
+ok((html.match(/<ol class="doc-list">/g) || []).length === 1, "ol count != 1");
 ok((html.match(/<blockquote class="doc-quote">/g) || []).length === 1, "blockquote count != 1");
 
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
@@ -50,7 +49,7 @@ ok(new Set(ids).size === ids.length, "duplicate ids across inlined svgs: " + ids
 ok(!html.includes("**"), "raw bold markers left");
 ok(!html.includes("]("), "raw link markers left");
 ok(!html.includes("```"), "raw code fence left");
-ok(!/<[a-z]*pre class="doc-pre"/.test(html), "unexpected code fence rendered");
+ok(!html.includes("<pre"), "unexpected code fence rendered");
 ok(!html.includes("subgraph"), "mermaid source leaked into html");
 ok(!html.includes("flowchart"), "mermaid source leaked into html");
 ok(!/^#{1,2} /m.test(html), "raw heading markers left");

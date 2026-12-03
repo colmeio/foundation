@@ -168,7 +168,7 @@ for (const W of widths) {
     return {
       status: document.querySelector(".now-status")?.textContent?.trim() || "",
       feed: document.querySelector(".now-feed")?.textContent?.trim() || "",
-      beat: document.querySelector(".now-beat")?.textContent?.trim() || "",
+      beat: document.querySelector(".now-strip")?.textContent?.replace(/\s+/g, " ") || "",
       phase: document.querySelector(".now-big")?.textContent || "",
       queue: document.querySelectorAll(".now-queue li").length,
       summary: document.querySelector(".now-summary")?.textContent || "",

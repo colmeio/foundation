@@ -22,7 +22,7 @@ function stripHtml(v) {
   const word = loopWord(v);
   return `
     <span class="now-status" data-state="${word}"><i aria-hidden="true"></i>${word}</span>
-    <span class="now-beat">heartbeat ${ago(v.heartbeatMin)}</span>
+    <span>heartbeat ${ago(v.heartbeatMin)}</span>
     <span class="now-feed" data-live="${v.live}">${v.live ? "live feed" : "snapshot — as of last deploy"}</span>
     <span class="now-day">${esc(day(v.ts))}</span>`;
 }
@@ -47,7 +47,7 @@ function gridHtml(v) {
         ${v.queue
           .map(
             (q) =>
-              `<li data-status="${esc(q.status)}"><span class="now-qid">${esc(q.id)}</span><span class="now-qchip">${esc(q.status)}</span></li>`
+              `<li data-status="${esc(q.status)}"><span>${esc(q.id)}</span><span class="now-qchip">${esc(q.status)}</span></li>`
           )
           .join("")}
       </ul>

@@ -87,7 +87,7 @@ export function mdToHtml(md, resolveImage) {
         buf.push(lines[i].replace(/^\d+\. /, ""));
         i++;
       }
-      push(`<ol class="doc-list doc-ol">${buf.map((b) => `<li>${inline(b)}</li>`).join("")}</ol>`);
+      push(`<ol class="doc-list">${buf.map((b) => `<li>${inline(b)}</li>`).join("")}</ol>`);
       continue;
     }
     if (line.startsWith("|")) {
@@ -121,7 +121,7 @@ export function mdToHtml(md, resolveImage) {
         i++;
       }
       i++;
-      push(`<pre class="doc-pre">${esc(buf.join("\n"))}</pre>`);
+      push(`<pre>${esc(buf.join("\n"))}</pre>`);
       continue;
     }
     const buf = [];
