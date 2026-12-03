@@ -1,6 +1,6 @@
 import "./sketch.css";
-import { MOONS, PAIRS, BAR, STEPS, longitudes, trueLongitudes, detectConjunctions, laplaceAngle, nextConjunction, barEvents, wrap } from "./engine.js";
-import { Scene, palette } from "./scene.js";
+import { MOONS, PAIRS, BAR, STEPS, longitudes, trueLongitudes, detectConjunctions, laplaceAngle, nextConjunction, barEvents } from "./engine.js";
+import { Scene } from "./scene.js";
 import { Synth } from "./audio.js";
 
 const DEG = 180 / Math.PI;
