@@ -1,0 +1,42 @@
+<svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="cast-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="dg-head"/></marker>
+    <marker id="cast-ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="dg-head-strong"/></marker>
+  </defs>
+  <rect class="dg-group" x="294" y="30" width="402" height="252" rx="14"/>
+  <text class="dg-s" x="310" y="50">Daniel's machine</text>
+  <rect class="dg-box" x="16" y="64" width="190" height="74" rx="10"/>
+  <text class="dg-t" x="111" y="94" text-anchor="middle">Daniel</text>
+  <text class="dg-s" x="111" y="116" text-anchor="middle">direction · review</text>
+  <text class="dg-s" x="111" y="134" text-anchor="middle">the stop button</text>
+  <rect class="dg-box" x="312" y="64" width="196" height="74" rx="10"/>
+  <text class="dg-t" x="410" y="94" text-anchor="middle">Hermes Agent</text>
+  <text class="dg-s" x="410" y="116" text-anchor="middle">the orchestrator</text>
+  <line class="dg-edge" x1="206" y1="84" x2="312" y2="84" marker-end="url(#cast-ah)"/>
+  <line class="dg-edge" x1="312" y1="108" x2="206" y2="108" marker-end="url(#cast-ah)"/>
+  <text class="dg-s" x="259" y="76" text-anchor="middle">Telegram</text>
+  <line class="dg-edge" x1="402" y1="138" x2="402" y2="176" marker-end="url(#cast-ah)"/>
+  <path class="dg-edge" d="M490,138 L490,157 L598,157 L598,176" marker-end="url(#cast-ah)"/>
+  <rect class="dg-box" x="312" y="176" width="180" height="74" rx="10"/>
+  <text class="dg-t" x="402" y="206" text-anchor="middle">Docker sandbox</text>
+  <text class="dg-s" x="402" y="228" text-anchor="middle">every command</text>
+  <text class="dg-s" x="402" y="246" text-anchor="middle">runs here</text>
+  <rect class="dg-box" x="508" y="176" width="180" height="74" rx="10"/>
+  <text class="dg-t" x="598" y="206" text-anchor="middle">Cron scheduler</text>
+  <text class="dg-s" x="598" y="228" text-anchor="middle">the tick clock</text>
+  <path class="dg-edge" d="M312,124 L219,124 L219,367 L206,367" marker-end="url(#cast-ah)"/>
+  <text class="dg-s" x="225" y="162">API · per token</text>
+  <rect class="dg-box" x="16" y="330" width="190" height="74" rx="10"/>
+  <text class="dg-t" x="111" y="360" text-anchor="middle">z.ai</text>
+  <text class="dg-s" x="111" y="382" text-anchor="middle">GLM 5.4 · 5.3 Flash</text>
+  <line class="dg-edge" x1="402" y1="250" x2="402" y2="330" marker-end="url(#cast-ah)"/>
+  <text class="dg-s" x="394" y="296" text-anchor="end">git over SSH · REST</text>
+  <rect class="dg-box" x="312" y="330" width="200" height="74" rx="10"/>
+  <text class="dg-t" x="412" y="360" text-anchor="middle">GitHub</text>
+  <text class="dg-s" x="412" y="382" text-anchor="middle">the monorepo</text>
+  <text class="dg-s" x="412" y="400" text-anchor="middle">Pages · Actions</text>
+  <rect class="dg-box-strong" x="560" y="330" width="136" height="74" rx="10"/>
+  <text class="dg-a" x="628" y="360" text-anchor="middle">You</text>
+  <text class="dg-s" x="628" y="382" text-anchor="middle">the live site</text>
+  <line class="dg-edge-strong" x1="512" y1="367" x2="560" y2="367" marker-end="url(#cast-ahs)"/>
+</svg>

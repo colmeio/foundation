@@ -4,15 +4,13 @@ import "./design/tokens.css";
 import "./design/shell.css";
 import "./design/motion.css";
 import { renderGallery } from "./gallery/gallery.js";
-import { render as renderProject } from "./project/project.js";
-import { render as renderDocs } from "./docs/docs.js";
-import { render as renderNow } from "./now/now.js";
+import { subscribe, loopWord } from "./live/feed.js";
 
 const views = {
-  gallery: renderGallery,
-  project: renderProject,
-  docs: renderDocs,
-  now: renderNow,
+  gallery: async () => renderGallery,
+  project: () => import("./project/project.js").then((m) => m.render),
+  docs: () => import("./docs/docs.js").then((m) => m.render),
+  now: () => import("./now/now.js").then((m) => m.render),
 };
 
 const titles = {
@@ -46,7 +44,7 @@ app.innerHTML = `
       <nav class="app-nav" aria-label="Site">
         <a href="#/docs" data-nav="docs">docs</a>
         <a href="#/now" data-nav="now">now</a>
-        <span class="loop-dot" title="The build loop is running"><i aria-hidden="true"></i>running</span>
+        <span class="loop-dot" data-state="running"><i aria-hidden="true"></i><span class="loop-word">running</span></span>
       </nav>
     </header>
     <main class="app-main" id="view"></main>
@@ -58,6 +56,15 @@ app.innerHTML = `
 `;
 
 const view = document.getElementById("view");
+const dot = document.querySelector(".loop-dot");
+const dotWord = dot.querySelector(".loop-word");
+
+subscribe((v) => {
+  const state = loopWord(v);
+  dot.dataset.state = state;
+  dotWord.textContent = state;
+  dot.title = "Loop " + v.status + " — heartbeat " + v.heartbeatMin + " min ago, feed " + (v.live ? "live" : "snapshot");
+});
 
 function parse() {
   const raw = location.hash.slice(1);
@@ -74,15 +81,19 @@ function match(path) {
 }
 
 let cleanup = null;
+let seq = 0;
 
-function render() {
+async function render() {
+  const mine = ++seq;
   if (cleanup) {
     cleanup();
     cleanup = null;
   }
   const route = match(parse());
   view.dataset.view = route.name;
-  cleanup = views[route.name](view, route.param) || null;
+  const get = await views[route.name]();
+  if (mine !== seq) return;
+  cleanup = get(view, route.param) || null;
   document.title = titles[route.name];
   for (const link of document.querySelectorAll(".app-nav a")) {
     if (link.dataset.nav === route.name) link.setAttribute("aria-current", "page");

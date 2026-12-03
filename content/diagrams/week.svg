@@ -1,0 +1,41 @@
+<svg viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="week-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="dg-head"/></marker>
+    <marker id="week-ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="dg-head-strong"/></marker>
+  </defs>
+  <rect class="dg-box" x="16" y="24" width="250" height="84" rx="10"/>
+  <text class="dg-t" x="141" y="56" text-anchor="middle">Friday</text>
+  <text class="dg-s" x="141" y="78" text-anchor="middle">review package sent —</text>
+  <text class="dg-s" x="141" y="96" text-anchor="middle">the loop keeps running</text>
+  <path class="dg-loop" d="M266,66 L245,105"/>
+  <text class="dg-s" x="360" y="244" text-anchor="middle">six days of</text>
+  <text class="dg-s" x="360" y="266" text-anchor="middle">autonomous ticks</text>
+  <line class="dg-edge" x1="360" y1="75" x2="428.5" y2="108" marker-end="url(#week-ah)"/>
+  <line class="dg-edge" x1="428.5" y1="108" x2="497" y2="141"/>
+  <line class="dg-edge" x1="497" y1="141" x2="514" y2="215" marker-end="url(#week-ah)"/>
+  <line class="dg-edge" x1="514" y1="215" x2="531" y2="289"/>
+  <line class="dg-edge" x1="531" y1="289" x2="483.5" y2="348.5" marker-end="url(#week-ah)"/>
+  <line class="dg-edge" x1="483.5" y1="348.5" x2="436" y2="408"/>
+  <line class="dg-edge" x1="436" y1="408" x2="360" y2="408" marker-end="url(#week-ah)"/>
+  <line class="dg-edge" x1="360" y1="408" x2="284" y2="408"/>
+  <line class="dg-edge" x1="284" y1="408" x2="236.5" y2="348.5" marker-end="url(#week-ah)"/>
+  <line class="dg-edge" x1="236.5" y1="348.5" x2="189" y2="289"/>
+  <line class="dg-edge" x1="189" y1="289" x2="206" y2="215" marker-end="url(#week-ah)"/>
+  <line class="dg-edge" x1="206" y1="215" x2="223" y2="141"/>
+  <line class="dg-edge-strong" x1="223" y1="141" x2="291.5" y2="108" marker-end="url(#week-ahs)"/>
+  <line class="dg-edge-strong" x1="291.5" y1="108" x2="360" y2="75"/>
+  <circle class="dg-node" cx="360" cy="75" r="40"/>
+  <text class="dg-t" x="360" y="76" text-anchor="middle" dominant-baseline="central">Sat</text>
+  <circle class="dg-node" cx="497" cy="141" r="40"/>
+  <text class="dg-t" x="497" y="142" text-anchor="middle" dominant-baseline="central">Sun</text>
+  <circle class="dg-node" cx="531" cy="289" r="40"/>
+  <text class="dg-t" x="531" y="290" text-anchor="middle" dominant-baseline="central">Mon</text>
+  <circle class="dg-node" cx="436" cy="408" r="40"/>
+  <text class="dg-t" x="436" y="409" text-anchor="middle" dominant-baseline="central">Tue</text>
+  <circle class="dg-node" cx="284" cy="408" r="40"/>
+  <text class="dg-t" x="284" y="409" text-anchor="middle" dominant-baseline="central">Wed</text>
+  <circle class="dg-node" cx="189" cy="289" r="40"/>
+  <text class="dg-t" x="189" y="290" text-anchor="middle" dominant-baseline="central">Thu</text>
+  <circle class="dg-node-strong" cx="223" cy="141" r="46"/>
+  <text class="dg-a" x="223" y="142" text-anchor="middle" dominant-baseline="central">Fri</text>
+</svg>
