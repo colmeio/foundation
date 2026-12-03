@@ -33,11 +33,20 @@ export const sketches = [
     pitch: "Three orbits locked in rhythm, like Io, Europa and Ganymede — resonance as a music machine.",
     concept: "Gravity can lock three orbits into a strict beat: for every lap the inner body takes, the outer ones take exactly two and four. The pattern repeats forever, like a bar of music written by Newton.",
     accent: "tide",
-    status: "in progress",
+    status: "live",
     shot: shot02,
-    shotW: 1200,
-    shotH: 822,
-    mount: null,
+    shotW: 1496,
+    shotH: 1124,
+    mount: () => import("./02-laplace/sketch.js").then((m) => m.mount),
+    about: {
+      seeing:
+        "Three moons circle Jupiter in a strict 4 : 2 : 1 lock — Io laps four times for every single lap of Ganymede, Europa exactly two. The outer ring is a clock face and Ganymede is its hand: one full orbit is one bar. Every time two moons meet, a beam fires from Jupiter through the pair, and the meeting is stamped on the ring where the hand stands. Six meetings per bar, always the same six moments — gravity keeping time.",
+      how: "The three real Galilean moons sit in this exact lock, and it holds because of one bookkeeping rule: the relation λIo − 3λEuropa + 2λGanymede = 180° never drifts. In the sketch the two inner moons run free and the rule quietly steers Ganymede so the sum stays pinned — which is why meetings can only happen at fixed moments and fixed places. Press co-rotate to sit on Ganymede and the spinning sky stops: Io sprints three laps, Europa one, and every meeting happens at the same few doorways. Add eccentricity and the orbits stop being circles — the meetings keep their count but their timing leans, the way a swung triplet leans in music. The small sequencer in the side bar is the bar written out: one row per pair, one column per step, the playhead sweeping live.",
+      sound:
+        "Turn sound on and the rhythm becomes audible. Each meeting is a mallet strike — the inner moon — on a resonator — the outer one: Io lands a bright tick, Europa an ice bell, and the once-a-bar Europa–Ganymede meeting is the deep downbeat. What you hear is the same schedule the beams show, nothing added. It starts only when you press the button, and the button turns it off again.",
+      play:
+        "The side bar tunes the machine: tempo sets Io's period and the whole bar breathes with it; libration lets the Laplace angle sway and the marks on the ring wobble; eccentricity swings the triplets' timing. Mute any pair to hear what its line alone contributes, toggle trails, or sit on Ganymede with co-rotate and watch the pattern hold still. Keyboard: space toggles sound, 1 2 3 mute the pairs, t trails, f co-rotate, p pause.",
+    },
   },
   {
     id: "03-voronoi",
