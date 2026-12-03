@@ -1,0 +1,319 @@
+.doc-head h1 {
+  margin-bottom: 26px;
+}
+
+.doc-intro p {
+  font-size: 17.5px;
+  color: var(--ink);
+  max-width: 58ch;
+}
+
+.doc-intro .doc-quote {
+  margin-top: 20px;
+}
+
+.doc-toc {
+  margin-top: 40px;
+}
+
+.toc-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 14px;
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-list li {
+  display: flex;
+}
+
+.toc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 15px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-soft), background-color var(--t-fast) var(--ease-soft),
+    border-color var(--t-fast) var(--ease-soft), transform var(--t-fast) var(--ease-soft);
+}
+
+.toc-link:hover {
+  color: var(--ink);
+  background: var(--paper-dim);
+  transform: translateY(-1px);
+}
+
+.toc-link.active {
+  border-color: var(--ember);
+  background: var(--ember-soft);
+  color: var(--ember-ink);
+}
+
+.toc-num {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--ink-faint);
+}
+
+.toc-link.active .toc-num {
+  color: var(--ember-ink);
+}
+
+.doc-rule {
+  position: relative;
+  height: 1px;
+  background: var(--hairline);
+  margin: 36px 0 0;
+}
+
+.doc-rule i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--ember);
+  animation: pen 16s var(--ease-soft) infinite alternate;
+}
+
+.doc-body {
+  margin-top: 22px;
+}
+
+.doc-section {
+  scroll-margin-top: 24px;
+}
+
+.doc-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 680;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  margin: 54px 0 16px;
+}
+
+.doc-body p {
+  font-size: 16.5px;
+  max-width: 66ch;
+}
+
+.doc-quote {
+  margin: 20px 0;
+  padding: 14px 20px;
+  background: var(--paper-dim);
+  border-left: 3px solid var(--ember);
+  border-radius: 0 var(--r-s) var(--r-s) 0;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.doc-list {
+  margin: 14px 0;
+  padding-left: 24px;
+  max-width: 64ch;
+}
+
+.doc-list li {
+  margin: 9px 0;
+  font-size: 16.5px;
+  color: var(--ink-soft);
+}
+
+.doc-list li::marker {
+  color: var(--ember);
+}
+
+.doc-table-wrap {
+  margin: 24px 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-s);
+  background: var(--paper-raised);
+  overflow-x: auto;
+}
+
+.doc-table {
+  border-collapse: collapse;
+  min-width: 460px;
+  width: 100%;
+}
+
+.doc-table th {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-faint);
+  background: var(--paper-dim);
+  padding: 11px 15px;
+}
+
+.doc-table td {
+  font-size: 15px;
+  color: var(--ink-soft);
+  padding: 11px 15px;
+  border-top: 1px solid var(--hairline);
+}
+
+.doc-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--paper-dim);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.doc-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 4px;
+  transition: color var(--t-fast) var(--ease-soft), text-decoration-color var(--t-fast) var(--ease-soft);
+}
+
+.doc-link:hover {
+  color: var(--ember-ink);
+  text-decoration-color: var(--ember);
+}
+
+.doc-fig {
+  margin: 30px 0 34px;
+  max-width: 640px;
+}
+
+.doc-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.doc-fig text {
+  font-family: var(--font-body);
+}
+
+.doc-fig figcaption {
+  font-size: 13.5px;
+  color: var(--ink-faint);
+  margin-top: 10px;
+}
+
+.dg-box {
+  fill: var(--paper-raised);
+  stroke: var(--hairline);
+  stroke-width: 1.5;
+}
+
+.dg-box-strong {
+  fill: var(--ember-soft);
+  stroke: var(--ember);
+  stroke-width: 2;
+}
+
+.dg-group {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 6;
+}
+
+.dg-node {
+  fill: var(--paper-raised);
+  stroke: var(--hairline);
+  stroke-width: 1.5;
+}
+
+.dg-node-strong {
+  fill: var(--ember-soft);
+  stroke: var(--ember);
+  stroke-width: 2;
+}
+
+.dg-edge {
+  stroke: var(--ink-faint);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.dg-edge-strong {
+  stroke: var(--ember);
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.dg-loop {
+  stroke: var(--ink-faint);
+  stroke-width: 1.4;
+  fill: none;
+  stroke-dasharray: 5 5;
+}
+
+.dg-head {
+  fill: var(--ink-faint);
+}
+
+.dg-head-strong {
+  fill: var(--ember);
+}
+
+.dg-t {
+  fill: var(--ink);
+  font-size: 23px;
+  font-weight: 620;
+}
+
+.dg-s {
+  fill: var(--ink-soft);
+  font-size: 19px;
+  font-weight: 480;
+}
+
+.dg-a {
+  fill: var(--ember-ink);
+  font-size: 23px;
+  font-weight: 640;
+}
+
+@media (max-width: 480px) {
+  .doc-intro p {
+    font-size: 16.5px;
+  }
+
+  .doc-body p {
+    font-size: 15.5px;
+  }
+
+  .doc-section h2 {
+    margin-top: 44px;
+  }
+
+  .toc-link {
+    font-size: 13.5px;
+    padding: 5px 13px;
+  }
+}

@@ -1,0 +1,86 @@
+import { readFileSync } from "node:fs";
+import { mdToHtml } from "../src/docs/render.js";
+
+const md = readFileSync("content/agentic-docs.md", "utf8");
+const resolveImage = (url) => {
+  const file = url.replace(/^diagrams\//, "");
+  if (!/^[\w-]+\.svg$/.test(file)) throw new Error("bad image path " + url);
+  const svg = readFileSync("content/diagrams/" + file, "utf8");
+  if (!svg.startsWith("<svg")) throw new Error("not an svg: " + url);
+  if (!/<\/svg>\s*$/.test(svg)) throw new Error("unterminated svg: " + url);
+  return svg;
+};
+
+const { title, intro, sections, toc, html } = mdToHtml(md, resolveImage);
+
+let pass = 0;
+const fails = [];
+const ok = (cond, msg) => {
+  if (cond) pass++;
+  else fails.push(msg);
+};
+
+ok(title === "How this gallery makes itself", "title mismatch: " + JSON.stringify(title));
+ok(toc.length === 11, "toc length " + toc.length + " != 11");
+ok(new Set(toc.map((t) => t.id)).size === 11, "toc ids not unique");
+ok(
+  toc.every((t, i) => t.title.startsWith(String(i + 1) + ".")),
+  "toc titles not numbered 1..11 in order"
+);
+ok(intro.includes('<blockquote class="doc-quote">This is a long read'), "intro blockquote missing");
+ok((intro.match(/<p>/g) || []).length >= 2, "intro paragraphs missing");
+
+const sectionHtml = sections.map((s) => `<section class="doc-section" id="${s.id}">`).join("");
+for (const t of toc) {
+  ok(html.includes(`<section class="doc-section" id="${t.id}">`), "section missing: " + t.id);
+}
+ok(sections.every((s) => s.blocks.length > 0), "empty section blocks");
+
+ok((html.match(/<figure class="doc-fig">/g) || []).length === 4, "figure count != 4");
+ok((html.match(/<figcaption>/g) || []).length === 4, "figcaption count != 4");
+ok((html.match(/<svg /g) || []).length === 4, "svg count != 4");
+ok((html.match(/<div class="doc-table-wrap">/g) || []).length === 2, "table count != 2");
+ok((html.match(/<ul class="doc-list">/g) || []).length >= 4, "ul count < 4");
+ok((html.match(/<ol class="doc-list doc-ol">/g) || []).length === 1, "ol count != 1");
+ok((html.match(/<blockquote class="doc-quote">/g) || []).length === 1, "blockquote count != 1");
+
+const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+ok(new Set(ids).size === ids.length, "duplicate ids across inlined svgs: " + ids.join(","));
+
+ok(!html.includes("**"), "raw bold markers left");
+ok(!html.includes("]("), "raw link markers left");
+ok(!html.includes("```"), "raw code fence left");
+ok(!/<[a-z]*pre class="doc-pre"/.test(html), "unexpected code fence rendered");
+ok(!html.includes("subgraph"), "mermaid source leaked into html");
+ok(!html.includes("flowchart"), "mermaid source leaked into html");
+ok(!/^#{1,2} /m.test(html), "raw heading markers left");
+
+ok((html.match(/class="doc-link"/g) || []).length >= 8, "fewer than 8 links rendered");
+ok(html.includes("hermes-agent.nousresearch.com"), "hermes reference missing");
+ok(html.includes("docs.docker.com"), "docker reference missing");
+ok(html.includes("docs.github.com"), "github reference missing");
+ok(html.includes("vite.dev"), "vite reference missing");
+ok(html.includes("1e-14"), "math detail (1e-14) lost");
+ok(!html.includes("Contents:"), "old contents line still present");
+ok(html.includes("a snapshot baked into the build"), "section 8 feed update missing");
+
+const snap = JSON.parse(readFileSync("src/live/snapshot.json", "utf8"));
+ok(snap.loop === "foundation", "snapshot loop field");
+ok(typeof snap.status === "string", "snapshot status field");
+ok(typeof snap.ts === "number" && snap.ts > 1.7e9, "snapshot ts field");
+ok(typeof snap.heartbeat === "number" && snap.heartbeat > 1.7e9, "snapshot heartbeat field");
+ok(Array.isArray(snap.queue) && snap.queue.length === 8, "snapshot queue length " + (snap.queue || []).length);
+ok(!!(snap.last_tick && snap.last_tick.summary), "snapshot last_tick summary missing");
+ok(!!snap.budget, "snapshot budget missing");
+ok(!!snap.site, "snapshot site missing");
+
+const feedSrc = readFileSync("src/live/feed.js", "utf8");
+ok(feedSrc.includes("raw.githubusercontent.com/colmeio/foundation/live/state-live.json"), "feed url missing");
+ok(feedSrc.includes("60000"), "60s refresh missing");
+ok(feedSrc.includes("visibilitychange"), "visible-refetch missing");
+
+console.log("docs-run:", pass, "checks passed,", fails.length, "failed");
+if (fails.length) {
+  for (const f of fails) console.log("FAIL:", f);
+  process.exit(1);
+}

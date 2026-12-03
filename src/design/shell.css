@@ -74,6 +74,16 @@
   animation: dot-pulse 2.4s var(--ease-soft) infinite;
 }
 
+.loop-dot[data-state="quiet"] i {
+  background: var(--ink-faint);
+  animation: none;
+}
+
+.loop-dot[data-state="stopped"] i {
+  background: var(--ember);
+  animation: none;
+}
+
 .app-main {
   flex: 1;
 }

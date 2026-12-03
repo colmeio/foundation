@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 940" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="born-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="dg-head"/></marker>
+  </defs>
+  <path class="dg-loop" d="M160,351 L84,351 L84,251 L160,251" marker-end="url(#born-ah)"/>
+  <text class="dg-s" x="96" y="306">fail</text>
+  <path class="dg-loop" d="M560,451 L640,451 L640,251 L560,251" marker-end="url(#born-ah)"/>
+  <text class="dg-s" x="632" y="340" text-anchor="end">changes</text>
+  <text class="dg-s" x="632" y="360" text-anchor="end">requested</text>
+  <rect class="dg-box" x="160" y="16" width="400" height="70" rx="10"/>
+  <text class="dg-t" x="360" y="45" text-anchor="middle">Subject selection</text>
+  <text class="dg-s" x="360" y="69" text-anchor="middle">avoid the beaten path</text>
+  <line class="dg-edge" x1="360" y1="86" x2="360" y2="116" marker-end="url(#born-ah)"/>
+  <rect class="dg-box" x="160" y="116" width="400" height="70" rx="10"/>
+  <text class="dg-t" x="360" y="145" text-anchor="middle">Scaffold</text>
+  <text class="dg-s" x="360" y="169" text-anchor="middle">folder · build rig · tests</text>
+  <line class="dg-edge" x1="360" y1="186" x2="360" y2="216" marker-end="url(#born-ah)"/>
+  <rect class="dg-box" x="160" y="216" width="400" height="70" rx="10"/>
+  <text class="dg-t" x="360" y="245" text-anchor="middle">Implement</text>
+  <text class="dg-s" x="360" y="269" text-anchor="middle">one bounded step per tick</text>
+  <line class="dg-edge" x1="360" y1="286" x2="360" y2="316" marker-end="url(#born-ah)"/>
+  <rect class="dg-box" x="160" y="316" width="400" height="70" rx="10"/>
+  <text class="dg-t" x="360" y="345" text-anchor="middle">Test</text>
+  <text class="dg-s" x="360" y="369" text-anchor="middle">node · browser · layout probe</text>
+  <line class="dg-edge" x1="360" y1="386" x2="360" y2="416" marker-end="url(#born-ah)"/>
+  <rect class="dg-box" x="160" y="416" width="400" height="70" rx="10"/>
+  <text class="dg-t" x="360" y="445" text-anchor="middle">Pull request + QA review</text>
+  <text class="dg-s" x="360" y="469" text-anchor="middle">a second agent pass</text>
+  <line class="dg-edge" x1="360" y1="486" x2="360" y2="516" marker-end="url(#born-ah)"/>
+  <rect class="dg-box" x="160" y="516" width="400" height="70" rx="10"/>
+  <text class="dg-t" x="360" y="545" text-anchor="middle">Merge → deploy</text>
+  <text class="dg-s" x="360" y="569" text-anchor="middle">the workflow builds and ships</text>
+  <line class="dg-edge" x1="360" y1="586" x2="360" y2="616" marker-end="url(#born-ah)"/>
+  <rect class="dg-box-strong" x="160" y="616" width="400" height="70" rx="10"/>
+  <text class="dg-a" x="360" y="645" text-anchor="middle">Live on the site</text>
+  <text class="dg-s" x="360" y="669" text-anchor="middle">the gallery updates</text>
+  <line class="dg-edge" x1="360" y1="686" x2="360" y2="716" marker-end="url(#born-ah)"/>
+  <rect class="dg-box" x="160" y="716" width="400" height="70" rx="10"/>
+  <text class="dg-t" x="360" y="745" text-anchor="middle">Friday verdict</text>
+  <text class="dg-s" x="360" y="769" text-anchor="middle">Daniel reads, votes, directs</text>
+  <line class="dg-edge" x1="240" y1="786" x2="226" y2="826" marker-end="url(#born-ah)"/>
+  <line class="dg-edge" x1="360" y1="786" x2="400" y2="826" marker-end="url(#born-ah)"/>
+  <line class="dg-edge" x1="480" y1="786" x2="584" y2="826" marker-end="url(#born-ah)"/>
+  <rect class="dg-box-strong" x="160" y="826" width="132" height="56" rx="28"/>
+  <text class="dg-a" x="226" y="856" text-anchor="middle">keep · featured</text>
+  <rect class="dg-box" x="316" y="826" width="168" height="56" rx="28"/>
+  <text class="dg-t" x="400" y="856" text-anchor="middle">change · iterate</text>
+  <rect class="dg-box" x="508" y="826" width="152" height="56" rx="28"/>
+  <text class="dg-t" x="584" y="856" text-anchor="middle">drop · archived</text>
+</svg>

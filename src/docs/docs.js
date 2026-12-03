@@ -1,10 +1,72 @@
+import { title, intro, sections, toc } from "virtual:content/agentic-docs.md";
+import "./docs.css";
+
 export function render(el) {
+  const items = toc
+    .map((t, i) => {
+      const num = (t.title.match(/^(\d+)\./) || [])[1] || String(i + 1);
+      const label = t.title.replace(/^\d+\.\s*/, "");
+      return `<li><button type="button" class="toc-link" data-target="${t.id}"><span class="toc-num">${num.padStart(2, "0")}</span><span>${label}</span></button></li>`;
+    })
+    .join("");
+
   el.innerHTML = `
-    <article class="page">
-      <p class="page-kicker enter" style="--i:1">the system</p>
-      <h1 class="enter" style="--i:2">Agentic documentation</h1>
-      <p class="enter" style="--i:3">How a cron schedule, one language model per tier and a written rulebook build this gallery without anyone watching — the full write-up lands here in phase 3, with diagrams, the moving parts, and references to the official documentation of every tool involved.</p>
-      <p class="enter" style="--i:4">The questions it answers: what exactly is running, where the tokens go, how a week of autonomous work stays inside a budget, and what a human review on Friday actually changes.</p>
-      <div class="rule enter" style="--i:5" aria-hidden="true"></div>
-    </article>`;
+    <div class="page doc">
+      <div class="doc-head enter" style="--i:1">
+        <p class="page-kicker">the system, documented</p>
+        <h1>${title}</h1>
+        <div class="doc-intro">${intro}</div>
+      </div>
+      <nav class="doc-toc enter" style="--i:2" aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ol class="toc-list">${items}</ol>
+      </nav>
+      <div class="doc-rule enter" style="--i:3" aria-hidden="true"><i></i></div>
+      <article class="doc-body">
+        ${sections.map((s) => `<section class="doc-section" id="${s.id}"><h2>${s.title}</h2>${s.blocks.join("\n")}</section>`).join("\n")}
+      </article>
+    </div>`;
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const buttons = new Map();
+  for (const b of el.querySelectorAll(".toc-link")) buttons.set(b.dataset.target, b);
+
+  const onClick = (e) => {
+    const btn = e.target.closest(".toc-link");
+    if (!btn) return;
+    const h = el.querySelector("#" + CSS.escape(btn.dataset.target));
+    if (h) h.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  };
+  el.addEventListener("click", onClick);
+
+  const sectionsEl = [...el.querySelectorAll(".doc-section")];
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("enter");
+        seen.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -12% 0px" }
+  );
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const [target, b] of buttons) b.classList.toggle("active", target === entry.target.id);
+      }
+    },
+    { rootMargin: "-12% 0px -68% 0px" }
+  );
+  for (const s of sectionsEl) {
+    seen.observe(s);
+    spy.observe(s);
+  }
+
+  return () => {
+    seen.disconnect();
+    spy.disconnect();
+    el.removeEventListener("click", onClick);
+  };
 }
