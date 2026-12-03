@@ -23,11 +23,8 @@ export function palette() {
   return {
     paper: cssRgb("--paper", [250, 249, 245]),
     ink: cssRgb("--ink", [25, 23, 16]),
-    faint: cssRgb("--ink-faint", [111, 108, 99]),
-    hairline: cssRgb("--hairline", [231, 228, 218]),
     moss: cssRgb("--moss", [61, 151, 80]),
     mossInk: cssRgb("--moss-ink", [43, 95, 49]),
-    mossSoft: cssRgb("--moss-soft", [223, 240, 226]),
   };
 }
 
