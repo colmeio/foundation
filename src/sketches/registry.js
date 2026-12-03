@@ -2,6 +2,7 @@ import shot01 from "./01-epicycles/shot.jpg";
 import shot02 from "./02-laplace/shot.jpg";
 import shot03 from "./03-voronoi/shot.jpg";
 import shot04 from "./04-ulam/shot.jpg";
+import shot05 from "./05-turing/shot.jpg";
 
 export const sketches = [
   {
@@ -88,6 +89,27 @@ export const sketches = [
         "Two classical pieces of arithmetic, done once when the page loads. First a sieve of Eratosthenes crosses out every composite up to 180,625; what survives is the prime list. Then an Ulam spiral walks the integers along a square path, so every number owns one cell of a 425 × 425 grid, and the primes are read back through their cells. The diagonals you see are real arithmetic: whole families of quadratic polynomials, like Euler's n² + n + 41 — prime for every n from 0 to 39 — pin prime after prime onto single diagonal lines. The rest is stagecraft. Stars and dust are baked once into two offscreen images, rotated at different speeds for a cheap parallax, and every random choice that shapes the galaxy is seeded, so the stars and dust you see are the same ones on every visit. It turns only because time is being added to an angle; pause it and nothing is lost.",
       play:
         "The side bar drives the machine: spin sets how fast time flows — 0 holds the sky perfectly still, 2.5× races it — while dust and trails switch the two layers of the illusion on and off. On the canvas itself the scroll wheel zooms from the full disc down to a close-up of the core, and dragging steers the sky: sideways to spin it, vertically to zoom. Keyboard: space pauses, d toggles dust, t toggles trails.",
+    },
+  },
+  {
+    id: "05-turing",
+    title: "Turing Garden",
+    field: "Morphogenesis",
+    pitch: "Two chemicals chase each other across the page — and out of the chase, spots and stripes grow on their own. Alan Turing's 1952 recipe for animal coats, performed live.",
+    concept: "In 1952 Alan Turing asked how a uniform ball of cells paints itself into stripes and spots. His answer needed no painter: two chemicals, one that feeds a pattern and one that starves it, spreading at different speeds. Their push and pull alone breaks the evenness — leopard spots, zebra stripes and coral reefs are what that argument looks like.",
+    accent: "coral",
+    status: "live",
+    shot: shot05,
+    shotW: 1496,
+    shotH: 1124,
+    mount: () => import("./05-turing/sketch.js").then((m) => m.mount),
+    about: {
+      seeing:
+        "A quiet page, and on it a coat is growing. Five soft seeds of chemical were dropped when you arrived, and wherever the second chemical has caught up with the first, coral blooms. In the mitosis recipe the blooms swell until they split in two, like cells dividing — then the daughters swell and split again, until the whole page wears leopard spots. Nothing is drawn in advance: the pattern is being computed as you watch, cell by cell, out of a page that started perfectly even.",
+      how:
+        "This is the Gray–Scott reaction, the cleanest laboratory version of Turing's idea. Every cell of a 192-wide grid holds two numbers: u, the feeder chemical, and v, the coral one. Each step, u turns into v wherever they meet — the more v is already there, the faster it grows — while both are washed away at a steady drip. And u spreads twice as fast as v. That speed mismatch is the entire trick: the fast feeder outruns the slow bloomer, so every lump of coral ends up ringed by the starvation it caused, and the even page breaks into spots on its own. The recipes in the side bar are points on John Pearson's 1993 map of this system: pairs of feed rate and wash rate with names like mitosis, coral and labyrinth. Switching one does not clear the page — the same chemicals simply reorganize under the new rules, spots melting into lanes or lanes dissolving into breathing rings. The grid wraps around its edges like a torus, so patterns leaving one side re-enter the other, and every random choice comes from one seeded generator — the same seed always grows the same coat.",
+      play:
+        "Paint on the canvas to press your own brush of seed chemical into the page, then watch the coat regrow around it. The side bar steers the chemistry: recipe picks the regime — mitosis for splitting spots, pulses for solitons that breathe, coral for a slow reef, labyrinth for mazes, worms for restless lanes; speed sets how fast time flows; brush sets your painting width. Keyboard: space pauses, r resets to the five original seeds, 1–5 switch recipes.",
     },
   },
 ];
