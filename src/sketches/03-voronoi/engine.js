@@ -1,8 +1,8 @@
 export const BASE_GRAVITY = 1500 / 960;
 export const VMAX = 760 / 960;
 export const SPAWN_EVERY = 0.5;
-export const SPAWN_FIRST = 0.05;
-export const HOLD_FULL = 5;
+const SPAWN_FIRST = 0.05;
+const HOLD_FULL = 5;
 export const DISSOLVE = 0.9;
 export const BLOOM_LIFE = 0.5;
 export const GRID_W = 160;
