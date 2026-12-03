@@ -1,16 +1,16 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796271494,
+ "ts": 1796279103,
  "phase": "2-reskins",
  "current": null,
  "last_tick": {
-  "ts": 1796271494,
+  "ts": 1796279103,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "04Z mechanical: health all green; creator no-show 22Z+02Z on fresh window -> ESCALATED to user; watchdog hardened with creator_last_seen guard; no sketch-tier (scope)"
+  "summary": "P2.2 verified live: PR6 915f252 deploy 47041578963 green, site index-Dm5S96tE + 02-laplace chunk; creator recovered 04:45Z"
  },
- "heartbeat": 1796271363,
+ "heartbeat": 1796279103,
  "queue": [
   {
    "id": "P1",
@@ -26,7 +26,7 @@
   },
   {
    "id": "P2.2",
-   "status": "queued"
+   "status": "done"
   },
   {
    "id": "P2.3",
@@ -48,7 +48,7 @@
  "budget": {
   "telemetry": {
    "window_pct_at_kickoff": 61,
-   "reset": "2026-12-02T22:04Z",
+   "reset": "2026-12-03T10:04:48Z (429 body; empirically lifted by 04:40Z)",
    "calibration": "~6,100 credits for the Creatio day + Foundation docs (2026-12-01)"
   },
   "caps": {
