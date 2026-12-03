@@ -61,7 +61,6 @@ export class Scene {
     this.dpr = 0;
     this.dirty = true;
     this.primeCount = 0;
-    this.dustCount = 0;
     this.gox = 0;
     this.goy = 0;
     this.noise = document.createElement("canvas");
@@ -128,7 +127,6 @@ export class Scene {
         const py = C + Math.sin(d.th) * d.rr * S;
         g.fillStyle = `rgba(${toneRgb(d.tone)},${d.alpha.toFixed(3)})`;
         g.fillRect(px, py, d.size, d.size);
-        this.dustCount++;
       }
     });
   }

@@ -8,6 +8,7 @@ import {
   ZOOM_MIN,
   ZOOM_MAX,
   SPIN_MAX,
+  SETTLE_T,
   mulberry32,
   sieve,
   spiral,
@@ -133,6 +134,8 @@ console.log("— star styling —");
   ok(core.tone === 0, "core stars take the deep tone");
   ok(starStyle(0.4, false, 0.5, 0.5).tone === 1, "mid-radius stars take the accent tone");
   ok(rim.tone === 2, "rim stars take the pale tone");
+  ok(starStyle(CORE_R - 1e-9, false, 0.5, 0.5).tone === 0 && starStyle(CORE_R, false, 0.5, 0.5).tone === 1, `tone flips to accent exactly at r = CORE_R (${CORE_R})`);
+  ok(starStyle(MID_R - 1e-9, false, 0.5, 0.5).tone === 1 && starStyle(MID_R, false, 0.5, 0.5).tone === 2, `tone flips to pale exactly at r = MID_R (${MID_R})`);
   ok(armCore.alpha > core.alpha, "arm stars burn brighter than field stars");
   ok(armCore.size > core.size, "arm stars are drawn larger");
   let inRange = true;
@@ -174,6 +177,7 @@ console.log("— dust —");
 console.log("— motion —");
 {
   ok(near(zoomAt(0, 1), 1.0815), "zoom starts 5% wide for the entrance settle");
+  ok(near(zoomAt(SETTLE_T, 1), 1.03 + 0.03 * Math.sin(0.13 * SETTLE_T)), `settle window expires exactly at t = SETTLE_T (${SETTLE_T} s)`);
   ok(zoomAt(0, 1) > zoomAt(2, 1), "zoom settles inward over the first seconds");
   ok(near(zoomAt(20, 1), (1.03 + 0.03 * Math.sin(2.6)) * 1), "breathing zoom at t = 20 is exact");
   ok(near(zoomAt(5, 2), zoomAt(5, 1) * 2, 1e-12), "user zoom multiplies the breathing zoom");

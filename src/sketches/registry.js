@@ -79,13 +79,13 @@ export const sketches = [
     status: "live",
     shot: shot04,
     shotW: 1496,
-    shotH: 1122,
+    shotH: 1124,
     mount: () => import("./04-ulam/sketch.js").then((m) => m.mount),
     about: {
       seeing:
         "A spiral of numbers, turning slowly on paper. Start at one in the middle and wind outward in a square spiral — 180,625 integers in all — then keep only the primes: 16,393 survive, roughly one number in every eleven, and each survivor becomes a star. The stars are not scattered at random. They crowd onto long diagonals, the fossil tracks of hidden formulas, twice as densely as the plane average. The deepest violet gathers at the core and thins to a pale rim, a disc of fourteen thousand dust motes turns a shade slower than the stars behind it, and the axes and main diagonals burn a step brighter — that is where the structure lives.",
       how:
-        "Two classical pieces of arithmetic, done once when the page loads. First a sieve of Eratosthenes crosses out every composite up to 180,625; what survives is the prime list. Then an Ulam spiral walks the integers along a square path, so every number owns one cell of a 425 × 425 grid, and the primes are read back through their cells. The diagonals you see are real arithmetic: whole families of quadratic polynomials, like Euler's n² + n + 41 — prime for every n from 0 to 39 — pin prime after prime onto single diagonal lines. The rest is stagecraft. Stars and dust are baked once into two offscreen images, rotated at different speeds for a cheap parallax, and every random choice is seeded, so the galaxy you see is the same one on every visit. It turns only because time is being added to an angle; pause it and nothing is lost.",
+        "Two classical pieces of arithmetic, done once when the page loads. First a sieve of Eratosthenes crosses out every composite up to 180,625; what survives is the prime list. Then an Ulam spiral walks the integers along a square path, so every number owns one cell of a 425 × 425 grid, and the primes are read back through their cells. The diagonals you see are real arithmetic: whole families of quadratic polynomials, like Euler's n² + n + 41 — prime for every n from 0 to 39 — pin prime after prime onto single diagonal lines. The rest is stagecraft. Stars and dust are baked once into two offscreen images, rotated at different speeds for a cheap parallax, and every random choice that shapes the galaxy is seeded, so the stars and dust you see are the same ones on every visit. It turns only because time is being added to an angle; pause it and nothing is lost.",
       play:
         "The side bar drives the machine: spin sets how fast time flows — 0 holds the sky perfectly still, 2.5× races it — while dust and trails switch the two layers of the illusion on and off. On the canvas itself the scroll wheel zooms from the full disc down to a close-up of the core, and dragging steers the sky: sideways to spin it, vertically to zoom. Keyboard: space pauses, d toggles dust, t toggles trails.",
     },
