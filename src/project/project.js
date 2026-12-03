@@ -25,8 +25,7 @@ export function render(el, id) {
         <p>${s.about.seeing}</p>
         <h2>How it works</h2>
         <p>${s.about.how}</p>
-        <h2>What you're hearing</h2>
-        <p>${s.about.sound}</p>
+        ${s.about.sound ? `<h2>What you're hearing</h2>\n        <p>${s.about.sound}</p>` : ""}
         <h2>Play with it</h2>
         <p>${s.about.play}</p>`
     : `

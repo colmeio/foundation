@@ -55,11 +55,19 @@ export const sketches = [
     pitch: "Seeds fall and split the plane into cells — every border sits exactly between two neighbors.",
     concept: "Drop points on a plane and give each one the territory closer to it than to any other: the result is a Voronoi tessellation. Let the seeds fall under gravity and the cells collide, merge and settle like sand.",
     accent: "moss",
-    status: "in progress",
+    status: "live",
     shot: shot03,
-    shotW: 1200,
-    shotH: 822,
-    mount: null,
+    shotW: 1496,
+    shotH: 1122,
+    mount: () => import("./03-voronoi/sketch.js").then((m) => m.mount),
+    about: {
+      seeing:
+        "Seeds rain from the top of the plane and fall until each reaches its own resting spot. The instant a seed lands it becomes a site, and every point of the plane closer to it than to any other site takes its tint — so a mineral mosaic crystallizes one cell at a time. The darker seams are the borders where two cells meet: every point on a seam sits exactly between its two neighbors. When the plane is full it holds for a moment, dissolves, and grows again — the whole life of a crystal, on a loop.",
+      how:
+        "This is a Voronoi tessellation built the brute-force way: for every dot of a coarse grid, walk the list of landed seeds and keep the one with the smallest squared distance — no square roots needed. A second pass compares each dot with its left and upper neighbor; a different owner means the dot sits on a border, which is what draws the seams. The rain is honest physics: velocity grows with gravity every tick, is capped at terminal speed, and each seed drifts sideways and bounces softly off the walls. The grid is only 160 dots wide, but it is drawn with smoothing off, so every dot becomes a crisp crystal facet. The whole tessellation is recomputed only when a seed lands — between landings it costs nothing.",
+      play:
+        "Click anywhere on the plane to drop a seed exactly there — it falls from the top and claims its cell around that spot. The side bar tunes the machine: gravity makes the rain fast or lazy, seeds sets how full the plane gets before it dissolves and regrows. Keyboard: space pauses, r resets the plane, a toggles the automatic rain.",
+    },
   },
   {
     id: "04-ulam",
