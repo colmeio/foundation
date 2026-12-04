@@ -22,7 +22,7 @@ Everything the loop knows about itself lives in plain files — a markdown state
 
 **Hermes Agent** — the orchestrator, an open-source agent framework by [Nous Research](https://hermes-agent.nousresearch.com/docs). It gives a language model real tools: a terminal, file editing, a browser, web access, persistent memory, a skill library, and a cron scheduler. The "agent" you're reading about is a Hermes session with a job to do — not a chatbot with a prompt.
 
-**The roles** — the same framework plays four parts on Daniel's behalf. The **creator** builds: one bounded step per tick. The **finisher** does the mechanical work: deploy verifies, retries, small fixes. The **planner** organizes: it reads Daniel's feedback file, files every new note into the work queue in priority order, and deletes the notes that have shipped. And before any pull request merges, a separate **QA pass** reviews it. Each part is its own short session with its own model, budget cap and instructions; they share nothing but the state files and the repository.
+**The roles** — the same framework plays four parts on Daniel's behalf: three roles on the cron clock and one reviewer. The **creator** builds: one bounded step per tick. The **finisher** does the mechanical work: deploy verifies, retries, small fixes. The **planner** organizes: it reads Daniel's feedback file, files every new note into the work queue in priority order, and deletes the notes that have shipped. And before any pull request merges, a separate **QA pass** reviews it. Each part is its own short session with its own model, budget cap and instructions; they share nothing but the state files and the repository.
 
 **The Docker sandbox** — every command the model runs (npm, git, chromium, python) executes inside a [Docker](https://docs.docker.com/get-started/docker-overview/) container on Daniel's machine, isolated from everything else. The agent can build and break things all day without touching the host. One quirk that shaped the whole build pipeline: parts of the sandbox filesystem are mounted no-execute, so every project physically builds in the container's own writable layer. Constraints like this are why "just run the docs command" is sometimes a three-step recipe.
 
@@ -41,7 +41,7 @@ The week has one shape:
 - **6 autonomous days + 1 review day, continuous.** Friday doesn't pause anything: the agent sends the review package in the morning and keeps building. Feedback and verdicts (keep / change / drop) arrive whenever Daniel gets to them and enter the work queue as ordinary items. Daniel drops notes into a feedback file whenever he likes; the planner files them into the queue before the next build tick, so nothing waits for Friday, and when an item ships the planner deletes it from his file. The next day the loop is already two ticks ahead.
 - **The only permanent stop is Daniel's explicit word.** The system can pause *itself* briefly when the model budget runs dry (section 7) — that's protection, not stopping, and it resumes on its own.
 
-Inside a day, four clocks tick:
+Inside a day, four clocks tick (the three roles above, plus the watchdog):
 
 | Clock | Cadence | Model | Job |
 |---|---|---|---|
