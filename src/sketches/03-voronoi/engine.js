@@ -5,7 +5,6 @@ const SPAWN_FIRST = 0.05;
 const HOLD_FULL = 5;
 export const DISSOLVE = 0.9;
 export const BLOOM_LIFE = 0.5;
-export const GRID_W = 160;
 export const EDGE = 1 / 120;
 
 export function mulberry32(seed) {
@@ -16,11 +15,6 @@ export function mulberry32(seed) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-export function gridH(w, h) {
-  if (!w || !h || w < 10 || h < 10) return 120;
-  return Math.min(220, Math.max(80, Math.round((GRID_W * h) / w)));
 }
 
 function tint(w) {
@@ -130,46 +124,63 @@ export function step(w, dt) {
   }
 }
 
-export function assign(sites, gw, gh) {
-  const ids = new Int16Array(gw * gh).fill(-1);
-  const n = sites.length;
-  if (n === 0) return ids;
-  const sx = new Float64Array(n);
-  const sy = new Float64Array(n);
-  for (let s = 0; s < n; s++) {
-    sx[s] = sites[s].x * gw;
-    sy[s] = sites[s].y * gh;
-  }
-  for (let y = 0, i = 0; y < gh; y++) {
-    for (let x = 0; x < gw; x++, i++) {
-      let bi = 0;
-      let bd = Infinity;
-      for (let s = 0; s < n; s++) {
-        const dx = sx[s] - x;
-        const dy = sy[s] - y;
-        const q = dx * dx + dy * dy;
-        if (q < bd) {
-          bd = q;
-          bi = s;
-        }
-      }
-      ids[i] = bi;
+function clipCloser(poly, ax, ay, bx, by) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const c = (bx * bx + by * by - ax * ax - ay * ay) / 2;
+  const out = [];
+  const n = poly.length;
+  for (let i = 0; i < n; i++) {
+    const p = poly[i];
+    const q = poly[(i + 1) % n];
+    const fp = p[0] * dx + p[1] * dy - c;
+    const fq = q[0] * dx + q[1] * dy - c;
+    if (fp <= 0) out.push(p);
+    if (fp <= 0 !== fq <= 0) {
+      const t = fp / (fp - fq);
+      out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
     }
   }
-  return ids;
+  return out;
 }
 
-export function facets(ids, gw, gh) {
-  const mask = new Uint8Array(gw * gh);
-  for (let y = 0; y < gh; y++) {
-    for (let x = 0; x < gw; x++) {
-      const i = y * gw + x;
-      const id = ids[i];
-      if (id < 0) continue;
-      const l = x > 0 ? ids[i - 1] : id;
-      const u = y > 0 ? ids[i - gw] : id;
-      if (l !== id || u !== id) mask[i] = 1;
-    }
+function farthest(poly, x, y) {
+  let r = 0;
+  for (const v of poly) {
+    const q = (v[0] - x) * (v[0] - x) + (v[1] - y) * (v[1] - y);
+    if (q > r) r = q;
   }
-  return mask;
+  return r;
+}
+
+export function cellPolygons(sites, w, h, margin = 0) {
+  const n = sites.length;
+  const px = sites.map((s) => s.x * w);
+  const py = sites.map((s) => s.y * h);
+  const others = sites.map((_, i) =>
+    Array.from({ length: n }, (_, j) => j)
+      .filter((j) => j !== i)
+    .sort((a, b) => (px[a] - px[i]) ** 2 + (py[a] - py[i]) ** 2 - ((px[b] - px[i]) ** 2 + (py[b] - py[i]) ** 2))
+  );
+  return sites.map((_, i) => {
+    let poly = [
+      [-margin, -margin],
+      [w + margin, -margin],
+      [w + margin, h + margin],
+      [-margin, h + margin],
+    ];
+    const x = px[i];
+    const y = py[i];
+    for (const j of others[i]) {
+      const d2 = (px[j] - x) ** 2 + (py[j] - y) ** 2;
+      if (d2 === 0) {
+        if (j < i) return [];
+        continue;
+      }
+      if (d2 >= 4 * farthest(poly, x, y)) break;
+      poly = clipCloser(poly, x, y, px[j], py[j]);
+      if (poly.length < 3) break;
+    }
+    return poly.length >= 3 ? poly : [];
+  });
 }
