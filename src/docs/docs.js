@@ -13,7 +13,7 @@ export function render(el) {
   el.innerHTML = `
     <div class="page doc">
       <div class="doc-head enter" style="--i:1">
-        <p class="page-kicker">the system, documented</p>
+        <p class="page-kicker">the system, documented <span class="wip-tag">work in progress</span></p>
         <h1>${title}</h1>
         <div class="doc-intro">${intro}</div>
       </div>

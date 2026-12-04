@@ -1,30 +1,30 @@
 :root {
-  --paper: #faf9f5;
+  --paper: #f6f7ff;
   --paper-raised: #ffffff;
-  --paper-dim: #f1efe7;
-  --hairline: #e7e4da;
-  --ink: #191710;
-  --ink-soft: #55524a;
-  --ink-faint: #6f6c63;
+  --paper-dim: #eceffc;
+  --hairline: #d9ddf2;
+  --ink: #1b1d30;
+  --ink-soft: #474b66;
+  --ink-faint: #6b6f8e;
 
-  --ember: #e8590c;
-  --ember-ink: #8f2c04;
-  --ember-soft: #ffe7d1;
-  --tide: #0e8aa0;
-  --tide-ink: #0b5563;
-  --tide-soft: #d7eef2;
-  --moss: #3d9750;
-  --moss-ink: #2b5f31;
-  --moss-soft: #dff0e2;
-  --nebula: #845ef7;
-  --nebula-ink: #4b3f9e;
-  --nebula-soft: #e8e3ff;
-  --coral: #d6456b;
-  --coral-ink: #8c2440;
-  --coral-soft: #ffe4ea;
+  --ember: #ff6f1c;
+  --ember-ink: #b8430a;
+  --ember-soft: #ffe6d5;
+  --tide: #14b4d6;
+  --tide-ink: #0a6d87;
+  --tide-soft: #d3f4fb;
+  --moss: #3cc96a;
+  --moss-ink: #177a3b;
+  --moss-soft: #d9f8e2;
+  --nebula: #9d7bff;
+  --nebula-ink: #5b3fd1;
+  --nebula-soft: #ebe6ff;
+  --coral: #ff6b96;
+  --coral-ink: #c41f58;
+  --coral-soft: #ffdde7;
 
-  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne Variable", "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Spinnaker", ui-sans-serif, system-ui, sans-serif;
 
   --t-fast: 180ms;
   --t-med: 480ms;
@@ -35,7 +35,7 @@
 
   --r-s: 8px;
   --r-m: 14px;
-  --shadow: 0 1px 2px rgb(25 23 16 / 0.05), 0 18px 40px -18px rgb(25 23 16 / 0.22);
+  --shadow: 0 1px 1px rgb(27 29 48 / 0.04), 0 10px 24px -16px rgb(70 80 160 / 0.28);
 }
 
 [data-accent="ember"] {
@@ -83,6 +83,7 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.55;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
 

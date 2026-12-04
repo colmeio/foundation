@@ -11,7 +11,8 @@
   margin: 20px 0 6px;
   color: var(--ink-faint);
   font-size: 14px;
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-weight: 700;
   transition: color var(--t-fast) var(--ease-soft);
 }
 
@@ -30,10 +31,10 @@
 
 .project-head h1 {
   font-family: var(--font-display);
-  font-size: clamp(36px, 5.6vw, 58px);
-  font-weight: 700;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
   line-height: 1.03;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.012em;
   margin: 8px 0 14px;
 }
 
@@ -78,7 +79,7 @@
 .project-note h2 {
   font-family: var(--font-display);
   font-size: 19px;
-  font-weight: 640;
+  font-weight: 800;
   letter-spacing: -0.005em;
   margin: 18px 0 8px;
 }

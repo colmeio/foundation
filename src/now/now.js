@@ -62,7 +62,7 @@ function gridHtml(v) {
       }
       ${
         Object.keys(c).length
-          ? `<p class="now-note">caps — creator ${esc(c.creator)} · finisher ${esc(c.finisher)} · qa ${esc(c.qa)} credits</p>`
+          ? `<p class="now-note">credit caps per tick: creator ${esc(c.creator)}, finisher ${esc(c.finisher)}, qa ${esc(c.qa)}</p>`
           : ""
       }
     </section>`;
@@ -71,12 +71,12 @@ function gridHtml(v) {
 export function render(el) {
   el.innerHTML = `
     <article class="page now">
-      <p class="page-kicker enter" style="--i:1">the live log</p>
+      <p class="page-kicker enter" style="--i:1">the live log <span class="wip-tag">work in progress</span></p>
       <h1 class="enter" style="--i:2">What the agent is doing now</h1>
-      <p class="now-lede enter" style="--i:3">The loop's own state, surfaced — the same files the agent writes every tick, fetched fresh every sixty seconds. When the loop is quiet, this page says so, honestly.</p>
+      <p class="now-lede enter" style="--i:3">The loop's own state, surfaced: the same files the agent writes every tick, fetched fresh every sixty seconds. When the loop is quiet, this page says so, honestly.</p>
       <div class="now-strip enter" style="--i:4" id="now-strip"></div>
       <div class="now-grid enter" style="--i:5" id="now-grid"></div>
-      <p class="now-source enter" style="--i:6">Fed by <a href="https://raw.githubusercontent.com/colmeio/foundation/live/state-live.json">the loop's state file</a> on the repository's <a href="https://github.com/colmeio/foundation/tree/live">live branch</a> — pushed by the finisher tick, fetched here once a minute. The system behind it is documented at <a href="#/docs">#/docs</a>.</p>
+      <p class="now-source enter" style="--i:6">Fed by <a href="https://raw.githubusercontent.com/colmeio/foundation/live/state-live.json">the loop's state file</a> on the repository's <a href="https://github.com/colmeio/foundation/tree/live">live branch</a>, pushed by the finisher tick and fetched here once a minute. The system behind it is documented at <a href="#/docs">#/docs</a>.</p>
     </article>`;
 
   const strip = el.querySelector("#now-strip");

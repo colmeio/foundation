@@ -19,8 +19,8 @@
 .toc-title {
   font-family: var(--font-display);
   font-size: 13px;
-  font-weight: 560;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-faint);
   margin: 0 0 14px;
@@ -49,7 +49,7 @@
   border-radius: 999px;
   background: var(--paper-raised);
   color: var(--ink-soft);
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
@@ -72,7 +72,7 @@
 .toc-num {
   font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 560;
+  font-weight: 700;
   color: var(--ink-faint);
 }
 
@@ -110,8 +110,8 @@
 .doc-section h2 {
   font-family: var(--font-display);
   font-size: clamp(23px, 3vw, 30px);
-  font-weight: 680;
-  letter-spacing: -0.012em;
+  font-weight: 800;
+  letter-spacing: -0.008em;
   line-height: 1.2;
   margin: 54px 0 16px;
 }
@@ -164,8 +164,8 @@
 .doc-table th {
   font-family: var(--font-display);
   font-size: 12.5px;
-  font-weight: 560;
-  letter-spacing: 0.09em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   text-align: left;
   color: var(--ink-faint);
@@ -190,6 +190,7 @@
 
 .doc-link {
   color: var(--ink);
+  font-family: var(--font-display);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--hairline);
@@ -283,18 +284,21 @@
 
 .dg-t {
   fill: var(--ink);
+  font-family: var(--font-display);
   font-size: 23px;
   font-weight: 620;
 }
 
 .dg-s {
   fill: var(--ink-soft);
+  font-family: var(--font-display);
   font-size: 19px;
   font-weight: 480;
 }
 
 .dg-a {
   fill: var(--ember-ink);
+  font-family: var(--font-display);
   font-size: 23px;
   font-weight: 640;
 }
