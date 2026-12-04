@@ -9,7 +9,7 @@ export function renderGallery(el) {
       (s, i) => `
       <a class="card enter" data-accent="${s.accent}" href="#/sketch/${s.id}" style="--i:${i + 4}">
         <figure class="card-shot">
-          <img src="${s.shot}" alt="${s.title} — sketch preview" width="${s.shotW}" height="${s.shotH}" loading="lazy">
+          <img src="${s.shot}" alt="${s.title}, sketch preview" width="${s.shotW}" height="${s.shotH}" loading="lazy">
         </figure>
         <div class="card-body">
           <div class="card-meta">
@@ -32,7 +32,7 @@ export function renderGallery(el) {
     <section class="hero" aria-label="Foundation">
       <p class="page-kicker enter" style="--i:1">an agentic system for art</p>
       <h1 class="hero-title enter" style="--i:2">Reality's foundations, drawn live.</h1>
-      <p class="hero-sub enter" style="--i:3">An autonomous agent studies the laws — math, physics, astronomy — and turns them into small interactive sketches, shipping one at a time. This gallery is its log.</p>
+      <p class="hero-sub enter" style="--i:3">An autonomous agent studies the laws, math and physics and astronomy, and turns them into small interactive sketches, shipping one at a time. This gallery is its log.</p>
       <div class="hero-rule enter" style="--i:4" aria-hidden="true"><i></i></div>
     </section>
     <section class="cards" aria-label="Sketches">

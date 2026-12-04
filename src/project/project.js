@@ -17,7 +17,7 @@ export function render(el, id) {
   const stage = interactive
     ? `<div class="sk-root" id="sk-root"></div>`
     : `<figure class="project-shot enter" style="--i:5">
-        <img src="${s.shot}" alt="${s.title} — proof-of-concept screenshot" width="${s.shotW}" height="${s.shotH}">
+        <img src="${s.shot}" alt="${s.title}, proof-of-concept screenshot" width="${s.shotW}" height="${s.shotH}">
       </figure>`;
   const note = s.about
     ? `
@@ -65,7 +65,7 @@ export function render(el, id) {
       if (dead) return;
       const p = document.createElement("p");
       p.className = "sk-fallback";
-      p.textContent = "This sketch failed to load. The note below still explains it — try refreshing.";
+      p.textContent = "This sketch failed to load. The note below still explains it, try refreshing.";
       root.replaceChildren(p);
     });
   return () => {

@@ -8,6 +8,7 @@ const widths = process.argv[2] ? process.argv[2].split(",").map(Number) : [390, 
 const RAW = "https://raw.githubusercontent.com/**";
 
 const snapshot = JSON.parse(readFileSync("src/live/snapshot.json", "utf8"));
+const CARDS = (readFileSync("src/sketches/registry.js", "utf8").match(/^\s+id: "/gm) || []).length;
 const NOW = Math.floor(Date.now() / 1000);
 const fixtureA = JSON.parse(
   JSON.stringify({ ...snapshot, status: "running", ts: NOW, heartbeat: NOW - 300, phase: "3-docs" })
@@ -264,7 +265,7 @@ for (const W of widths) {
     cards: document.querySelectorAll(".card").length,
   }));
   if (m.dotState !== "running" || m.word !== "running") fail("gallery-dot", "dot: " + m.dotState + "/" + m.word);
-  if (m.cards !== 4) fail("gallery-dot", "cards " + m.cards + " != 4");
+  if (m.cards !== CARDS) fail("gallery-dot", "cards " + m.cards + " != " + CARDS);
   if (errors.length) fail("gallery-dot", "console: " + errors.join(" | "));
   report["gallery-dot"] = m;
   await page.close();

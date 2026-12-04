@@ -5,10 +5,10 @@
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(40px, 7.2vw, 76px);
-  font-weight: 700;
+  font-size: clamp(36px, 6.2vw, 66px);
+  font-weight: 800;
   line-height: 1.02;
-  letter-spacing: -0.024em;
+  letter-spacing: -0.015em;
   margin: 0 0 22px;
 }
 
@@ -52,7 +52,7 @@
   border: 1px solid var(--hairline);
   border-radius: var(--r-m);
   overflow: hidden;
-  box-shadow: 0 1px 2px rgb(25 23 16 / 0.03);
+  box-shadow: 0 1px 1px rgb(27 29 48 / 0.04);
   transition: transform var(--t-med) var(--ease-soft), box-shadow var(--t-med) var(--ease-soft);
 }
 
@@ -100,9 +100,9 @@
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 680;
-  letter-spacing: -0.01em;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.005em;
   line-height: 1.15;
   margin: 0;
 }
@@ -119,8 +119,9 @@
   align-items: center;
   gap: 10px;
   margin-top: 8px;
+  font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .card-open svg {
@@ -149,9 +150,5 @@
   .cards {
     gap: 18px;
     padding-bottom: 72px;
-  }
-
-  .card-title {
-    font-size: 22px;
   }
 }
