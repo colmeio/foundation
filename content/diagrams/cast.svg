@@ -12,6 +12,7 @@
   <rect class="dg-box" x="312" y="64" width="196" height="74" rx="10"/>
   <text class="dg-t" x="410" y="94" text-anchor="middle">Hermes Agent</text>
   <text class="dg-s" x="410" y="116" text-anchor="middle">the orchestrator</text>
+  <text class="dg-s" x="410" y="134" text-anchor="middle" font-size="17">three roles, one clock</text>
   <line class="dg-edge" x1="206" y1="84" x2="312" y2="84" marker-end="url(#cast-ah)"/>
   <line class="dg-edge" x1="312" y1="108" x2="206" y2="108" marker-end="url(#cast-ah)"/>
   <text class="dg-s" x="259" y="76" text-anchor="middle">Telegram</text>
