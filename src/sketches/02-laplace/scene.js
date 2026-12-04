@@ -2,6 +2,13 @@ import { MOONS, PAIRS, BAR, STEPS, TAU, SYNODIC, wrap, trueLon, trueRadius, mean
 
 const FLASH_LIFE = 0.6;
 const PAIR_BY_ID = Object.fromEntries(PAIRS.map((p) => [p.id, p]));
+const CLOUD_SPEED = 0.48;
+const CLOUDS = [
+  { y: -0.5, lw: 0.1, dash: 0.34, gap: 0.26, al: 0.5, sp: 0.85 },
+  { y: -0.12, lw: 0.14, dash: 0.26, gap: 0.14, al: 0.65, sp: 1.15 },
+  { y: 0.28, lw: 0.1, dash: 0.4, gap: 0.2, al: 0.5, sp: 1 },
+  { y: 0.62, lw: 0.08, dash: 0.18, gap: 0.12, al: 0.4, sp: 0.75 },
+];
 
 function cssRgb(name, fallback) {
   let v = "";
@@ -273,20 +280,17 @@ export class Scene {
     g.clip();
     g.fillStyle = `rgb(${this.k.tideSoft})`;
     g.fillRect(-r, -r, 2 * r, 2 * r);
-    const drift = ((t * 0.05) % 1) * 2.4 * r;
-    for (const [yy, hh, al] of [
-      [-0.5, 0.16, 0.5],
-      [-0.12, 0.2, 0.65],
-      [0.28, 0.16, 0.5],
-      [0.62, 0.13, 0.4],
-    ]) {
-      g.fillStyle = `rgba(${this.k.tide},${al})`;
-      for (const dx of [-2.4 * r, 0, 2.4 * r]) {
-        g.beginPath();
-        g.ellipse(dx + drift - 1.2 * r, yy * r, 1.2 * r, hh * r, 0, 0, TAU);
-        g.fill();
-      }
+    for (const c of CLOUDS) {
+      g.strokeStyle = `rgba(${this.k.tide},${c.al})`;
+      g.lineWidth = c.lw * r;
+      g.setLineDash([c.dash * r, c.gap * r]);
+      g.lineDashOffset = -((t * CLOUD_SPEED * c.sp * r) % ((c.dash + c.gap) * r));
+      g.beginPath();
+      g.moveTo(-r, c.y * r);
+      g.lineTo(r, c.y * r);
+      g.stroke();
     }
+    g.setLineDash([]);
     g.fillStyle = `rgba(${this.k.tideInk},0.85)`;
     g.beginPath();
     g.ellipse(0.34 * r, 0.55 * r, 0.16 * r, 0.07 * r, 0, 0, TAU);
