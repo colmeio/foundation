@@ -1,16 +1,16 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796332620,
+ "ts": 1796347331,
  "phase": "5-sketches",
  "current": null,
  "last_tick": {
-  "ts": 1796332620,
+  "ts": 1796347331,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "21:16Z quiet pass: health green (no flag, pages workflow untouched), no new merges -> no dispatch; live re-verified probe_live9 FULL PASS same hashes; creator 22Z anchor for P5 not yet due; no sketch work (P5 gated)"
+  "summary": "quiet health pass all green: site 200, pages workflow, no new merges since PR#10 (run 47231033242 success), no dispatch; P5 Turing Garden live; next creator anchor 10:00Z Dec 4 (P6)"
  },
- "heartbeat": 1796332616,
+ "heartbeat": 1796347331,
  "queue": [
   {
    "id": "P1",
@@ -42,6 +42,10 @@
   },
   {
    "id": "P5",
+   "status": "done"
+  },
+  {
+   "id": "P6",
    "status": "queued"
   }
  ],
