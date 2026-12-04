@@ -20,9 +20,36 @@ async function inked(page) {
     const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
     let ink = 0;
     for (let i = 0; i < d.length; i += 16) {
-      if (Math.abs(d[i] - 250) + Math.abs(d[i + 1] - 249) + Math.abs(d[i + 2] - 245) > 15) ink++;
+      if (Math.abs(d[i] - 246) + Math.abs(d[i + 1] - 247) + Math.abs(d[i + 2] - 255) > 15) ink++;
     }
     return ink * 4;
+  });
+}
+
+async function seamRuns(page) {
+  return page.evaluate(() => {
+    const c = document.querySelector(".sk-canvas");
+    const x = c.getContext("2d");
+    const W = c.width;
+    const H = c.height;
+    let short = 0;
+    let total = 0;
+    for (let y = 20; y < H - 20; y += 37) {
+      const d = x.getImageData(0, y, W, 1).data;
+      let prevEdge = -1;
+      for (let px = 1; px < W; px++) {
+        const i = px * 4;
+        const dd = Math.max(Math.abs(d[i] - d[i - 4]), Math.abs(d[i + 1] - d[i - 3]), Math.abs(d[i + 2] - d[i - 2]));
+        if (dd >= 28) {
+          if (prevEdge > 0) {
+            total++;
+            if (px - prevEdge <= 3) short++;
+          }
+          prevEdge = px;
+        }
+      }
+    }
+    return { short, total, frac: total ? +((short / total).toFixed(3)) : 0 };
   });
 }
 
@@ -100,6 +127,7 @@ for (const W of widths) {
   m.consoleErrors = errors.length ? errors : "none";
   m.inkPixels = await inked(page);
   m.mossPixels = await mossPixels(page);
+  m.seamRuns = await seamRuns(page);
   const s = await seeds(page);
   m.seeds = s;
   if (m.buttons !== 3) fail(key, `bar buttons ${m.buttons} != 3`);
@@ -112,6 +140,7 @@ for (const W of widths) {
   if (m.smallTargets !== "none") fail(key, `touch targets < 44px: ${m.smallTargets}`);
   if (m.inkPixels < 1500) fail(key, `canvas not inked (${m.inkPixels} px)`);
   if (m.mossPixels < 300) fail(key, `moss ink missing (${m.mossPixels} px)`);
+  if (m.seamRuns.frac < 0.2) fail(key, `seams read as stair-steps, not lines (short-run fraction ${m.seamRuns.frac})`);
   report[key] = m;
   if (W === 390) await page.screenshot({ path: `${outDir}/sketch03-390.png` });
   await page.close();
@@ -184,6 +213,37 @@ for (const W of widths) {
   const regrown = await seeds(page);
   if (!regrown || regrown.landed < 1) fail("interact", `auto-rain did not resume after reset (${JSON.stringify(regrown)})`);
 
+  const fade = await page.evaluate(async () => {
+    const c = document.querySelector(".sk-canvas");
+    const x = c.getContext("2d");
+    const st = { frames: 0, maxStep: 0, landings: 0, prevLum: null, prevLanded: null };
+    window.__fade = st;
+    const tick = () => {
+      const d = x.getImageData(0, 0, c.width, c.height).data;
+      let s = 0;
+      let n = 0;
+      for (let k = 0; k < d.length; k += 64) {
+        s += 0.3 * d[k] + 0.6 * d[k + 1] + 0.1 * d[k + 2];
+        n++;
+      }
+      const m = /(\d+)\/(\d+) seeds/.exec(document.querySelector(".sk-readout")?.textContent || "");
+      const landed = m ? +m[1] : -1;
+      if (st.prevLanded !== null && landed > st.prevLanded) st.landings += landed - st.prevLanded;
+      st.prevLanded = landed;
+      const lum = s / n;
+      if (st.prevLum !== null) st.maxStep = Math.max(st.maxStep, Math.abs(lum - st.prevLum));
+      st.prevLum = lum;
+      st.frames++;
+      if (st.frames < 270) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await page.waitForFunction(() => window.__fade && window.__fade.frames >= 270, null, { timeout: 15000 });
+  const fadeStats = await page.evaluate(() => ({ maxStep: +window.__fade.maxStep.toFixed(2), landings: window.__fade.landings, frames: window.__fade.frames }));
+  report.landingFade = fadeStats;
+  if (fadeStats.landings < 3) fail("landing-fade", `fewer than 3 landings observed in 4.5 s (${fadeStats.landings})`);
+  if (fadeStats.maxStep > 2) fail("landing-fade", `plane jumps ${fadeStats.maxStep} luminance in one frame at a landing (continuity broken)`);
+
   await page.click(".sk-auto");
   await page.waitForTimeout(200);
   const autoState = await page.evaluate(() => {
@@ -210,15 +270,49 @@ for (const W of widths) {
   m.consoleErrors = errors.length ? errors : "none";
   m.inkPixels = await inked(page);
   m.mossPixels = await mossPixels(page);
+  m.seamRuns = await seamRuns(page);
   m.pauseLabel = await page.evaluate(() => document.querySelector(".sk-pause")?.textContent);
   m.seeds = await seeds(page);
   if (m.pauseLabel !== "play") fail("reduced-motion", `not paused: ${m.pauseLabel}`);
   if (!m.seeds || m.seeds.landed !== m.seeds.max) fail("reduced-motion", `plane not pre-grown (${JSON.stringify(m.seeds)})`);
   if (m.inkPixels < 1500) fail("reduced-motion", `static scene missing (${m.inkPixels})`);
   if (m.mossPixels < 300) fail("reduced-motion", `static moss ink missing (${m.mossPixels})`);
+  if (m.seamRuns.frac < 0.2) fail("reduced-motion", `static seams read as stair-steps (short-run fraction ${m.seamRuns.frac})`);
   if (m.consoleErrors !== "none") fail("reduced-motion", `console errors: ${errors.join(" | ")}`);
   await page.screenshot({ path: `${outDir}/sketch03-reduced-390.png` });
   report["reduced-motion-390"] = m;
+  await page.close();
+}
+
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await openSketch(page);
+  const r = await page.evaluate(async () => {
+    const url = performance
+      .getEntriesByType("resource")
+      .map((e) => e.name)
+      .find((n) => /\/assets\/sketch-[^/]+\.js$/.test(n));
+    if (!url) return { url: null };
+    const mod = await import(url);
+    const host = document.createElement("div");
+    host.style.cssText = "display:none";
+    document.body.appendChild(host);
+    const dispose = mod.mount(host);
+    await new Promise((res) => setTimeout(res, 400));
+    const canvasWidth = host.querySelector(".sk-canvas")?.width || 0;
+    dispose();
+    host.remove();
+    return { url: url.split("/").pop(), canvasWidth };
+  });
+  if (!r.url) fail("unsized-mount", "voronoi chunk url not found among loaded resources");
+  else if (r.canvasWidth !== 300) fail("unsized-mount", `host was not unsized (canvas backing width ${r.canvasWidth}, expected the untouched 300 default)`);
+  if (errors.length) fail("unsized-mount", `raster ran before resize: ${errors.join(" | ")}`);
+  report.unsizedMount = { ...r, errors: errors.length ? errors : "none" };
   await page.close();
 }
 

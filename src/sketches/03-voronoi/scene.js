@@ -1,4 +1,6 @@
-import { GRID_W, gridH, assign, facets, BLOOM_LIFE, DISSOLVE } from "./engine.js";
+import { cellPolygons, BLOOM_LIFE, DISSOLVE } from "./engine.js";
+
+const SEAM = 1.5;
 
 function cssRgb(name, fallback) {
   let v = "";
@@ -28,6 +30,20 @@ export function palette() {
   };
 }
 
+function trace(g, poly) {
+  g.beginPath();
+  g.moveTo(poly[0][0], poly[0][1]);
+  for (let i = 1; i < poly.length; i++) g.lineTo(poly[i][0], poly[i][1]);
+  g.closePath();
+}
+
+function blit(dst, layer) {
+  dst.save();
+  dst.setTransform(1, 0, 0, 1, 0, 0);
+  dst.drawImage(layer, 0, 0);
+  dst.restore();
+}
+
 export class Scene {
   constructor(canvas) {
     this.c = canvas;
@@ -36,13 +52,17 @@ export class Scene {
     this.w = 0;
     this.h = 0;
     this.dpr = 0;
-    this.gh = 0;
     this.rgbs = [];
     this.needRaster = true;
     this.gox = 0;
     this.goy = 0;
-    this.base = document.createElement("canvas");
-    this.bctx = this.base.getContext("2d");
+    this.layers = [document.createElement("canvas"), document.createElement("canvas")];
+    this.bctx = this.layers[0].getContext("2d");
+    this.pctx = this.layers[1].getContext("2d");
+    this.prevReady = false;
+    this.prevCount = 0;
+    this.hasBase = false;
+    this.fadeT0 = -Infinity;
     this.noise = document.createElement("canvas");
     this.noise.width = this.noise.height = 140;
     const n = this.noise.getContext("2d");
@@ -71,14 +91,15 @@ export class Scene {
     this.c.width = Math.round(w * dpr);
     this.c.height = Math.round(h * dpr);
     this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const gh = gridH(w, h);
-    if (gh !== this.gh) {
-      this.gh = gh;
-      this.base.width = GRID_W;
-      this.base.height = gh;
-      this.img = this.bctx.createImageData(GRID_W, gh);
-      this.needRaster = true;
+    for (const layer of this.layers) {
+      layer.width = this.c.width;
+      layer.height = this.c.height;
     }
+    this.bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.prevReady = false;
+    this.hasBase = false;
+    this.needRaster = true;
     this.vig = this.g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.max(w, h) * 0.72);
     this.vig.addColorStop(0, `rgba(${this.k.ink},0)`);
     this.vig.addColorStop(1, `rgba(${this.k.ink},0.05)`);
@@ -94,48 +115,66 @@ export class Scene {
     }
   }
 
+  ease(t) {
+    const u = Math.min(1, Math.max(0, (t - this.fadeT0) / BLOOM_LIFE));
+    return 1 - (1 - u) ** 3;
+  }
+
   raster(world) {
+    if (!this.w || !this.h) return;
     if (!world.dirty && !this.needRaster) return;
     this.syncRgbs(world);
-    const ids = assign(world.sites, GRID_W, this.gh);
-    const mask = facets(ids, GRID_W, this.gh);
-    const seam = mixArr(this.k.paper, this.k.mossInk, 0.5);
-    const d = this.img.data;
-    for (let i = 0; i < ids.length; i++) {
-      const o = i * 4;
-      const id = ids[i];
-      if (id < 0) {
-        d[o] = this.k.paper[0];
-        d[o + 1] = this.k.paper[1];
-        d[o + 2] = this.k.paper[2];
-      } else if (mask[i]) {
-        d[o] = seam[0];
-        d[o + 1] = seam[1];
-        d[o + 2] = seam[2];
-      } else {
-        const c = this.rgbs[id];
-        d[o] = c[0];
-        d[o + 1] = c[1];
-        d[o + 2] = c[2];
-      }
-      d[o + 3] = 255;
+    const { w, h, bctx, pctx } = this;
+    const [base] = this.layers;
+    const grew = this.hasBase && world.sites.length > this.prevCount;
+    if (grew) {
+      const u = this.prevReady ? this.ease(world.t) : 1;
+      pctx.globalAlpha = u;
+      blit(pctx, base);
+      this.fadeT0 = world.t;
     }
-    this.bctx.putImageData(this.img, 0, 0);
+    this.prevReady = grew;
+    this.prevCount = world.sites.length;
+    const polys = cellPolygons(world.sites, w, h, SEAM);
+    const paper = `rgb(${this.k.paper})`;
+    bctx.fillStyle = paper;
+    bctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < polys.length; i++) {
+      if (polys[i].length < 3) continue;
+      bctx.fillStyle = `rgb(${this.rgbs[i]})`;
+      trace(bctx, polys[i]);
+      bctx.fill();
+    }
+    bctx.lineJoin = "round";
+    bctx.lineWidth = SEAM;
+    bctx.strokeStyle = `rgb(${mixArr(this.k.paper, this.k.mossInk, 0.5)})`;
+    for (const p of polys) {
+      if (p.length < 3) continue;
+      trace(bctx, p);
+      bctx.stroke();
+    }
     world.dirty = false;
     this.needRaster = false;
+    this.hasBase = true;
   }
 
   render(world, params) {
     const g = this.g;
     const { w, h } = this;
+    if (!w || !h) return;
     g.fillStyle = `rgb(${this.k.paper})`;
     g.fillRect(0, 0, w, h);
     const fading = world.phase === "dissolving";
     const k = fading ? Math.max(0, 1 - world.fade / DISSOLVE) : 1;
     if (k > 0) {
-      g.imageSmoothingEnabled = false;
-      g.globalAlpha = k * k;
-      g.drawImage(this.base, 0, 0, w, h);
+      const a = k * k;
+      const u = this.prevReady ? this.ease(world.t) : 1;
+      if (u < 1) {
+        g.globalAlpha = a;
+        blit(g, this.layers[1]);
+      }
+      g.globalAlpha = a * u;
+      blit(g, this.layers[0]);
       g.globalAlpha = 1;
     }
     g.fillStyle = this.vig;

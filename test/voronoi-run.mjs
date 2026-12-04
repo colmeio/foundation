@@ -5,9 +5,7 @@ import {
   spawnAt,
   setCapacity,
   resetPlane,
-  assign,
-  facets,
-  gridH,
+  cellPolygons,
   BASE_GRAVITY,
   VMAX,
   SPAWN_EVERY,
@@ -151,60 +149,156 @@ console.log("— deterministic worlds —");
 
 console.log("— tessellation —");
 {
-  const gw = 160;
-  const gh = 120;
-  ok(gridH(960, 720) === 120, "grid keeps the 4:3 aspect ratio");
-  ok(gridH(390, 410) === 168, `portrait canvas gets a taller grid (${gridH(390, 410)})`);
-  const empty = assign([], gw, gh);
-  ok(empty[0] === -1 && empty[gw * gh - 1] === -1, "empty world assigns no owner");
+  ok(cellPolygons([], 960, 720).length === 0, "empty world has no cells");
 
-  const sites = [
+  const area = (poly) => {
+    let a = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const [x0, y0] = poly[i];
+      const [x1, y1] = poly[(i + 1) % poly.length];
+      a += x0 * y1 - x1 * y0;
+    }
+    return Math.abs(a) / 2;
+  };
+  const inside = (poly, x, y) => {
+    let inn = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i];
+      const [xj, yj] = poly[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inn = !inn;
+    }
+    return inn;
+  };
+  const edgeDist = (poly, x, y) => {
+    let best = Infinity;
+    for (let i = 0; i < poly.length; i++) {
+      const [ax, ay] = poly[i];
+      const [bx, by] = poly[(i + 1) % poly.length];
+      const vx = bx - ax;
+      const vy = by - ay;
+      const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)));
+      best = Math.min(best, Math.hypot(x - ax - t * vx, y - ay - t * vy));
+    }
+    return best;
+  };
+  const convex = (poly) => {
+    let sign = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const [ax, ay] = poly[i];
+      const [bx, by] = poly[(i + 1) % poly.length];
+      const [cx, cy] = poly[(i + 2) % poly.length];
+      const cr = (bx - ax) * (cy - by) - (by - ay) * (cx - bx);
+      if (Math.abs(cr) < 1e-9) continue;
+      if (sign === 0) sign = Math.sign(cr);
+      else if (Math.sign(cr) !== sign) return false;
+    }
+    return true;
+  };
+  const brute = (sites, w, h, m) =>
+    sites.map((s, i) => {
+      let poly = [
+        [-m, -m],
+        [w + m, -m],
+        [w + m, h + m],
+        [-m, h + m],
+      ];
+      const ax = s.x * w;
+      const ay = s.y * h;
+      for (let j = 0; j < sites.length; j++) {
+        if (j === i) continue;
+        const bx = sites[j].x * w;
+        const by = sites[j].y * h;
+        const dx = bx - ax;
+        const dy = by - ay;
+        const c = (bx * bx + by * by - ax * ax - ay * ay) / 2;
+        const out = [];
+        for (let k = 0; k < poly.length; k++) {
+          const p = poly[k];
+          const q = poly[(k + 1) % poly.length];
+          const fp = p[0] * dx + p[1] * dy - c;
+          const fq = q[0] * dx + q[1] * dy - c;
+          if (fp <= 0) out.push(p);
+          if (fp < 0 !== fq < 0) {
+            const t = fp / (fp - fq);
+            out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+          }
+        }
+        poly = out;
+      }
+      return poly.length >= 3 ? poly : [];
+    });
+
+  const two = [
     { x: 0.25, y: 0.5, u: 0.3 },
     { x: 0.75, y: 0.5, u: 0.6 },
   ];
-  const ids = assign(sites, gw, gh);
-  const at = (x, y) => ids[y * gw + x];
-  ok(at(79, 60) === 0, "pixel left of the bisector belongs to the left site");
-  ok(at(81, 60) === 1, "pixel right of the bisector belongs to the right site");
-  ok(at(80, 60) === 0, "exact tie keeps the earlier site");
+  const pair = cellPolygons(two, 960, 720);
+  ok(near(Math.max(...pair[0].map((v) => v[0])), 480, 1e-6), "left cell ends on the midplane bisector (x=480)");
+  ok(near(Math.min(...pair[1].map((v) => v[0])), 480, 1e-6), "right cell starts on the same bisector");
+  ok(pair[0].length === 4 && pair[1].length === 4, "two sites split the plane into two quadrilaterals");
 
-  const mask = facets(ids, gw, gh);
-  ok(mask[60 * gw + 81] === 1, "border detected where the owner flips");
-  ok(mask[60 * gw + 20] === 0, "interior pixel is not a border");
-  ok(mask[0] === 0, "top-left corner never flags an up-neighbor");
+  const diag = [
+    { x: 0.4, y: 0.4, u: 0.3 },
+    { x: 0.6, y: 0.6, u: 0.3 },
+  ];
+  const dp = cellPolygons(diag, 1000, 500);
+  ok(edgeDist(dp[0], 500, 250) < 1e-6 && edgeDist(dp[1], 500, 250) < 1e-6, "shared edge passes through the pixel midpoint");
+  ok(edgeDist(dp[0], 470, 310) < 1e-6 && edgeDist(dp[1], 470, 310) < 1e-6, "edge direction follows the 2:1 canvas aspect");
+  ok(edgeDist(dp[0], 470, 280) > 1, "the naive normalized-space bisector is NOT where the seam lies");
 
   const rng = mulberry32(2026);
-  const rs = Array.from({ length: 5 }, () => ({ x: rng(), y: rng(), u: 0.4 }));
-  const rids = assign(rs, gw, gh);
-  let consistent = true;
-  for (let k = 0; k < 300; k++) {
-    const px = (rng() * gw) | 0;
-    const py = (rng() * gh) | 0;
-    let bi = 0;
-    let bd = Infinity;
-    for (let s = 0; s < rs.length; s++) {
-      const dx = rs[s].x * gw - px;
-      const dy = rs[s].y * gh - py;
-      const q = dx * dx + dy * dy;
-      if (q < bd) {
-        bd = q;
-        bi = s;
-      }
-    }
-    if (rids[py * gw + px] !== bi) consistent = false;
+  const W = 1200;
+  const H = 700;
+  const many = Array.from({ length: 96 }, (_, i) => ({
+    x: i % 3 === 0 ? 0.45 + rng() * 0.1 : rng(),
+    y: i % 3 === 0 ? 0.45 + rng() * 0.1 : rng(),
+    u: 0.4,
+  }));
+  const polys = cellPolygons(many, W, H);
+  ok(polys.length === many.length && polys.every((p) => p.length >= 3 && convex(p)), "every site gets a convex cell");
+  const cover = polys.reduce((s, p) => s + area(p), 0);
+  ok(near(cover / (W * H), 1, 1e-6), `cells tile the canvas exactly (coverage ${(cover / (W * H)).toFixed(9)})`);
+  const padded = cellPolygons(many, W, H, 1).reduce((s, p) => s + area(p), 0);
+  ok(near(padded / ((W + 2) * (H + 2)), 1, 1e-6), "margin grows every cell outward without overlap");
+  let inBounds = true;
+  for (const p of polys) for (const [x, y] of p) if (x < -1e-6 || x > W + 1e-6 || y < -1e-6 || y > H + 1e-6) inBounds = false;
+  ok(inBounds, "no vertex leaves the canvas");
+  let same = true;
+  const ref = brute(many, W, H, 0);
+  for (let i = 0; i < ref.length; i++) if (near(area(ref[i]), 0) !== near(area(polys[i]), 0) || Math.abs(area(ref[i]) - area(polys[i])) > 1e-6) same = false;
+  ok(same, "distance-pruned clipping matches clip-against-every-site");
+
+  let owned = true;
+  let checked = 0;
+  for (let k = 0; k < 4000; k++) {
+    const px = rng() * W;
+    const py = rng() * H;
+    const d2 = many.map((s) => (s.x * W - px) ** 2 + (s.y * H - py) ** 2);
+    const bi = d2.indexOf(Math.min(...d2));
+    const second = Math.min(...d2.filter((_, i) => i !== bi));
+    if (second - d2[bi] < 16) continue;
+    checked++;
+    if (!inside(polys[bi], px, py)) owned = false;
   }
-  ok(consistent, "300 random pixels agree with an independent nearest-site check");
+  ok(owned && checked > 3000, `${checked} unambiguous points all fall inside their nearest site's cell`);
+
+  const twin = cellPolygons(
+    [
+      { x: 0.3, y: 0.3, u: 0.2 },
+      { x: 0.3, y: 0.3, u: 0.5 },
+      { x: 0.7, y: 0.7, u: 0.2 },
+    ],
+    W,
+    H
+  );
+  ok(twin[1].length === 0 && twin[0].length >= 3, "duplicate site yields an empty cell, the earlier site keeps the ground");
+  ok(near(twin.reduce((s, p) => s + area(p), 0) / (W * H), 1, 1e-6), "duplicate world still tiles exactly once");
 
   const w = makeWorld(2026, { max: 12 });
   for (let i = 0; i < 2000; i++) step(w, 1 / 60);
-  const wids = assign(w.sites, gw, gh);
-  let nonneg = 0;
-  for (const id of wids) if (id >= 0) nonneg++;
-  ok(nonneg === gw * gh, "every pixel is owned once sites exist");
-  const wmask = facets(wids, gw, gh);
-  let seams = 0;
-  for (const m of wmask) seams += m;
-  ok(seams > 300, `grown mosaic has a rich seam network (${seams} seam pixels)`);
+  const wpolys = cellPolygons(w.sites, 1440, 1080, 1);
+  ok(wpolys.length === w.sites.length && wpolys.every((p) => p.length >= 3), "grown plane: every landed seed owns a cell");
+  ok(near(wpolys.reduce((s, p) => s + area(p), 0) / (1442 * 1082), 1, 1e-6), "grown plane tiles the canvas exactly once");
 }
 
 console.log("— full life cycle —");
