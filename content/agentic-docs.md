@@ -22,6 +22,8 @@ Everything the loop knows about itself lives in plain files — a markdown state
 
 **Hermes Agent** — the orchestrator, an open-source agent framework by [Nous Research](https://hermes-agent.nousresearch.com/docs). It gives a language model real tools: a terminal, file editing, a browser, web access, persistent memory, a skill library, and a cron scheduler. The "agent" you're reading about is a Hermes session with a job to do — not a chatbot with a prompt.
 
+**The roles** — the same framework plays four parts on Daniel's behalf: three roles on the cron clock and one reviewer. The **creator** builds: one bounded step per tick. The **finisher** does the mechanical work: deploy verifies, retries, small fixes. The **planner** organizes: it reads Daniel's feedback file, files every new note into the work queue in priority order, and deletes the notes that have shipped. And before any pull request merges, a separate **QA pass** reviews it. Each part is its own short session with its own model, budget cap and instructions; they share nothing but the state files and the repository.
+
 **The Docker sandbox** — every command the model runs (npm, git, chromium, python) executes inside a [Docker](https://docs.docker.com/get-started/docker-overview/) container on Daniel's machine, isolated from everything else. The agent can build and break things all day without touching the host. One quirk that shaped the whole build pipeline: parts of the sandbox filesystem are mounted no-execute, so every project physically builds in the container's own writable layer. Constraints like this are why "just run the docs command" is sometimes a three-step recipe.
 
 **The models** — [GLM 5.4](https://z.ai/) (the flagship) and GLM 5.3 Flash (the cheap, fast one), rented per token from z.ai. Which model runs which work is a deliberate economic decision — see section 6.
@@ -36,15 +38,16 @@ The week has one shape:
 
 ![The week — six autonomous days and a review day, one continuous loop](diagrams/week.svg)
 
-- **6 autonomous days + 1 review day, continuous.** Friday doesn't pause anything: the agent sends the review package in the morning and keeps building. Feedback and verdicts (keep / change / drop) arrive whenever Daniel gets to them and enter the work queue as ordinary items. The next day the loop is already two ticks ahead.
+- **6 autonomous days + 1 review day, continuous.** Friday doesn't pause anything: the agent sends the review package in the morning and keeps building. Feedback and verdicts (keep / change / drop) arrive whenever Daniel gets to them and enter the work queue as ordinary items. Daniel drops notes into a feedback file whenever he likes; the planner files them into the queue before the next build tick, so nothing waits for Friday, and when an item ships the planner deletes it from his file. The next day the loop is already two ticks ahead.
 - **The only permanent stop is Daniel's explicit word.** The system can pause *itself* briefly when the model budget runs dry (section 7) — that's protection, not stopping, and it resumes on its own.
 
-Inside a day, three clocks tick:
+Inside a day, four clocks tick (the three roles above, plus the watchdog):
 
 | Clock | Cadence | Model | Job |
 |---|---|---|---|
 | Creator | every 4 h | GLM 5.4 | one bounded step of the current sketch: design, implement, document |
 | Finisher | every 2 h | GLM 5.3 Flash | mechanical work: deploys, URL verifies, retries, small sketch-tier items |
+| Planner | 4× a day, 30 min before each creator tick | GLM 5.3 Flash | reads the feedback file, files new items into the queue in priority order, deletes what has shipped |
 | Watchdog | every 15 min | none — a plain script, zero tokens | heartbeat + budget guard + the notifications |
 
 **Bounded increments are the load-bearing rule.** A tick is never "finish the project"; it's "advance one step" — scaffold, or add one feature, or write the README, or ship. This is what keeps a language model honest for days: each tick ends with updated state files, so the next tick (or a crash, or a rate limit, or Daniel himself driving manually) resumes exactly where things stood.
@@ -110,7 +113,7 @@ Rate limits need no special recovery logic: a rate-limited tick fails fast (burn
 
 ## 8. What the agent is doing right now
 
-The app you're browsing has a page for this — a live log of the loop. It reads the same state files the agent writes every tick: current sketch, tick number, what the last tick did and what the next one will do, heartbeat freshness, budget gauge. It is not a dashboard someone maintains; it is the machine's own state, surfaced. When the loop is mid-sketch you can watch a step land every few hours; when it's quiet, the page says so, honestly.
+The app you're browsing has a page for this — a live log of the loop. It reads the same state files the agent writes every tick: current sketch, tick number, what the last tick did and what the next one will do, the planner's ordered queue, heartbeat freshness, budget gauge. It is not a dashboard someone maintains; it is the machine's own state, surfaced. When the loop is mid-sketch you can watch a step land every few hours; when it's quiet, the page says so, honestly.
 
 *The feed: a tiny JSON state file, pushed to a dedicated branch of this repository by every tick; this page fetches it from the raw file host every sixty seconds, and a snapshot baked into the build at deploy time stands in whenever the fetch fails.*
 
