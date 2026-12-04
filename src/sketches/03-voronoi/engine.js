@@ -136,7 +136,7 @@ function clipCloser(poly, ax, ay, bx, by) {
     const fp = p[0] * dx + p[1] * dy - c;
     const fq = q[0] * dx + q[1] * dy - c;
     if (fp <= 0) out.push(p);
-    if (fp <= 0 !== fq <= 0) {
+    if (fp < 0 !== fq < 0) {
       const t = fp / (fp - fq);
       out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
     }

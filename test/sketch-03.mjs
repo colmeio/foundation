@@ -213,6 +213,37 @@ for (const W of widths) {
   const regrown = await seeds(page);
   if (!regrown || regrown.landed < 1) fail("interact", `auto-rain did not resume after reset (${JSON.stringify(regrown)})`);
 
+  const fade = await page.evaluate(async () => {
+    const c = document.querySelector(".sk-canvas");
+    const x = c.getContext("2d");
+    const st = { frames: 0, maxStep: 0, landings: 0, prevLum: null, prevLanded: null };
+    window.__fade = st;
+    const tick = () => {
+      const d = x.getImageData(0, 0, c.width, c.height).data;
+      let s = 0;
+      let n = 0;
+      for (let k = 0; k < d.length; k += 64) {
+        s += 0.3 * d[k] + 0.6 * d[k + 1] + 0.1 * d[k + 2];
+        n++;
+      }
+      const m = /(\d+)\/(\d+) seeds/.exec(document.querySelector(".sk-readout")?.textContent || "");
+      const landed = m ? +m[1] : -1;
+      if (st.prevLanded !== null && landed > st.prevLanded) st.landings += landed - st.prevLanded;
+      st.prevLanded = landed;
+      const lum = s / n;
+      if (st.prevLum !== null) st.maxStep = Math.max(st.maxStep, Math.abs(lum - st.prevLum));
+      st.prevLum = lum;
+      st.frames++;
+      if (st.frames < 270) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await page.waitForFunction(() => window.__fade && window.__fade.frames >= 270, null, { timeout: 15000 });
+  const fadeStats = await page.evaluate(() => ({ maxStep: +window.__fade.maxStep.toFixed(2), landings: window.__fade.landings, frames: window.__fade.frames }));
+  report.landingFade = fadeStats;
+  if (fadeStats.landings < 3) fail("landing-fade", `fewer than 3 landings observed in 4.5 s (${fadeStats.landings})`);
+  if (fadeStats.maxStep > 2) fail("landing-fade", `plane jumps ${fadeStats.maxStep} luminance in one frame at a landing (continuity broken)`);
+
   await page.click(".sk-auto");
   await page.waitForTimeout(200);
   const autoState = await page.evaluate(() => {

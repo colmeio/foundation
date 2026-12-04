@@ -73,6 +73,18 @@ for (const [W, H, name] of [
   for (const id of ids) {
     await page.evaluate((id) => document.getElementById("room-" + id).scrollIntoView({ block: "center" }), id);
     await page.waitForTimeout(2200);
+    if (id === "03-voronoi") {
+      await page
+        .waitForFunction(
+          () => {
+            const m = /(\d+)\/(\d+) seeds/.exec(document.querySelector('.room-stage[data-id="03-voronoi"] .sk-readout')?.textContent || "");
+            return m && +m[1] >= 6;
+          },
+          null,
+          { timeout: 12000, polling: 250 }
+        )
+        .catch(() => {});
+    }
     const a = await artOf(page, id);
     if (!a) bad(`${name} ${id} not mounted when scrolled into view`);
     else if (a.art < 0.02) bad(`${name} ${id} canvas reads blank: art ${a.art}`);

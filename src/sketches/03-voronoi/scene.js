@@ -37,6 +37,13 @@ function trace(g, poly) {
   g.closePath();
 }
 
+function blit(dst, layer) {
+  dst.save();
+  dst.setTransform(1, 0, 0, 1, 0, 0);
+  dst.drawImage(layer, 0, 0);
+  dst.restore();
+}
+
 export class Scene {
   constructor(canvas) {
     this.c = canvas;
@@ -118,18 +125,12 @@ export class Scene {
     if (!world.dirty && !this.needRaster) return;
     this.syncRgbs(world);
     const { w, h, bctx, pctx } = this;
-    const [base, prev] = this.layers;
+    const [base] = this.layers;
     const grew = this.hasBase && world.sites.length > this.prevCount;
     if (grew) {
       const u = this.prevReady ? this.ease(world.t) : 1;
-      pctx.globalAlpha = 1;
-      pctx.fillStyle = `rgb(${this.k.paper})`;
-      pctx.fillRect(0, 0, w, h);
-      pctx.globalAlpha = 1 - u;
-      pctx.drawImage(prev, 0, 0, w, h);
       pctx.globalAlpha = u;
-      pctx.drawImage(base, 0, 0, w, h);
-      pctx.globalAlpha = 1;
+      blit(pctx, base);
       this.fadeT0 = world.t;
     }
     this.prevReady = grew;
@@ -139,6 +140,7 @@ export class Scene {
     bctx.fillStyle = paper;
     bctx.fillRect(0, 0, w, h);
     for (let i = 0; i < polys.length; i++) {
+      if (polys[i].length < 3) continue;
       bctx.fillStyle = `rgb(${this.rgbs[i]})`;
       trace(bctx, polys[i]);
       bctx.fill();
@@ -147,6 +149,7 @@ export class Scene {
     bctx.lineWidth = SEAM;
     bctx.strokeStyle = `rgb(${mixArr(this.k.paper, this.k.mossInk, 0.5)})`;
     for (const p of polys) {
+      if (p.length < 3) continue;
       trace(bctx, p);
       bctx.stroke();
     }
@@ -167,11 +170,11 @@ export class Scene {
       const a = k * k;
       const u = this.prevReady ? this.ease(world.t) : 1;
       if (u < 1) {
-        g.globalAlpha = a * (1 - u);
-        g.drawImage(this.layers[1], 0, 0, w, h);
+        g.globalAlpha = a;
+        blit(g, this.layers[1]);
       }
       g.globalAlpha = a * u;
-      g.drawImage(this.layers[0], 0, 0, w, h);
+      blit(g, this.layers[0]);
       g.globalAlpha = 1;
     }
     g.fillStyle = this.vig;
