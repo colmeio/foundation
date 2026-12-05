@@ -105,21 +105,22 @@ for (const [W, H, name] of [
   const dom = await page.evaluate(() => {
     const shadows = [...document.querySelectorAll(".card, .room-stage, .atlas-link, .room-enter, .room-label")].map((e) => getComputedStyle(e).boxShadow).filter((v) => v !== "none");
     const numColors = [...document.querySelectorAll(".room-num")].map((n) => getComputedStyle(n).color);
-    const fieldInks = [...document.querySelectorAll(".card-field")].map((n) => getComputedStyle(n).color);
+    const metaTags = document.querySelectorAll(".card-meta, .card-field, .chip").length;
     const anims = ["hero-kicker", "hero-title", "hero-sub", "atlas"].map((c) => {
       const a = document.querySelector("." + c).getAnimations()[0];
       return a ? a.effect.getTiming().delay + "/" + a.effect.getTiming().duration : "none";
     });
     const scroll = document.querySelector("#room-05-turing .room-title").getAnimations()[0];
-    return { shadows, numColors, fieldInks, anims, scrollTimeline: scroll ? scroll.timeline.constructor.name : "none" };
+    return { shadows, numColors, metaTags, anims, scrollTimeline: scroll ? scroll.timeline.constructor.name : "none" };
   });
   if (dom.shadows.length) bad(`${name} drop shadows present: ${dom.shadows.length}`);
   else ok(`${name} no drop shadows on gallery furniture`);
+  if (dom.metaTags) bad(`${name} status tag or field label still on the cards: ${dom.metaTags}`);
+  else ok(`${name} cards carry number, title, pitch, link and preview only`);
   if (!/ScrollTimeline|ViewTimeline/.test(dom.scrollTimeline)) bad(`${name} room title is not on a scroll timeline: ${dom.scrollTimeline}`);
   else ok(`${name} room titles reveal on a ${dom.scrollTimeline}`);
   ok(`${name} hero cast delay/duration ${dom.anims.join(" ")}`);
   ok(`${name} numeral colors ${[...new Set(dom.numColors)].join(" | ")}`);
-  ok(`${name} field inks ${[...new Set(dom.fieldInks)].join(" | ")}`);
   if (errors.length) bad(`${name} console: ${errors.join(" | ")}`);
   else ok(`${name} zero console errors`);
   await page.close();

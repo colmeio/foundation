@@ -54,7 +54,7 @@ async function layout(page) {
   return page.evaluate(() => {
     const vp = { w: innerWidth, h: innerHeight };
     const doc = document.documentElement;
-    const sels = ".sk-canvas, .sk-bar button, .sk-ctl input, .sk-ctl output, .sk-hint, .sk-readout, .back, .project h1, .chip";
+    const sels = ".sk-canvas, .sk-bar button, .sk-ctl input, .sk-ctl output, .sk-hint, .sk-readout, .back, .project h1";
     const bad = [];
     for (const el of document.querySelectorAll(sels)) {
       const R = el.getBoundingClientRect();

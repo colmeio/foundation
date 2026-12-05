@@ -12,10 +12,6 @@ function room(s, i) {
     <section class="card room room-${layouts[i % layouts.length]}" data-accent="${s.accent}" id="room-${s.id}" aria-labelledby="t-${s.id}">
       <div class="room-label">
         <span class="room-num" aria-hidden="true">${pad(i)}</span>
-        <div class="card-meta">
-          <p class="card-field">${s.field}</p>
-          <span class="chip">${s.status}</span>
-        </div>
         <h2 class="room-title" id="t-${s.id}">${s.title}</h2>
         <p class="room-pitch">${s.pitch}</p>
         <a class="room-enter" href="#/sketch/${s.id}"><span>Enter the sketch</span>${arrow}</a>

@@ -114,7 +114,7 @@
   top: 24px;
   z-index: 1;
   grid-column: 1 / span 5;
-  padding-top: 54px;
+  padding-top: 80px;
 }
 
 .room-stage {
@@ -148,7 +148,7 @@
   grid-column: 1 / span 7;
   grid-row: 2;
   margin-top: 30px;
-  padding-top: 54px;
+  padding-top: 80px;
 }
 
 .room-num {
@@ -376,7 +376,7 @@
     grid-column: 1;
     grid-row: auto;
     margin-top: 0;
-    padding-top: 0;
+    padding-top: 28px;
   }
 
   .room-stage,
