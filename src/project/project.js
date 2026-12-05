@@ -40,12 +40,8 @@ export function render(el, id) {
         <span>all sketches</span>
       </a>
       <div class="project-head">
-        <div class="card-meta enter" style="--i:2">
-          <p class="card-field">${s.field}</p>
-          <span class="chip">${s.status}</span>
-        </div>
-        <h1 class="enter" style="--i:3">${s.title}</h1>
-        <p class="project-pitch enter" style="--i:4">${s.pitch}</p>
+        <h1 class="enter" style="--i:2">${s.title}</h1>
+        <p class="project-pitch enter" style="--i:3">${s.pitch}</p>
       </div>
       ${stage}
       <section class="project-note enter" style="--i:7">

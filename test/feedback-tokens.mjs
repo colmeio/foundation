@@ -38,7 +38,7 @@ async function probe(page) {
         return h ? getComputedStyle(h).fontWeight : null;
       })(),
       buttonFont: fam("button"),
-      chipFont: fam(".chip, .now-qchip, .wip-tag"),
+      metaTags: document.querySelectorAll(".chip, .card-meta, .card-field").length,
       strongFont: fam(".doc-body strong, .sk-readout b"),
       strongWeight: (() => {
         const s = document.querySelector(".doc-body strong, .sk-readout b");
@@ -67,7 +67,7 @@ for (const W of widths) {
   let r = await probe(page);
   check(`home-${W} fonts loaded`, r.syneLoaded && r.spinnakerLoaded, r.fontFiles.join("+"));
   check(`home-${W} body is Spinnaker / h1 is Syne 800`, r.bodyFont === SPIN && r.h1Font === SYNE && r.h1Weight === "800");
-  check(`home-${W} chip voice is Syne`, r.chipFont === SYNE);
+  check(`home-${W} no status chip or field label on the cards`, r.metaTags === 0, String(r.metaTags));
   check(`home-${W} prose voice is Spinnaker`, r.proseFont === SPIN);
   check(`home-${W} GitHub mark present`, r.ghMark && r.ghLabel === "Foundation on GitHub");
   check(`home-${W} footer copy without Friday`, r.footerText === "made by a machine · reviewed by a human", r.footerText);
@@ -86,6 +86,7 @@ for (const W of widths) {
     const q = await probe(page);
     check(`${name}-${W} view`, q.view === (name === "sketch" ? "project" : name));
     check(`${name}-${W} wip tags = ${wantWip}`, q.wipTags === wantWip, String(q.wipTags));
+    check(`${name}-${W} no status chip or field label`, q.metaTags === 0, String(q.metaTags));
     check(`${name}-${W} fonts loaded`, q.syneLoaded && q.spinnakerLoaded);
     check(`${name}-${W} zero console errors`, errs.length === 0, errs.join(" | "));
     if (name === "sketch") {

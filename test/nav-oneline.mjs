@@ -1,9 +1,11 @@
 import { chromium } from "playwright";
+import { readFileSync } from "node:fs";
 
 const exe = process.env.PROBE_CHROME || "/root/.cache/ms-playwright/chromium-1255/chrome-linux-arm64/chrome";
-const base = process.env.PROBE_BASE || "http://127.0.0.1:4173/";
+const base = process.env.PROBE_BASE || "http://localhost:4173/";
 const widths = [320, 360, 390, 480, 1440];
 const routes = ["#/", "#/docs", "#/now"];
+const snapshot = readFileSync(new URL("../src/live/snapshot.json", import.meta.url));
 
 const browser = await chromium.launch({ executablePath: exe, args: ["--no-sandbox"] });
 let bad = 0;
@@ -14,6 +16,7 @@ for (const route of routes) {
     const errors = [];
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     page.on("pageerror", (e) => errors.push(String(e)));
+    await page.route(/raw\.githubusercontent\.com/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: snapshot }));
     await page.goto(base + route, { waitUntil: "networkidle" });
     await page.waitForTimeout(route === "#/docs" ? 1600 : 900);
     const m = await page.evaluate(() => {
