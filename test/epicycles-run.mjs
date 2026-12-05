@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { resampleClosed, epicyclesFromPoints, traceAt, closeStroke, smooth } from "../src/sketches/01-epicycles/fourier.js";
 import { SHAPES, normalize } from "../src/sketches/01-epicycles/shapes.js";
-import { WORKLET, PITCH, MAX } from "../src/sketches/01-epicycles/audio.js";
 
 let n = 0;
 const t = (name, fn) => {
@@ -73,20 +72,6 @@ t("presets still normalise into the frame (y up, <= 0.95 half-extent)", () => {
     const ext = Math.max(...pts.map((p) => Math.abs(p.x)), ...pts.map((p) => Math.abs(p.y)));
     assert.ok(ext <= 0.9501 && ext > 0.9, `${s.id} ext ${ext}`);
   }
-});
-
-t("worklet source parses and registers", () => {
-  new Function(WORKLET);
-  assert.ok(WORKLET.includes("registerProcessor('additive'"));
-  assert.ok(!WORKLET.includes("${"), "unresolved template");
-});
-
-t("pitch: 0.25 loops/s gives a 110 Hz loop tone", () => {
-  assert.equal(0.25 * PITCH, 110);
-});
-
-t("partials cap matches the circles slider ceiling", () => {
-  assert.equal(MAX, 120);
 });
 
 console.log(`\n${n} tests passed`);

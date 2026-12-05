@@ -2,7 +2,6 @@ import "./sketch.css";
 import { SHAPES, normalize } from "./shapes.js";
 import { resampleClosed, epicyclesFromPoints, closeStroke, smooth, traceAt } from "./fourier.js";
 import { Scene } from "./scene.js";
-import { Additive, PITCH } from "./audio.js";
 
 const N = 256;
 const MIN_PTS = 6;
@@ -20,7 +19,7 @@ export function mount(root) {
   root.innerHTML = `
     <div class="sk-wrap">
       <figure class="sk-stage enter" style="--i:5">
-        <div class="sk-view"><canvas class="sk-canvas" aria-label="Epicycles canvas — drag to draw your own line"></canvas></div>
+        <div class="sk-view"><canvas class="sk-canvas" aria-label="Epicycles canvas, drag to draw your own line"></canvas></div>
         <figcaption class="sk-hint">drag on the canvas to draw your own line</figcaption>
       </figure>
       <aside class="sk-bar enter" style="--i:6" aria-label="Sketch controls">
@@ -39,7 +38,6 @@ export function mount(root) {
             <button class="sk-pause" type="button" aria-pressed="false">pause</button>
             <button class="sk-dots on" type="button" aria-pressed="true">target dots</button>
             <button class="sk-clear" type="button">clear ink</button>
-            <button class="sk-sound" type="button" aria-pressed="false" title="hear the drawing — every circle is an oscillator; x feeds the left channel, y the right; tempo is pitch">sound off</button>
           </div>
         </div>
         <div class="sk-sec">
@@ -52,7 +50,6 @@ export function mount(root) {
 
   const canvas = root.querySelector(".sk-canvas");
   const scene = new Scene(canvas);
-  const audio = new Additive();
   const seg = root.querySelector(".sk-seg");
   const countIn = root.querySelector(".sk-count");
   const countOut = root.querySelector(".sk-count-out");
@@ -61,7 +58,6 @@ export function mount(root) {
   const dotsBtn = root.querySelector(".sk-dots");
   const clearBtn = root.querySelector(".sk-clear");
   const pauseBtn = root.querySelector(".sk-pause");
-  const soundBtn = root.querySelector(".sk-sound");
   const spec = root.querySelector(".sk-spec");
   const readout = root.querySelector(".sk-readout");
 
@@ -119,8 +115,7 @@ export function mount(root) {
   function refresh() {
     const used = eps.slice(0, scene.count);
     const maxF = used.reduce((m, e) => Math.max(m, Math.abs(e.freq)), 0);
-    const hz = audio.on ? `<br><b>${Math.round(scene.speed * PITCH)}</b> Hz loop` : "";
-    readout.innerHTML = `<b>${scene.count}</b> circles<br><b>${maxF}</b> turns / loop<br><b>${scene.speed.toFixed(2)}</b> loops / s${hz}<br><b>${shape.label}</b>`;
+    readout.innerHTML = `<b>${scene.count}</b> circles<br><b>${maxF}</b> turns / loop<br><b>${scene.speed.toFixed(2)}</b> loops / s<br><b>${shape.label}</b>`;
     countOut.textContent = scene.count;
     speedOut.textContent = scene.speed.toFixed(2);
     drawSpectrum();
@@ -181,7 +176,6 @@ export function mount(root) {
     eps = epicyclesFromPoints(pts);
     scene.setEpicycles(eps, pts);
     syncSeg();
-    audio.sync(scene, "set");
     if (reduce) {
       scene.paused = true;
       syncPause();
@@ -196,26 +190,7 @@ export function mount(root) {
 
   function setPaused(p) {
     scene.paused = p;
-    audio.setPaused(p);
     syncPause();
-  }
-
-  async function toggleSound() {
-    if (!audio.supported) return;
-    if (audio.on) audio.disable(scene);
-    else await audio.enable(scene);
-    syncSound();
-    refresh();
-  }
-
-  function syncSound() {
-    soundBtn.classList.toggle("on", audio.on);
-    soundBtn.textContent = audio.on ? "sound on" : "sound off";
-    soundBtn.setAttribute("aria-pressed", String(audio.on));
-    if (!audio.supported) {
-      soundBtn.disabled = true;
-      soundBtn.title = "AudioWorklet is not available in this browser";
-    }
   }
 
   let stroke = null;
@@ -261,7 +236,7 @@ export function mount(root) {
       id: "yours",
       label: "yours",
       points: () => normalize(closed),
-      hint: "your line — draw again to replace it",
+      hint: "your line, draw again to replace it",
     };
     rebuildSeg();
     load(userShape);
@@ -271,14 +246,12 @@ export function mount(root) {
     stopRamp();
     scene.recording = true;
     scene.setCount(+countIn.value);
-    audio.sync(scene, "count");
     if (reduce && eps.length) prefillStatic();
     refresh();
   });
 
   speedIn.addEventListener("input", () => {
     scene.setSpeed(+speedIn.value);
-    audio.sync(scene, "speed");
     refresh();
   });
 
@@ -300,19 +273,10 @@ export function mount(root) {
     e.currentTarget.blur();
   });
 
-  soundBtn.addEventListener("click", async (e) => {
-    e.currentTarget.blur();
-    await toggleSound();
-  });
-
   const onKey = (e) => {
     if (e.code === "Space") {
       e.preventDefault();
       setPaused(!scene.paused);
-      return;
-    }
-    if (e.key === "s" || e.key === "S") {
-      toggleSound();
       return;
     }
     const d = parseInt(e.key, 10);
@@ -327,7 +291,6 @@ export function mount(root) {
   };
 
   rebuildSeg();
-  syncSound();
   load(SHAPES[0]);
   if (reduce) {
     scene.paused = true;
@@ -338,8 +301,6 @@ export function mount(root) {
     dead = true;
     stopRamp();
     window.removeEventListener("keydown", onKey);
-    if (audio.on) audio.disable(scene);
-    audio.dispose();
     scene.destroy();
     root.innerHTML = "";
   };
