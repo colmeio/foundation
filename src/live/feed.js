@@ -14,20 +14,37 @@ function ageSeconds(ts) {
   return s > 0 ? s : 0;
 }
 
-export function derive(state, live) {
+const entry = (e) => ({
+  ts: Number(e && e.ts) > 0 && Number(e && e.ts) < 4e10 ? Number(e.ts) : 0,
+  by: String((e && e.by) || ""),
+  model: String((e && e.model) || ""),
+  text: String((e && e.text) || ""),
+  status: e && (e.status === "current" || e.status === "next") ? e.status : "done",
+});
+
+export function normalizeLog(state) {
+  if (Array.isArray(state.log) && state.log.length) return state.log.map(entry);
+  const out = [];
   const last = state.last_tick || {};
+  if (last.summary) {
+    out.push(entry({ ts: last.ts || state.ts, by: last.by, model: last.model, text: last.summary, status: "done" }));
+  }
+  const pending = (Array.isArray(state.queue) ? state.queue : []).filter((q) => q && q.status !== "done");
+  const task = (q, status) => q && out.push(entry({ ts: 0, by: q.lane || "", text: q.item || q.id, status }));
+  task(pending[0], "current");
+  task(pending[1], "next");
+  return out;
+}
+
+export function derive(state, live) {
   return {
     live,
     status: state.status || "unknown",
-    phase: state.phase || "",
     heartbeatMin: Math.round(ageSeconds(state.heartbeat) / 60),
     ts: state.ts || 0,
-    updatedMin: state.ts ? Math.round(ageSeconds(state.ts) / 60) : 0,
-    by: last.by || "",
-    model: last.model || "",
-    summary: last.summary || "",
-    queue: Array.isArray(state.queue) ? state.queue : [],
+    queue: Array.isArray(state.queue) ? state.queue.filter((q) => q && q.id) : [],
     budget: state.budget || null,
+    log: normalizeLog(state),
   };
 }
 

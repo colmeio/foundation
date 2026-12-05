@@ -68,10 +68,24 @@ ok(snap.loop === "foundation", "snapshot loop field");
 ok(typeof snap.status === "string", "snapshot status field");
 ok(typeof snap.ts === "number" && snap.ts > 1.7e9, "snapshot ts field");
 ok(typeof snap.heartbeat === "number" && snap.heartbeat > 1.7e9, "snapshot heartbeat field");
-ok(Array.isArray(snap.queue) && snap.queue.length === 8, "snapshot queue length " + (snap.queue || []).length);
+ok(
+  Array.isArray(snap.queue) && snap.queue.length >= 8 && snap.queue.every((q) => q && typeof q.id === "string" && typeof q.status === "string"),
+  "snapshot queue shape " + (snap.queue || []).length
+);
 ok(!!(snap.last_tick && snap.last_tick.summary), "snapshot last_tick summary missing");
 ok(!!snap.budget, "snapshot budget missing");
 ok(!!snap.site, "snapshot site missing");
+ok(
+  Array.isArray(snap.log) &&
+    snap.log.length >= 3 &&
+    snap.log.length <= 17 &&
+    snap.log[0].status === "current" &&
+    snap.log.at(-1).status === "next" &&
+    snap.log.filter((e) => e.status === "done").length <= 15 &&
+    snap.log.every((e) => Number(e.ts) >= 0 && typeof e.text === "string" && e.text.length > 0 && typeof e.by === "string" && typeof e.model === "string") &&
+    !/[—–]/.test(JSON.stringify(snap.log)),
+  "snapshot log shape (current first, <=15 done, next last, no em-dash) " + (snap.log || []).map((e) => e.status).join(",")
+);
 
 const feedSrc = readFileSync("src/live/feed.js", "utf8");
 ok(feedSrc.includes("raw.githubusercontent.com/colmeio/foundation/live/state-live.json"), "feed url missing");

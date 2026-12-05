@@ -25,6 +25,7 @@
 
   --font-display: "Syne Variable", "Syne", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Spinnaker", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --t-fast: 180ms;
   --t-med: 480ms;
