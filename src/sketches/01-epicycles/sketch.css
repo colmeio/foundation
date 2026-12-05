@@ -111,6 +111,10 @@
   gap: 7px;
 }
 
+.sk-row > button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .sk-ctl {
   display: flex;
   align-items: center;

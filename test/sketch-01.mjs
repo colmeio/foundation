@@ -44,15 +44,46 @@ async function layout(page) {
       .concat([...document.querySelectorAll(".sk-row button")])
       .filter((b) => b.getBoundingClientRect().height < 43.5)
       .map((b) => b.textContent);
+    const row = document.querySelector(".sk-row");
+    const rr = row?.getBoundingClientRect();
+    const box = (sel) => document.querySelector(sel)?.getBoundingClientRect();
+    const clearR = box(".sk-clear");
+    const pauseR = box(".sk-pause");
+    const dotsR = box(".sk-dots");
     return {
       vp,
       seg: seg.length,
       segLabels: seg.map((b) => b.textContent),
       readout: document.querySelector(".sk-readout")?.textContent || "",
+      row: {
+        count: row ? row.querySelectorAll("button").length : 0,
+        labels: row ? [...row.querySelectorAll("button")].map((b) => b.textContent) : [],
+        clearSpansRow: !!rr && !!clearR && Math.abs(clearR.left - rr.left) < 1 && Math.abs(clearR.right - rr.right) < 1,
+        togglesShareRow: !!pauseR && !!dotsR && Math.abs(pauseR.top - dotsR.top) < 1,
+        clearBelow: !!clearR && !!pauseR && clearR.top >= pauseR.bottom - 1,
+      },
+      soundControl: !!document.querySelector(".sk-sound"),
+      hearingHeading: [...document.querySelectorAll("h2")].some((h) => /hearing/i.test(h.textContent)),
       hOverflow: doc.scrollWidth > vp.w + 1,
       clipped: bad.length ? bad : "none",
       smallTargets: small.length ? small : "none",
     };
+  });
+}
+
+async function spyAudio(page) {
+  await page.addInitScript(() => {
+    window.__audioBuilt = 0;
+    for (const k of ["AudioContext", "webkitAudioContext", "OfflineAudioContext"]) {
+      const O = window[k];
+      if (typeof O !== "function") continue;
+      window[k] = new Proxy(O, {
+        construct(t, a, n) {
+          window.__audioBuilt++;
+          return Reflect.construct(t, a, n);
+        },
+      });
+    }
   });
 }
 
@@ -62,6 +93,7 @@ async function openSketch(page) {
     if (m.type() === "error") errors.push(m.text());
   });
   page.on("pageerror", (e) => errors.push(String(e)));
+  await spyAudio(page);
   await page.goto(base + "#/sketch/01-epicycles", { waitUntil: "networkidle" });
   await page.waitForSelector(".sk-canvas", { timeout: 10000 });
   await page.waitForTimeout(3400);
@@ -81,6 +113,12 @@ for (const W of widths) {
   if (m.clipped !== "none") fail(key, `clipped: ${m.clipped}`);
   if (m.smallTargets !== "none") fail(key, `touch targets < 44px: ${m.smallTargets}`);
   if (m.inkPixels < 1500) fail(key, `canvas not inked (${m.inkPixels} px)`);
+  if (m.row.count !== 3) fail(key, `control row has ${m.row.count} buttons, expected 3`);
+  if (!m.row.clearSpansRow || !m.row.togglesShareRow || !m.row.clearBelow)
+    fail(key, "control row shape: " + JSON.stringify(m.row));
+  if (m.soundControl) fail(key, "sound control still present");
+  if (m.hearingHeading) fail(key, "What you're hearing block still rendered");
+  if (/Hz/.test(m.readout)) fail(key, `Hz in readout: ${m.readout}`);
   report[key] = m;
   if (W === 390) await page.screenshot({ path: `${outDir}/sketch01-390.png` });
   await page.close();
@@ -113,16 +151,18 @@ for (const W of widths) {
   await page.click(".sk-pause");
   const resumed = await page.evaluate(() => document.querySelector(".sk-pause")?.textContent);
   if (resumed !== "pause") fail("interact", `resume label ${resumed}`);
-  try {
-    await page.click(".sk-sound");
-    await page.waitForFunction(() => document.querySelector(".sk-sound")?.textContent === "sound on", null, { timeout: 8000 });
-    const hz = await page.evaluate(() => document.querySelector(".sk-readout")?.textContent);
-    if (!/Hz/.test(hz || "")) fail("interact", "sound on but no Hz readout");
-    await page.click(".sk-sound");
-    await page.waitForFunction(() => document.querySelector(".sk-sound")?.textContent === "sound off", null, { timeout: 8000 });
-  } catch (e) {
-    fail("interact", "sound toggle failed: " + e.message.split("\n")[0]);
-  }
+  const beforeS = await page.evaluate(() => document.querySelector(".sk-readout")?.textContent);
+  await page.keyboard.press("s");
+  await page.keyboard.press("S");
+  await page.waitForTimeout(250);
+  const afterS = await page.evaluate(() => ({
+    readout: document.querySelector(".sk-readout")?.textContent,
+    pause: document.querySelector(".sk-pause")?.textContent,
+    audio: window.__audioBuilt,
+  }));
+  if (afterS.readout !== beforeS || afterS.pause !== "pause" || afterS.audio !== 0)
+    fail("interact", "s key still wired or audio built: " + JSON.stringify(afterS));
+  report.silent = afterS;
   await page.click(".sk-clear");
   await page.waitForTimeout(400);
   const cleared = await inked(page, 0);
@@ -140,6 +180,7 @@ for (const W of widths) {
     if (m.type() === "error") errors.push(m.text());
   });
   page.on("pageerror", (e) => errors.push(String(e)));
+  await spyAudio(page);
   await page.goto(base + "#/sketch/01-epicycles", { waitUntil: "networkidle" });
   await page.waitForSelector(".sk-canvas", { timeout: 10000 });
   await page.waitForTimeout(900);
@@ -147,9 +188,12 @@ for (const W of widths) {
   m.consoleErrors = errors.length ? errors : "none";
   m.inkPixels = await inked(page);
   m.pauseLabel = await page.evaluate(() => document.querySelector(".sk-pause")?.textContent);
+  m.audioBuilt = await page.evaluate(() => window.__audioBuilt);
   if (m.pauseLabel !== "play") fail("reduced-motion", `not paused: ${m.pauseLabel}`);
   if (m.inkPixels < 1500) fail("reduced-motion", `static prefill missing (${m.inkPixels})`);
   if (m.consoleErrors !== "none") fail("reduced-motion", `console errors: ${errors.join(" | ")}`);
+  if (m.audioBuilt !== 0) fail("reduced-motion", `audio context built ${m.audioBuilt}x`);
+  if (m.row.count !== 3 || !m.row.clearSpansRow) fail("reduced-motion", "control row shape: " + JSON.stringify(m.row));
   await page.click(".sk-pause");
   await page.waitForTimeout(1200);
   m.inkAfterPlay = await inked(page);

@@ -9,7 +9,7 @@ export const sketches = [
     id: "01-epicycles",
     title: "Epicycles",
     field: "Fourier analysis",
-    pitch: "A pen rides circles that ride circles — and when the drawing is done, it plays back as a chord.",
+    pitch: "A pen rides circles that ride circles, and the line it leaves behind is any drawing you like.",
     concept: "Any closed line is a sum of rotating circles. Draw enough of them, one riding the next, and their tips trace the line exactly — that is a Fourier series.",
     accent: "ember",
     status: "live",
@@ -21,10 +21,8 @@ export const sketches = [
       seeing:
         "A pen is riding a chain of circles, and the line it leaves behind is a drawing — a butterfly, a heart, any closed line at all. Each circle sits on the rim of the one before it and spins at its own speed; the pen is the last rim in the chain. With enough circles the pen retraces the original line exactly. The faint dots are the original samples, shown only so you can see what the machine is aiming at — it never looks at them again while drawing.",
       how: "This is a Fourier series, performed instead of derived. Any closed curve can be written as a sum of rotating arrows — one term per circle. When a line arrives, the machine measures it and works out each circle's size and starting angle; that measuring step is the Fourier transform. Then it just lets the circles spin and follows the tip. Fewer circles give a loose, wobbly impression; more circles snap the drawing into focus — try the slider.",
-      sound:
-        "Turn sound on and the drawing becomes a chord. Every circle in the chain is one oscillator: the pen's horizontal motion feeds your left ear, its vertical motion your right, and the tempo slider sets the pitch — a faster pen is a higher tone. What you hear is literally the same sum of circles, played through air instead of ink. It starts only when you press the button, and the button turns it off again.",
       play:
-        "Draw on the canvas and the machine rebuilds your line from circles. Open strokes are retraced backwards so they close without a seam. The side bar tunes the machine: circles trades fidelity for abstraction, tempo sets the pace, target dots show the samples. Keyboard: space pauses, s toggles sound, number keys load lines — 1–5 are the presets, 6 becomes your line once you have drawn one.",
+        "Draw on the canvas and the machine rebuilds your line from circles. Open strokes are retraced backwards so they close without a seam. The side bar tunes the machine: circles trades fidelity for abstraction, tempo sets the pace, target dots show the samples. Keyboard: space pauses, number keys load lines, 1 to 5 are the presets and 6 becomes your line once you have drawn one.",
     },
   },
   {
