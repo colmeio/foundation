@@ -1,27 +1,27 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796457862,
+ "ts": 1796465033,
  "phase": "feedback",
  "current": null,
  "last_tick": {
-  "ts": 1796457862,
+  "ts": 1796465033,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "07:59Z finisher quiet pass #4 (LAST pre-anchor): all green, baseline UNCHANGED (main beabb16, run 47461093411, index-p64rTMJG.js), creator glm-5.4 ok, next anchor 10:00Z, no 429, tree untouched"
+  "summary": "09:59Z quiet pass #5 (post-planner, last pre-anchor): all green, baseline unchanged (beabb16/run 47461093411/index-p64rTMJG.js), creator 10:00Z anchor launching, planner 09:30Z queued P7.7+QA-2, no sketch work"
  },
- "heartbeat": 1796450670,
+ "heartbeat": 1796464944,
  "queue": [
   {
-   "id": "P7.3",
-   "status": "done"
-  },
-  {
-   "id": "P7.4",
+   "id": "P7.5",
    "status": "queued"
   },
   {
-   "id": "P7.5",
+   "id": "P7.7",
+   "status": "queued"
+  },
+  {
+   "id": "P7.4",
    "status": "queued"
   },
   {
@@ -37,8 +37,16 @@
    "status": "queued"
   },
   {
+   "id": "QA-2",
+   "status": "queued"
+  },
+  {
    "id": "P6",
    "status": "queued"
+  },
+  {
+   "id": "P7.3",
+   "status": "done"
   },
   {
    "id": "P1",
