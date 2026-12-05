@@ -15,7 +15,7 @@ function ageSeconds(ts) {
 }
 
 const entry = (e) => ({
-  ts: Number(e && e.ts) || 0,
+  ts: Number(e && e.ts) > 0 && Number(e && e.ts) < 4e10 ? Number(e.ts) : 0,
   by: String((e && e.by) || ""),
   model: String((e && e.model) || ""),
   text: String((e && e.text) || ""),
@@ -37,17 +37,11 @@ export function normalizeLog(state) {
 }
 
 export function derive(state, live) {
-  const last = state.last_tick || {};
   return {
     live,
     status: state.status || "unknown",
-    phase: state.phase || "",
     heartbeatMin: Math.round(ageSeconds(state.heartbeat) / 60),
     ts: state.ts || 0,
-    updatedMin: state.ts ? Math.round(ageSeconds(state.ts) / 60) : 0,
-    by: last.by || "",
-    model: last.model || "",
-    summary: last.summary || "",
     queue: Array.isArray(state.queue) ? state.queue.filter((q) => q && q.id) : [],
     budget: state.budget || null,
     log: normalizeLog(state),

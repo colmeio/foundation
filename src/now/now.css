@@ -325,10 +325,6 @@
     padding-left: 26px;
   }
 
-  .log-row[data-status="next"] .log-text {
-    padding-left: 26px;
-  }
-
   .now-meta {
     grid-template-columns: 1fr;
   }
