@@ -1,22 +1,36 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796501500,
+ "ts": 1796508854,
  "phase": "feedback",
  "last_tick": {
-  "ts": 1796501500,
+  "ts": 1796508854,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "P8.1 handoff closed: #/now CLI log live on main (PR 22), finisher verified 17/17, feed moved to log[]"
+  "summary": "pre-anchor quiet pass all green, baseline unchanged @850fa26a, creator 22:00Z anchor in flight, current now..."
  },
- "heartbeat": 1796501500,
+ "heartbeat": 1796508530,
  "log": [
   {
-   "ts": 1796501500,
+   "ts": 1796508854,
    "by": "finisher",
    "model": "",
-   "text": "epicycles: remove the Pentagram preset from the shape picker",
+   "text": "now: remove the budget section and drop the WIP tag from #/now (feedback: \"- [ ] Remove budget section...",
    "status": "current"
+  },
+  {
+   "ts": 1796504400,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "LAST PRE-ANCHOR QUIET PASS, substance all green (flash OFF-PEAK 0.2x), NO sketch work, NO tree writes",
+   "status": "done"
+  },
+  {
+   "ts": 1796504400,
+   "by": "planner",
+   "model": "glm-5.3-flash",
+   "text": "queued P8.2,P8.3,P7.8,P7.9",
+   "status": "done"
   },
   {
    "ts": 1796497200,
@@ -110,38 +124,48 @@
    "status": "done"
   },
   {
-   "ts": 1796450400,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "QUIET PASS #3 = KICKOFF-CHECK, all green (flash OFF-PEAK 0.2x)",
-   "status": "done"
-  },
-  {
-   "ts": 1796443200,
-   "by": "kickoff",
-   "model": "glm-5.3-flash",
-   "text": "WEEK-2 KICKOFF (flash, off-peak): week block set to id 2 / label quiet / start 2026-12-05 / review...",
-   "status": "done"
-  },
-  {
    "ts": 0,
    "by": "finisher",
    "model": "",
-   "text": "a11y fix: range slider thumbs <44px touch target gallery-wide (QA note on P2.3 - inherited from 01/02, not...",
+   "text": "docs: remove the WIP tag from #/docs (feedback: \"- [ ] We can also remove the WIP tag from docs\")",
    "status": "next"
   }
  ],
  "queue": [
+  {
+   "id": "P8.2",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "finisher",
+   "item": "now: remove the budget section and drop the WIP tag from #/now (feedback: \"- [ ] Remove budget section..."
+  },
+  {
+   "id": "P8.3",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "finisher",
+   "item": "docs: remove the WIP tag from #/docs (feedback: \"- [ ] We can also remove the WIP tag from docs\")"
+  },
+  {
+   "id": "P7.8",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "creator",
+   "item": "sketch cards: remove the LIVE/in-progress tag and the item subsection (fourier analysis, orbital..."
+  },
+  {
+   "id": "P7.9",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "creator",
+   "item": "link every mention of Daniel or 'human' (referring to Daniel) to Daniel's portfolio (feedback: \"- [..."
+  },
   {
    "id": "P7.4",
    "status": "queued",
    "tier": "sketch",
    "lane": "finisher",
    "item": "epicycles: remove the Pentagram preset from the shape picker"
-  },
-  {
-   "id": "P8.1",
-   "status": "done"
   },
   {
    "id": "QA-1",
@@ -154,21 +178,21 @@
    "id": "QA-5",
    "status": "queued",
    "tier": "sketch",
-   "lane": "finisher",
+   "lane": "",
    "item": "test rig: docs-run.mjs hardcodes snapshot.queue.length === 8 while main's committed snapshot has 18 items -..."
   },
   {
    "id": "QA-2",
    "status": "queued",
    "tier": "sketch",
-   "lane": "finisher",
+   "lane": "",
    "item": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA..."
   },
   {
    "id": "QA-3",
    "status": "queued",
    "tier": "sketch",
-   "lane": "finisher",
+   "lane": "",
    "item": "a11y: side-bar toggles drop keyboard focus when blur() suppresses the ring (P7.5 QA note, pre-existing) -..."
   },
   {
@@ -184,6 +208,10 @@
    "tier": "",
    "lane": "",
    "item": "new sketch 06 per sketches.md mandate (P5 series continues: uncommon formulations, art into science)"
+  },
+  {
+   "id": "P8.1",
+   "status": "done"
   },
   {
    "id": "P7.6",
