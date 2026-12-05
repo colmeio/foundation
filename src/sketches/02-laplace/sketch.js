@@ -25,7 +25,7 @@ export function mount(root) {
             <button class="sk-pause" type="button" aria-pressed="false">pause</button>
             <button class="sk-trails on" type="button" aria-pressed="true">trails</button>
             <button class="sk-frame" type="button" aria-pressed="false" title="sit on Ganymede — the sky stops rotating and the meetings happen at fixed doorways">co-rotate</button>
-            <button class="sk-sound" type="button" aria-pressed="false" title="every conjunction is a strike — the inner moon is the mallet, the outer one the resonator; it starts only when you press the button">sound off</button>
+            <button class="sk-sound" type="button" aria-pressed="false" aria-label="sound" title="every conjunction is a strike: the inner moon is the mallet and the outer one the resonator. It starts only when you press the button"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2 6.5h2.25L7.5 3.25v9.5L4.25 9.5H2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="sk-wave" d="M9.75 6.25a1.75 1.75 0 0 1 0 3.5M12 5a3 3 0 0 1 0 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="sk-mute" d="M10.25 6l4 4M14.25 6l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
           </div>
         </div>
         <div class="sk-sec">
@@ -262,7 +262,6 @@ export function mount(root) {
 
   function syncSound() {
     soundBtn.classList.toggle("on", params.sound);
-    soundBtn.textContent = params.sound ? "sound on" : "sound off";
     soundBtn.setAttribute("aria-pressed", String(params.sound));
     if (!synth.supported) {
       soundBtn.disabled = true;
