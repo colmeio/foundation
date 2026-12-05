@@ -1,14 +1,14 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796429070,
+ "ts": 1796433901,
  "phase": "feedback",
  "current": null,
  "last_tick": {
-  "ts": 1796429070,
+  "ts": 1796433901,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "00:01Z finisher: creator 22Z anchor CLEAN CLOSE (P7.3 shipped+live, PR#17 dc7d30d); baseline re-verified green (run 47439410079 success, site 200 index-qnuhtyQw.js, chunks byte-identical); no sketch work; next creator 10:00Z Dec 5 (P7.4); week-2 kickoff 04:05Z."
+  "summary": "finisher tick"
  },
  "heartbeat": 1796428910,
  "queue": [
@@ -87,9 +87,16 @@
  ],
  "budget": {
   "telemetry": {
-   "window_pct_at_kickoff": 61,
-   "reset": "2026-12-03T10:04:48Z (429 body; empirically lifted by 04:40Z)",
-   "calibration": "~6,100 credits for the Creatio day + Foundation docs (2026-12-01)"
+   "window_pct_at_kickoff": 21,
+   "as_of": "2026-12-05 01:17Z (dashboard, Daniel)",
+   "reset": "2026-12-11 10:04Z (weekly window)",
+   "credits_used": "2,100 of 10,000",
+   "calibration": "dashboard-anchored 2026-12-05: 21% = 2,100 cr after ~12 tick lines since the Dec-4 reset -> rates flash ~40 cr/line, flagship (creator + QA, Daniel sessions) ~450 cr/line; the old 61% 'at kickoff' belonged to the previous window (reset Dec 4).",
+   "previous": {
+    "window_pct_at_kickoff": 61,
+    "reset": "2026-12-03T10:04:48Z (429 body; empirically lifted by 04:40Z)",
+    "note": "pre-reset window telemetry, superseded 2026-12-05"
+   }
   },
   "caps": {
    "creator": 120,
