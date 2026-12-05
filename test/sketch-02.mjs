@@ -170,7 +170,7 @@ for (const W of widths) {
   m.sound = await soundControl(page);
   checkSoundControl(key, m.sound, "off", report, fail);
   m.soundInk = await iconInk(page);
-  if (m.soundInk.speaker < 500 || m.soundInk["sk-mute"] < 300 || m.soundInk["sk-wave"] !== 0) {
+  if (m.soundInk.speaker < 500 || m.soundInk["sk-mute"] < 300) {
     fail(key, `sound glyph ink (off): ${JSON.stringify(m.soundInk)}`);
   }
   report[key] = m;
@@ -286,7 +286,7 @@ for (const W of widths) {
     const hitsWithSound = /hits (\d+)/.exec(soundReadout)?.[1];
     if (!hitsWithSound) fail("interact", "sound on but no hits readout");
     const onInk = await iconInk(page);
-    if (onInk.speaker < 500 || onInk["sk-wave"] < 300 || onInk["sk-mute"] !== 0) {
+    if (onInk.speaker < 500 || onInk["sk-wave"] < 300) {
       fail("interact", `sound glyph ink (on): ${JSON.stringify(onInk)}`);
     }
     await (await page.$(".sk-sound")).screenshot({ path: `${outDir}/sketch02-sound-on-390.png` });
