@@ -14,13 +14,20 @@ const fixtureA = JSON.parse(
   JSON.stringify({ ...snapshot, status: "running", ts: NOW, heartbeat: NOW - 300, phase: "3-docs" })
 );
 fixtureA.last_tick = { ts: NOW - 300, by: "creator", model: "glm-5.4", summary: "FIXTURE-A P3 docs pages shipped." };
+fixtureA.log = JSON.parse(JSON.stringify(snapshot.log));
+fixtureA.log[1] = { ...fixtureA.log[1], ts: NOW - 300, by: "creator", model: "glm-5.4", text: "FIXTURE-A the live log landed with fifteen ticks of history behind it." };
 const fixtureB = JSON.parse(JSON.stringify(fixtureA));
 fixtureB.ts = NOW + 60;
 fixtureB.heartbeat = NOW + 60;
-fixtureB.last_tick = { ts: NOW + 60, by: "creator", model: "glm-5.4", summary: "FIXTURE-B the tick visibly updates the page." };
+fixtureB.log[1] = { ...fixtureB.log[1], ts: NOW + 60, text: "FIXTURE-B the tick visibly updates the page." };
 const fixtureStopped = JSON.parse(JSON.stringify(fixtureA));
 fixtureStopped.status = "stopped";
 fixtureStopped.heartbeat = NOW - 20000;
+const fixtureQuiet = JSON.parse(JSON.stringify(fixtureA));
+fixtureQuiet.heartbeat = NOW - 20000;
+const fixtureOld = JSON.parse(JSON.stringify(fixtureA));
+delete fixtureOld.log;
+fixtureOld.queue = fixtureOld.queue.map(({ id, status }) => ({ id, status }));
 
 const report = {};
 const failures = [];
@@ -46,7 +53,7 @@ function layoutChecks(page) {
     const vp = { w: innerWidth, h: innerHeight };
     const doc = document.documentElement;
     const bad = [];
-    for (const el of document.querySelectorAll(".toc-link, .now-card, .now-strip, .doc-fig, .now-source, .now-queue li, h1, .page-kicker")) {
+    for (const el of document.querySelectorAll(".toc-link, .log-row, .now-block, .now-strip, .doc-fig, .now-source, .now-queue li, h1, .page-kicker")) {
       const R = el.getBoundingClientRect();
       if (R.width === 0 && R.height === 0) continue;
       if (R.right > vp.w + 0.5 || R.x < -0.5) bad.push(el.className || el.tagName);
@@ -145,50 +152,126 @@ for (const W of widths) {
   await page.close();
 }
 
+const MONTH_RE = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{2} \d{2}Z$/;
+const doneA = fixtureA.queue.length - fixtureA.queue.filter((q) => q.status !== "done").length;
+const probeNow = (page) => page.evaluate(() => {
+  const vp = { w: innerWidth, h: innerHeight };
+  const doc = document.documentElement;
+  const rows = [...document.querySelectorAll(".log-row")];
+  const rect = (el) => el.getBoundingClientRect();
+  const cy = (r) => r.top + r.height / 2;
+  const current = document.querySelector('.log-row[data-status="current"]');
+  const dot = current?.querySelector(".log-dot");
+  const time = current?.querySelector(".log-time");
+  const text = current?.querySelector(".log-text");
+  const cur = current ? { dot: rect(dot), time: rect(time), text: rect(text) } : null;
+  const bad = [];
+  for (const el of document.querySelectorAll(".log-row, .now-strip, .now-queue li, .now-block, .now-source, h1, .page-kicker")) {
+    const R = el.getBoundingClientRect();
+    if (!R.width && !R.height) continue;
+    if (R.right > vp.w + 0.5 || R.x < -0.5) bad.push(el.className || el.tagName);
+  }
+  const timeXs = new Set(rows.map((r) => Math.round(rect(r.querySelector(".log-time")).x)));
+  const textXs = new Set(rows.map((r) => Math.round(rect(r.querySelector(".log-text")).x)));
+  const after = dot ? getComputedStyle(dot, "::after") : null;
+  const log = document.querySelector("#now-log");
+  const firstDone = rows.find((r) => r.dataset.status === "done");
+  return {
+    vp,
+    hOverflow: doc.scrollWidth > vp.w + 1,
+    clipped: bad.length ? bad : "none",
+    rows: rows.length,
+    statuses: rows.map((r) => r.dataset.status),
+    current: current ? current.querySelector(".log-text").textContent : "",
+    currentTime: time ? time.textContent : "",
+    next: document.querySelector('.log-row[data-status="next"] .log-text')?.textContent || "",
+    nextTime: document.querySelector('.log-row[data-status="next"] .log-time')?.textContent || "",
+    firstDone: firstDone ? firstDone.querySelector(".log-text").textContent : "",
+    doneTimes: rows.filter((r) => r.dataset.status === "done").map((r) => r.querySelector(".log-time").textContent),
+    timeXs: [...timeXs],
+    textXs: [...textXs],
+    dotTimeGap: cur ? Math.abs(cy(cur.dot) - cy(cur.time)) : -1,
+    textBelowTime: cur ? cur.text.top > cur.time.bottom - 2 : null,
+    textSameLine: cur ? Math.abs(cur.text.top - cur.time.top) < 6 : null,
+    dotAnimation: after ? after.animationName : "",
+    dotDuration: after ? after.animationDuration : "",
+    dotBg: after ? after.backgroundColor : "",
+    dotOpacity: after ? after.opacity : "",
+    loopState: log?.dataset.loop || "",
+    logDuration: log ? getComputedStyle(log).animationDuration : "",
+    monoFont: time ? getComputedStyle(time).fontFamily : "",
+    doneColor: firstDone ? getComputedStyle(firstDone.querySelector(".log-text")).color : "",
+    currentColor: text ? getComputedStyle(text).color : "",
+    currentBg: current ? getComputedStyle(current).backgroundColor : "",
+    status: document.querySelector(".now-status")?.textContent?.trim() || "",
+    statusState: document.querySelector(".now-status")?.dataset.state || "",
+    feed: document.querySelector(".now-feed")?.textContent?.trim() || "",
+    beat: document.querySelector(".now-strip")?.textContent?.replace(/\s+/g, " ") || "",
+    day: document.querySelector(".now-day")?.textContent || "",
+    headerState: document.querySelector(".loop-dot")?.dataset.state || "",
+    headerWord: document.querySelector(".loop-dot .loop-word")?.textContent || "",
+    queueRows: document.querySelectorAll(".now-queue li").length,
+    queueCount: document.querySelector(".now-count")?.textContent || "",
+    currentMarked: document.querySelectorAll('.now-queue li[data-current="true"]').length,
+    budgetPct: document.querySelector(".now-note b")?.textContent || "",
+    emDash: /[—–]/.test(document.querySelector(".now").textContent),
+    tickClass: log?.classList.contains("now-tick") || false,
+    sr: document.querySelector("#now-sr")?.textContent || "",
+  };
+});
+const MOSS = "rgb(60, 201, 106)";
+const EMBER = "rgb(255, 111, 28)";
+const INK = "rgb(27, 29, 48)";
+const INK_FAINT = "rgb(107, 111, 142)";
+
+
 {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   watch(page, errors);
   await page.route(RAW, (route) => fulfillJson(route, fixtureA));
-  page.on("request", (r) => { if (r.url().includes("raw.githubusercontent")) console.log("REQ", r.url()); });
-  page.on("response", (r) => { if (r.url().includes("raw.githubusercontent")) console.log("RES", r.status()); });
-  page.on("requestfailed", (r) => { if (r.url().includes("raw.githubusercontent")) console.log("REQFAIL", r.failure()?.errorText); });
   await page.goto(base + "#/now", { waitUntil: "networkidle" });
-  await page.waitForSelector(".now-card", { timeout: 10000 });
+  await page.waitForSelector(".log-row", { timeout: 10000 });
   try {
     await page.waitForFunction(() => document.body.innerText.includes("FIXTURE-A"), null, { timeout: 15000 });
   } catch (e) {
     console.log("DIAG FEED:", await page.evaluate(() => document.querySelector(".now-feed")?.textContent));
-    console.log("DIAG SUMMARY:", await page.evaluate(() => document.querySelector(".now-summary")?.textContent?.slice(0, 90)));
+    console.log("DIAG LOG:", await page.evaluate(() => document.querySelector("#now-log")?.textContent?.slice(0, 200)));
     console.log("DIAG ERRORS:", errors.join(" | "));
     throw e;
   }
-  await page.waitForTimeout(400);
-  const m = await page.evaluate(() => {
-    const dot = document.querySelector(".loop-dot");
-    return {
-      status: document.querySelector(".now-status")?.textContent?.trim() || "",
-      feed: document.querySelector(".now-feed")?.textContent?.trim() || "",
-      beat: document.querySelector(".now-strip")?.textContent?.replace(/\s+/g, " ") || "",
-      phase: document.querySelector(".now-big")?.textContent || "",
-      queue: document.querySelectorAll(".now-queue li").length,
-      summary: document.querySelector(".now-summary")?.textContent || "",
-      headerState: dot?.dataset.state || "",
-      headerWord: dot?.querySelector(".loop-word")?.textContent || "",
-      day: document.querySelector(".now-day")?.textContent || "",
-    };
-  });
+  await page.waitForTimeout(600);
+  const m = await probeNow(page);
   m.consoleErrors = errors.length ? errors : "none";
-  if (!/running/.test(m.status)) fail("now-live", "status: " + m.status);
+  if (!/running/.test(m.status) || m.statusState !== "running") fail("now-live", "status: " + m.status + "/" + m.statusState);
   if (m.feed !== "live feed") fail("now-live", "feed chip: " + m.feed);
   if (!/heartbeat/.test(m.beat)) fail("now-live", "beat: " + m.beat);
-  if (m.phase !== "3-docs") fail("now-live", "phase: " + m.phase);
-  if (m.queue !== snapshot.queue.length) fail("now-live", "queue items " + m.queue + " != " + snapshot.queue.length);
-  if (!m.summary.includes("FIXTURE-A")) fail("now-live", "summary: " + m.summary);
+  if (m.rows !== fixtureA.log.length) fail("now-live", "rows " + m.rows + " != " + fixtureA.log.length);
+  if (m.statuses[0] !== "current" || m.statuses.at(-1) !== "next") fail("now-live", "order: " + m.statuses.join(","));
+  if (m.statuses.filter((s) => s === "done").length !== 15) fail("now-live", "done rows != 15");
+  if (!m.current.includes("Pentagram") || m.currentTime !== "now") fail("now-live", "current: " + m.currentTime + " " + m.current);
+  if (!m.next.includes("#/now redesign") || m.nextTime !== "next") fail("now-live", "next: " + m.nextTime + " " + m.next);
+  if (!m.firstDone.includes("FIXTURE-A")) fail("now-live", "first done: " + m.firstDone);
+  if (!m.doneTimes.every((t) => MONTH_RE.test(t))) fail("now-live", "done stamps: " + m.doneTimes.slice(0, 3).join(" | "));
+  if (m.timeXs.length !== 1 || m.textXs.length !== 1) fail("now-live", "columns misaligned: time " + m.timeXs + " text " + m.textXs);
+  if (m.dotTimeGap > 6) fail("now-live", "dot/time vertical gap " + m.dotTimeGap);
+  if (m.textBelowTime !== true) fail("now-live", "390: text should sit on its own line under the head");
+  if (m.loopState !== "running" || m.dotAnimation !== "log-blink" || m.dotBg !== MOSS) fail("now-live", "current dot: " + m.loopState + "/" + m.dotAnimation + "/" + m.dotBg);
+  if (!/mono/i.test(m.monoFont)) fail("now-live", "log not monospace: " + m.monoFont);
+  if (m.doneColor !== INK_FAINT || m.currentColor !== INK) fail("now-live", "colors done " + m.doneColor + " current " + m.currentColor);
+  if (m.queueRows !== fixtureA.queue.filter((q) => q.status !== "done").length) fail("now-live", "queue rows " + m.queueRows);
+  if (m.queueCount !== `${doneA} of ${fixtureA.queue.length} done`) fail("now-live", "queue count: " + m.queueCount);
+  if (m.currentMarked !== 1) fail("now-live", "current queue mark " + m.currentMarked);
+  if (m.budgetPct !== String(snapshot.budget.telemetry.window_pct_at_kickoff) + "%") fail("now-live", "budget pct: " + m.budgetPct);
   if (m.headerState !== "running" || m.headerWord !== "running") fail("now-live", "dot: " + m.headerState + "/" + m.headerWord);
   if (m.day.length < 5) fail("now-live", "day missing: " + m.day);
+  if (m.emDash) fail("now-live", "em-dash on the page");
+  if (m.hOverflow) fail("now-live", "horizontal overflow");
+  if (m.clipped !== "none") fail("now-live", "clipped: " + m.clipped);
+  if (m.tickClass) fail("now-live", "flash class on first paint");
   if (m.consoleErrors !== "none") fail("now-live", "console: " + errors.join(" | "));
   report["now-live"] = m;
+  await page.screenshot({ path: outDir + "/now-390.png", fullPage: true });
 
   await page.unroute(RAW);
   await page.route(RAW, (route) => fulfillJson(route, fixtureB));
@@ -196,59 +279,117 @@ for (const W of widths) {
   try {
     await page.waitForFunction(() => document.body.innerText.includes("FIXTURE-B"), null, { timeout: 15000 });
   } catch (e) {
-    console.log("DIAG-B SUMMARY:", await page.evaluate(() => document.querySelector(".now-summary")?.textContent?.slice(0, 90)));
+    console.log("DIAG-B LOG:", await page.evaluate(() => document.querySelector("#now-log")?.textContent?.slice(0, 200)));
     console.log("DIAG-B ERRORS:", errors.join(" | "));
     throw e;
   }
-  const b = await page.evaluate(() => ({
-    summary: document.querySelector(".now-summary")?.textContent || "",
-    dotState: document.querySelector(".loop-dot")?.dataset.state || "",
-  }));
-  if (!b.summary.includes("FIXTURE-B")) fail("now-update", "summary after update: " + b.summary);
-  if (b.dotState !== "running") fail("now-update", "dot state after update: " + b.dotState);
-  report["now-update"] = b;
+  const b = await probeNow(page);
+  if (!b.firstDone.includes("FIXTURE-B")) fail("now-update", "log after update: " + b.firstDone);
+  if (!b.tickClass) fail("now-update", "flash did not fire on a changed log");
+  if (!b.sr.startsWith("Log updated:")) fail("now-update", "live region silent: " + b.sr);
+  if (b.rows !== fixtureB.log.length) fail("now-update", "rows after update " + b.rows);
+  if (b.headerState !== "running") fail("now-update", "dot state after update: " + b.headerState);
+  report["now-update"] = { firstDone: b.firstDone, tickClass: b.tickClass, sr: b.sr, dotState: b.headerState };
 
   await page.unroute(RAW);
   await page.route(RAW, (route) => route.abort());
   await page.goto(base + "#/now", { waitUntil: "networkidle" });
   await page.reload({ waitUntil: "networkidle" });
-  await page.waitForSelector(".now-card", { timeout: 10000 });
+  await page.waitForSelector(".log-row", { timeout: 10000 });
   await page.waitForFunction(
     () => document.querySelector(".now-feed")?.textContent?.includes("snapshot"),
     null,
     { timeout: 15000 }
   ).catch(async (e) => {
     console.log("DIAG-F FEED:", await page.evaluate(() => document.querySelector(".now-feed")?.textContent));
-    console.log("DIAG-F SUMMARY:", await page.evaluate(() => document.querySelector(".now-summary")?.textContent?.slice(0, 90)));
-    console.log("DIAG-F NAV:", await page.evaluate(() => performance.getEntriesByType("navigation").map((n) => n.type).join(",")));
     throw e;
   });
-  const f = await page.evaluate(() => ({
-    feed: document.querySelector(".now-feed")?.textContent?.trim() || "",
-    summary: document.querySelector(".now-summary")?.textContent || "",
-  }));
+  const f = await probeNow(page);
   if (!f.feed.includes("as of last deploy")) fail("now-fallback", "feed chip: " + f.feed);
-  if (!f.summary || f.summary.length < 20) fail("now-fallback", "snapshot summary missing: " + f.summary);
+  if (f.rows !== snapshot.log.length) fail("now-fallback", "snapshot rows " + f.rows + " != " + snapshot.log.length);
+  if (!f.current || f.currentTime !== "now") fail("now-fallback", "snapshot current: " + f.currentTime + " " + f.current);
+  if (f.emDash) fail("now-fallback", "em-dash in fallback");
   const appErrors = errors.filter((e) => !e.includes("net::ERR_FAILED"));
   if (appErrors.length) fail("now-fallback", "console: " + appErrors.join(" | "));
   if (!errors.some((e) => e.includes("net::ERR_FAILED"))) fail("now-fallback", "expected fetch failure did not occur");
-  report["now-fallback"] = f;
+  report["now-fallback"] = { feed: f.feed, rows: f.rows, current: f.current };
 
   await page.unroute(RAW);
   await page.route(RAW, (route) => fulfillJson(route, fixtureStopped));
-  await page.goto(base + "#/now", { waitUntil: "networkidle" });
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForFunction(
     () => (document.querySelector(".now-status")?.textContent || "").includes("stopped"),
     null,
     { timeout: 15000 }
   );
-  const s = await page.evaluate(() => ({
-    status: document.querySelector(".now-status")?.dataset.state || "",
-    word: document.querySelector(".loop-word")?.textContent || "",
-  }));
-  if (s.status !== "stopped" || s.word !== "stopped") fail("now-stopped", "stopped state: " + s.status + "/" + s.word);
-  report["now-stopped"] = s;
+  const s = await probeNow(page);
+  if (s.statusState !== "stopped" || s.headerState !== "stopped" || s.headerWord !== "stopped") fail("now-stopped", "stopped state: " + s.statusState + "/" + s.headerState);
+  if (s.loopState !== "stopped" || s.dotAnimation !== "none" || s.dotBg !== EMBER) fail("now-stopped", "stopped dot: " + s.loopState + "/" + s.dotAnimation + "/" + s.dotBg);
+  report["now-stopped"] = { loopState: s.loopState, dotAnimation: s.dotAnimation, dotBg: s.dotBg };
+
+  await page.unroute(RAW);
+  await page.route(RAW, (route) => fulfillJson(route, fixtureQuiet));
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(
+    () => (document.querySelector(".now-status")?.textContent || "").includes("quiet"),
+    null,
+    { timeout: 15000 }
+  );
+  const q = await probeNow(page);
+  if (q.statusState !== "quiet" || q.loopState !== "quiet") fail("now-quiet", "quiet state: " + q.statusState + "/" + q.loopState);
+  if (q.dotAnimation !== "none" || Math.abs(parseFloat(q.dotOpacity) - 0.4) > 0.01) fail("now-quiet", "quiet dot: " + q.dotAnimation + "/" + q.dotOpacity);
+  report["now-quiet"] = { loopState: q.loopState, dotAnimation: q.dotAnimation, dotOpacity: q.dotOpacity };
+
+  await page.unroute(RAW);
+  await page.route(RAW, (route) => fulfillJson(route, fixtureOld));
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => document.querySelectorAll(".log-row").length > 0, null, { timeout: 15000 });
+  await page.waitForFunction(() => document.body.innerText.includes("FIXTURE-A"), null, { timeout: 15000 });
+  const o = await probeNow(page);
+  if (o.rows !== 3 || o.statuses.join(",") !== "done,current,next") fail("now-old-shape", "synthesized log: " + o.statuses.join(","));
+  if (o.current !== "P7.4" || o.next !== "P8.1") fail("now-old-shape", "synthesized tasks: " + o.current + " / " + o.next);
+  if (!o.firstDone.includes("FIXTURE-A")) fail("now-old-shape", "synthesized done: " + o.firstDone);
+  report["now-old-shape"] = { statuses: o.statuses, current: o.current, next: o.next };
+  await page.close();
+}
+
+for (const W of [320, 1440]) {
+  const page = await browser.newPage({ viewport: { width: W, height: 844 } });
+  const errors = [];
+  watch(page, errors);
+  await page.route(RAW, (route) => fulfillJson(route, fixtureA));
+  await page.goto(base + "#/now", { waitUntil: "networkidle" });
+  await page.waitForFunction(() => document.body.innerText.includes("FIXTURE-A"), null, { timeout: 15000 });
+  await page.waitForTimeout(1400);
+  const m = await probeNow(page);
+  const key = "now-layout-" + W;
+  m.consoleErrors = errors.length ? errors : "none";
+  if (m.hOverflow) fail(key, "horizontal overflow");
+  if (m.clipped !== "none") fail(key, "clipped: " + m.clipped);
+  if (m.timeXs.length !== 1 || m.textXs.length !== 1) fail(key, "columns misaligned: " + m.timeXs + " / " + m.textXs);
+  if (m.dotTimeGap > 6) fail(key, "dot/time gap " + m.dotTimeGap);
+  if (W === 320 && m.textBelowTime !== true) fail(key, "320: text should wrap under the head");
+  if (W === 1440 && m.textSameLine !== true) fail(key, "1440: text should share the head line");
+  if (m.consoleErrors !== "none") fail(key, "console: " + errors.join(" | "));
+  report[key] = { vp: m.vp, rows: m.rows, timeX: m.timeXs, textX: m.textXs, dotTimeGap: m.dotTimeGap, textSameLine: m.textSameLine, textBelowTime: m.textBelowTime };
+  await page.screenshot({ path: outDir + "/now-" + W + ".png", fullPage: W === 1440 });
+  await page.close();
+}
+
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const errors = [];
+  watch(page, errors);
+  await page.route(RAW, (route) => fulfillJson(route, fixtureA));
+  await page.goto(base + "#/now", { waitUntil: "networkidle" });
+  await page.waitForFunction(() => document.body.innerText.includes("FIXTURE-A"), null, { timeout: 15000 });
+  await page.waitForTimeout(500);
+  const m = await probeNow(page);
+  if (parseFloat(m.dotDuration) > 0.001) fail("now-reduced", "blink not reduced: " + m.dotDuration);
+  if (parseFloat(m.logDuration) > 0.001) fail("now-reduced", "entrance not reduced: " + m.logDuration);
+  if (m.dotBg !== MOSS || m.loopState !== "running") fail("now-reduced", "dot should stay solid moss: " + m.dotBg);
+  if (errors.length) fail("now-reduced", "console: " + errors.join(" | "));
+  report["now-reduced"] = { dotDuration: m.dotDuration, logDuration: m.logDuration, dotBg: m.dotBg };
   await page.close();
 }
 
@@ -278,3 +419,4 @@ if (failures.length) {
   for (const f of failures) console.log("FAIL:", f);
   process.exit(1);
 }
+

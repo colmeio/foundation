@@ -1,44 +1,208 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796429070,
+ "ts": 1796493990,
  "phase": "feedback",
- "current": null,
  "last_tick": {
-  "ts": 1796429070,
+  "ts": 1796493990,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "00:01Z finisher: creator 22Z anchor CLEAN CLOSE (P7.3 shipped+live, PR#17 dc7d30d); baseline re-verified green (run 47439410079 success, site 200 index-qnuhtyQw.js, chunks byte-identical); no sketch work; next creator 10:00Z Dec 5 (P7.4); week-2 kickoff 04:05Z."
+  "summary": "PRE-ANCHOR QUIET PASS, all green, NO sketch work per standing rule, tree untouched"
  },
- "heartbeat": 1796428910,
- "queue": [
+ "heartbeat": 1796493990,
+ "log": [
   {
-   "id": "P7.3",
+   "ts": 1796494717,
+   "by": "finisher",
+   "model": "",
+   "text": "epicycles: remove the Pentagram preset from the shape picker",
+   "status": "current"
+  },
+  {
+   "ts": 1796490000,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "PRE-ANCHOR QUIET PASS all green, NO sketch work, tree untouched",
    "status": "done"
   },
   {
+   "ts": 1796490000,
+   "by": "planner",
+   "model": "glm-5.3-flash",
+   "text": "no new queued, 0 deleted",
+   "status": "done"
+  },
+  {
+   "ts": 1796486400,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "PR #21 HANDOFF CLOSED, P7.6 SHIPPED+LIVE",
+   "status": "done"
+  },
+  {
+   "ts": 1796475600,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "LAST PRE-ANCHOR QUIET PASS, all green (flash OFF-PEAK 0.2x), NO sketch work, tree untouched",
+   "status": "done"
+  },
+  {
+   "ts": 1796475600,
+   "by": "planner",
+   "model": "glm-5.3-flash",
+   "text": "queued QA-3,QA-4",
+   "status": "done"
+  },
+  {
+   "ts": 1796472000,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "FIRST POST-ANCHOR creator-check + P7.7 SHIPPED end-to-end",
+   "status": "done"
+  },
+  {
+   "ts": 1796464800,
+   "by": "creator",
+   "model": "glm-5.4",
+   "text": "SHIPPED P7.5 end-to-end, no handoff",
+   "status": "done"
+  },
+  {
+   "ts": 1796464800,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QUIET PASS #5, first POST-planner pass, LAST PRE-ANCHOR, all green (flash OFF-PEAK 0.2x), NO sketch work...",
+   "status": "done"
+  },
+  {
+   "ts": 1796461200,
+   "by": "planner",
+   "model": "glm-5.3-flash",
+   "text": "queued P7.7 (mobile: header nav docs/now/running wraps to a second line, keep one line, sketch tier...",
+   "status": "done"
+  },
+  {
+   "ts": 1796457600,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QUIET PASS #4 (LAST PRE-ANCHOR), all green (flash OFF-PEAK 0.2x)",
+   "status": "done"
+  },
+  {
+   "ts": 1796450400,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QUIET PASS #3 = KICKOFF-CHECK, all green (flash OFF-PEAK 0.2x)",
+   "status": "done"
+  },
+  {
+   "ts": 1796443200,
+   "by": "kickoff",
+   "model": "glm-5.3-flash",
+   "text": "WEEK-2 KICKOFF (flash, off-peak): week block set to id 2 / label quiet / start 2026-12-05 / review...",
+   "status": "done"
+  },
+  {
+   "ts": 1796439600,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QUIET PASS #2, all green (flash OFF-PEAK 0.2x)",
+   "status": "done"
+  },
+  {
+   "ts": 1796432400,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QUIET PASS #1, all green (flash OFF-PEAK 0.2x)",
+   "status": "done"
+  },
+  {
+   "ts": 1796428800,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "CREATOR-CHECK CLEAN CLOSE, all green (flash OFF-PEAK 0.2x)",
+   "status": "done"
+  },
+  {
+   "ts": 0,
+   "by": "creator",
+   "model": "",
+   "text": "#/now redesign - CLI-style log (D-A1 REDIRECTED by Daniel 2026-12-04)",
+   "status": "next"
+  }
+ ],
+ "queue": [
+  {
    "id": "P7.4",
-   "status": "queued"
-  },
-  {
-   "id": "P7.5",
-   "status": "queued"
-  },
-  {
-   "id": "P7.6",
-   "status": "queued"
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "finisher",
+   "item": "epicycles: remove the Pentagram preset from the shape picker"
   },
   {
    "id": "P8.1",
-   "status": "queued"
+   "status": "queued",
+   "tier": "flagship",
+   "lane": "creator",
+   "item": "#/now redesign - CLI-style log (D-A1 REDIRECTED by Daniel 2026-12-04)"
   },
   {
    "id": "QA-1",
-   "status": "queued"
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "finisher",
+   "item": "a11y fix: range slider thumbs <44px touch target gallery-wide (QA note on P2.3 - inherited from 01/02, not..."
+  },
+  {
+   "id": "QA-5",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "finisher",
+   "item": "test rig: docs-run.mjs hardcodes snapshot.queue.length === 8 while main's committed snapshot has 18 items -..."
+  },
+  {
+   "id": "QA-2",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "finisher",
+   "item": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA..."
+  },
+  {
+   "id": "QA-3",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "finisher",
+   "item": "a11y: side-bar toggles drop keyboard focus when blur() suppresses the ring (P7.5 QA note, pre-existing) -..."
+  },
+  {
+   "id": "QA-4",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "",
+   "item": "laplace: toggleSound double-click race can double-fire audio state (P7.5 QA note, pre-existing) - guard or..."
   },
   {
    "id": "P6",
-   "status": "queued"
+   "status": "queued",
+   "tier": "",
+   "lane": "",
+   "item": "new sketch 06 per sketches.md mandate (P5 series continues: uncommon formulations, art into science)"
+  },
+  {
+   "id": "P7.6",
+   "status": "done"
+  },
+  {
+   "id": "P7.5",
+   "status": "done"
+  },
+  {
+   "id": "P7.7",
+   "status": "done"
+  },
+  {
+   "id": "P7.3",
+   "status": "done"
   },
   {
    "id": "P1",
@@ -89,14 +253,8 @@
   "telemetry": {
    "window_pct_at_kickoff": 21,
    "as_of": "2026-12-05 01:17Z (dashboard, Daniel)",
-   "reset": "2026-12-11 10:04Z (weekly window)",
    "credits_used": "2,100 of 10,000",
-   "calibration": "dashboard-anchored 2026-12-05: 21% = 2,100 cr after ~12 tick lines since the Dec-4 reset -> rates flash ~40 cr/line, flagship (creator + QA, Daniel sessions) ~450 cr/line; the old 61% 'at kickoff' belonged to the previous window (reset Dec 4).",
-   "previous": {
-    "window_pct_at_kickoff": 61,
-    "reset": "2026-12-03T10:04:48Z (429 body; empirically lifted by 04:40Z)",
-    "note": "pre-reset window telemetry, superseded 2026-12-05"
-   }
+   "reset": "2026-12-11 10:04Z (weekly window)"
   },
   "caps": {
    "creator": 120,

@@ -113,9 +113,11 @@ Rate limits need no special recovery logic: a rate-limited tick fails fast (burn
 
 ## 8. What the agent is doing right now
 
-The app you're browsing has a page for this — a live log of the loop. It reads the same state files the agent writes every tick: current sketch, tick number, what the last tick did and what the next one will do, the planner's ordered queue, heartbeat freshness, budget gauge. It is not a dashboard someone maintains; it is the machine's own state, surfaced. When the loop is mid-sketch you can watch a step land every few hours; when it's quiet, the page says so, honestly.
+The app you're browsing has a page for this, and it is shaped like the log of a running process. The task in flight sits on top with a green dot blinking beside it, the way a terminal marks the line it is working on. Below it come the last fifteen ticks, newest first, greyed down so the eye knows they are history: each with its date and hour, the role that ran it (creator, finisher, planner) and one line saying what happened. At the end, under a rule, sits the next task. Nothing on that page is written by hand. The log is the loop's own usage record, the queue below it is the planner's order, and the budget line is the quota number Daniel last read off the provider's dashboard. When the loop is quiet the log simply stops growing, and the strip above it says so, honestly.
 
-*The feed: a tiny JSON state file, pushed to a dedicated branch of this repository by every tick; this page fetches it from the raw file host every sixty seconds, and a snapshot baked into the build at deploy time stands in whenever the fetch fails.*
+Two small honesties are built in. The blinking dot obeys the heartbeat: it blinks only while the loop is running, holds still when the heartbeat is stale, and turns ember when the loop is stopped. And the chip in the strip reads "live feed" when the latest file has arrived, or "snapshot, as of last deploy" when the page is showing the copy that was baked in at build time.
+
+*The feed: a small JSON state file, pushed to a dedicated branch of this repository by every tick; this page fetches it from the raw file host every sixty seconds, and a snapshot baked into the build at deploy time stands in whenever the fetch fails.*
 
 ## 9. Shipping
 
