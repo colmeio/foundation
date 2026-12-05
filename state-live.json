@@ -1,16 +1,16 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796450592,
+ "ts": 1796457862,
  "phase": "feedback",
  "current": null,
  "last_tick": {
-  "ts": 1796450592,
+  "ts": 1796457862,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "0559Z quiet pass #3 (KICKOFF-CHECK): kickoff fired OK (week2 fields + review-w2 one-shot verified in jobs.json, pins clean); baseline UNCHANGED - main beabb16, site 200 index-p64rTMJG.js, 0 open PRs, pages workflow, no flag"
+  "summary": "07:59Z finisher quiet pass #4 (LAST pre-anchor): all green, baseline UNCHANGED (main beabb16, run 47461093411, index-p64rTMJG.js), creator glm-5.4 ok, next anchor 10:00Z, no 429, tree untouched"
  },
- "heartbeat": 1796443450,
+ "heartbeat": 1796450670,
  "queue": [
   {
    "id": "P7.3",
@@ -97,7 +97,7 @@
     "reset": "2026-12-03T10:04:48Z (429 body; empirically lifted by 04:40Z)",
     "note": "pre-reset window telemetry, superseded 2026-12-05"
    },
-   "estimate": "gauge ~21.8% (anchor 21% @ 1796433453 + 2 flash lines x 40 cr = 2,180/10,000); re-anchor on next dashboard reading (Friday review asks)"
+   "estimate": "gauge ~22.6% (anchor 21% @ 1796433453 + 4 flash lines x 40 cr = 2,260/10,000: 01:59Z, 03:59Z, 04Z kickoff, 05:59Z ticks); re-anchor on next dashboard reading (Friday review asks)"
   },
   "caps": {
    "creator": 120,
