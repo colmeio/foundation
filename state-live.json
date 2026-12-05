@@ -1,24 +1,20 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796487179,
+ "ts": 1796493996,
  "phase": "feedback",
  "current": null,
  "last_tick": {
-  "ts": 1796487179,
+  "ts": 1796493996,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "finisher tick"
+  "summary": "17:59Z finisher (flash 0.2x): PRE-ANCHOR QUIET PASS all green - creator anchor 18:00Z in flight (untouched), baseline main da66e698 / PR21 live-verified, gauge ~30.3%"
  },
- "heartbeat": 1796487179,
+ "heartbeat": 1796493990,
  "queue": [
   {
    "id": "P7.4",
    "status": "queued"
-  },
-  {
-   "id": "P7.6",
-   "status": "done"
   },
   {
    "id": "P8.1",
@@ -47,6 +43,10 @@
   {
    "id": "P6",
    "status": "queued"
+  },
+  {
+   "id": "P7.6",
+   "status": "done"
   },
   {
    "id": "P7.5",
@@ -117,7 +117,7 @@
     "reset": "2026-12-03T10:04:48Z (429 body; empirically lifted by 04:40Z)",
     "note": "pre-reset window telemetry, superseded 2026-12-05"
    },
-   "estimate": "gauge ~29.5% (anchor 21% @ 1796433453 + 10 flash x40 + 1 flagship 450 = 850/10,000); re-anchor on next dashboard reading (Friday review asks)"
+   "estimate": "gauge ~30.3% incl. the 17:59Z tick (anchor 21% @ 1796433453 + 12 flash x40 + 1 flagship 450 = 930/10,000); re-anchor on next dashboard reading (Friday review asks)"
   },
   "caps": {
    "creator": 120,
