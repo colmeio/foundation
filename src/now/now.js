@@ -56,8 +56,8 @@ function gridHtml(v) {
       <h2>budget</h2>
       ${
         Object.keys(t).length
-          ? `<p class="now-note">weekly window at kickoff: ${esc(t.window_pct_at_kickoff)}%</p>
-             <p class="now-note">window reset: ${esc(t.reset)}</p>`
+          ? `<p class="now-note">weekly quota: ${esc(t.window_pct_at_kickoff)}%${t.as_of ? ` as of ${esc(t.as_of)}` : " at kickoff"}</p>
+             <p class="now-note">${t.credits_used ? `${esc(t.credits_used)} credits · ` : ""}window reset: ${esc(t.reset)}</p>`
           : '<p class="now-note">no budget telemetry recorded</p>'
       }
       ${

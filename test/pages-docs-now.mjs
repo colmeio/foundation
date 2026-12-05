@@ -183,7 +183,7 @@ for (const W of widths) {
   if (m.feed !== "live feed") fail("now-live", "feed chip: " + m.feed);
   if (!/heartbeat/.test(m.beat)) fail("now-live", "beat: " + m.beat);
   if (m.phase !== "3-docs") fail("now-live", "phase: " + m.phase);
-  if (m.queue !== 8) fail("now-live", "queue items " + m.queue + " != 8");
+  if (m.queue !== snapshot.queue.length) fail("now-live", "queue items " + m.queue + " != " + snapshot.queue.length);
   if (!m.summary.includes("FIXTURE-A")) fail("now-live", "summary: " + m.summary);
   if (m.headerState !== "running" || m.headerWord !== "running") fail("now-live", "dot: " + m.headerState + "/" + m.headerWord);
   if (m.day.length < 5) fail("now-live", "day missing: " + m.day);
