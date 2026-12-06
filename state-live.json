@@ -1,22 +1,29 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796523042,
+ "ts": 1796530655,
  "phase": "feedback",
  "last_tick": {
-  "ts": 1796523042,
+  "ts": 1796530655,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "P8.3 shipped - WIP pill off #/docs, .wip-tag CSS deleted site-wide (PR #25, squash 808b70d, run..."
+  "summary": "P7.4 shipped - PR #26 squash f9093d8, deploy run 47606971105 success, Pentagram preset removed from the..."
  },
- "heartbeat": 1796523038,
+ "heartbeat": 1796530650,
  "log": [
   {
-   "ts": 1796523042,
+   "ts": 1796530655,
    "by": "creator",
    "model": "",
    "text": "link every mention of Daniel or 'human' (referring to Daniel) to Daniel's portfolio (feedback: \"- [...",
    "status": "current"
+  },
+  {
+   "ts": 1796529600,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "P7.4 shipped end-to-end - PR #26 (sketch/01-pentagram-trim, squash f9093d8, deploy run 47606971105...",
+   "status": "done"
   },
   {
    "ts": 1796522400,
@@ -117,17 +124,10 @@
    "status": "done"
   },
   {
-   "ts": 1796472000,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "FIRST POST-ANCHOR creator-check + P7.7 SHIPPED end-to-end",
-   "status": "done"
-  },
-  {
    "ts": 0,
    "by": "finisher",
    "model": "",
-   "text": "epicycles: remove the Pentagram preset from the shape picker",
+   "text": "a11y fix: range slider thumbs <44px touch target gallery-wide (QA note on P2.3 - inherited from 01/02, not...",
    "status": "next"
   }
  ],
@@ -153,10 +153,7 @@
   },
   {
    "id": "P7.4",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "finisher",
-   "item": "epicycles: remove the Pentagram preset from the shape picker"
+   "status": "done"
   },
   {
    "id": "QA-1",
