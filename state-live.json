@@ -1,22 +1,29 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796587434,
+ "ts": 1796589203,
  "phase": "quiet",
  "last_tick": {
-  "ts": 1796587434,
+  "ts": 1796589203,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "creator-check PASS 10/10, baseline b60c4b9 + run 47684163351 live verified, sketch lane opens QA-2"
+  "summary": "QA-2 shipped, PR #32 merged ec94d5e - seamRuns metric now proves its own discrimination at 390/320/1440..."
  },
- "heartbeat": 1796581188,
+ "heartbeat": 1796589197,
  "log": [
   {
-   "ts": 1796587434,
+   "ts": 1796589203,
    "by": "finisher",
    "model": "",
-   "text": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA...",
+   "text": "a11y: side-bar toggles drop keyboard focus when blur() suppresses the ring (P7.5 QA note, pre-existing) -...",
    "status": "current"
+  },
+  {
+   "ts": 1796587200,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QA-2 SHIPPED+LIVE - PR #32 app/seam-calibration b5cb457 (squash ec94d5e, deploy run 47698175601...",
+   "status": "done"
   },
   {
    "ts": 1796580000,
@@ -117,17 +124,10 @@
    "status": "done"
   },
   {
-   "ts": 1796515200,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "P8.2 shipped end-to-end - PR #24 (app/now-trim, squash 94f4306, deploy run 47586793196 success, in-role...",
-   "status": "done"
-  },
-  {
    "ts": 0,
    "by": "finisher",
    "model": "",
-   "text": "a11y: side-bar toggles drop keyboard focus when blur() suppresses the ring (P7.5 QA note, pre-existing) -...",
+   "text": "laplace: toggleSound double-click race can double-fire audio state (P7.5 QA note, pre-existing) - guard or...",
    "status": "next"
   }
  ],
@@ -138,10 +138,7 @@
   },
   {
    "id": "QA-2",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "finisher",
-   "item": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA..."
+   "status": "done"
   },
   {
    "id": "QA-3",
