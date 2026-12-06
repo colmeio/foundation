@@ -1,22 +1,29 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796559676,
- "phase": "feedback",
+ "ts": 1796560225,
+ "phase": "quiet",
  "last_tick": {
-  "ts": 1796559676,
+  "ts": 1796560225,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "finisher 12:00Z tick: baseline verified 17/17 PASS at main 3981099 (PR #28), site byte-identical, feed pushed..."
+  "summary": "finisher 12:0xZ tick: baseline verified 17/17 at 3981099"
  },
- "heartbeat": 1796553175,
+ "heartbeat": 1796560219,
  "log": [
   {
-   "ts": 1796559676,
+   "ts": 1796560225,
    "by": "finisher",
    "model": "",
    "text": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA...",
    "status": "current"
+  },
+  {
+   "ts": 1796558400,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "12:0xZ tick (flash OFF-PEAK 0.2x): baseline verified 17/17 at main 3981099 (verify_1200z.py: run...",
+   "status": "done"
   },
   {
    "ts": 1796551200,
@@ -114,13 +121,6 @@
    "by": "finisher",
    "model": "glm-5.3-flash",
    "text": "PRE-ANCHOR QUIET PASS all green, NO sketch work, tree untouched",
-   "status": "done"
-  },
-  {
-   "ts": 1796490000,
-   "by": "planner",
-   "model": "glm-5.3-flash",
-   "text": "no new queued, 0 deleted",
    "status": "done"
   },
   {
@@ -261,10 +261,7 @@
   },
   {
    "id": "QA-7",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "finisher",
-   "item": "copy: 20 em-dash characters remain in the registry about/concept/pitch prose (src/sketches/registry.js)..."
+   "status": "done"
   },
   {
    "id": "QA-8",
