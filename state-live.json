@@ -1,22 +1,36 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796589203,
+ "ts": 1796594740,
  "phase": "quiet",
  "last_tick": {
-  "ts": 1796589203,
+  "ts": 1796594740,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "QA-2 shipped, PR #32 merged ec94d5e - seamRuns metric now proves its own discrimination at 390/320/1440..."
+  "summary": "21:59Z quiet-verify pre-anchor: creator 22:00Z anchor dispatched at tick start picking QA-3 per planner order"
  },
- "heartbeat": 1796589197,
+ "heartbeat": 1796594733,
  "log": [
   {
-   "ts": 1796589203,
+   "ts": 1796594740,
    "by": "finisher",
    "model": "",
    "text": "a11y: side-bar toggles drop keyboard focus when blur() suppresses the ring (P7.5 QA note, pre-existing) -...",
    "status": "current"
+  },
+  {
+   "ts": 1796590800,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QUIET VERIFY pre-anchor slot, zero PR, zero repo writes - creator 22:00Z UTC anchor dispatched at tick start...",
+   "status": "done"
+  },
+  {
+   "ts": 1796590800,
+   "by": "planner",
+   "model": "glm-5.3-flash",
+   "text": "queued: none",
+   "status": "done"
   },
   {
    "ts": 1796587200,
@@ -110,20 +124,6 @@
    "status": "done"
   },
   {
-   "ts": 1796529600,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "P7.4 shipped end-to-end - PR #26 (sketch/01-pentagram-trim, squash f9093d8, deploy run 47606971105...",
-   "status": "done"
-  },
-  {
-   "ts": 1796522400,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "P8.3 shipped end-to-end - PR #25 (app/docs-wip-trim, squash 808b70d, deploy run 47596678270 success...",
-   "status": "done"
-  },
-  {
    "ts": 0,
    "by": "finisher",
    "model": "",
@@ -132,14 +132,6 @@
   }
  ],
  "queue": [
-  {
-   "id": "P7.10",
-   "status": "done"
-  },
-  {
-   "id": "QA-2",
-   "status": "done"
-  },
   {
    "id": "QA-3",
    "status": "queued",
@@ -174,6 +166,28 @@
    "tier": "sketch",
    "lane": "finisher",
    "item": "copy: em-dashes remain in 02/03/04/05 figcaptions/aria-labels/titles (pre-existing, found by the P6..."
+  },
+  {
+   "id": "QA-10",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "finisher",
+   "item": "shell: .page p { margin: 0 0 14px } (0,1,1) also overrides .page-kicker { margin: 0 0 18px } (0,1,0) in..."
+  },
+  {
+   "id": "QA-11",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "",
+   "item": "now: .now-meta still declares grid-template-columns: 1.2fr 1fr with a single child (.now-block) since the..."
+  },
+  {
+   "id": "P7.10",
+   "status": "done"
+  },
+  {
+   "id": "QA-2",
+   "status": "done"
   },
   {
    "id": "P8.2",
@@ -274,20 +288,6 @@
   {
    "id": "QA-7",
    "status": "done"
-  },
-  {
-   "id": "QA-10",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "",
-   "item": "shell: .page p { margin: 0 0 14px } (0,1,1) also overrides .page-kicker { margin: 0 0 18px } (0,1,0) in..."
-  },
-  {
-   "id": "QA-11",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "",
-   "item": "now: .now-meta still declares grid-template-columns: 1.2fr 1fr with a single child (.now-block) since the..."
   }
  ],
  "budget": {
