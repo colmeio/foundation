@@ -1,22 +1,43 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796508854,
+ "ts": 1796516386,
  "phase": "feedback",
  "last_tick": {
-  "ts": 1796508854,
+  "ts": 1796516386,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "pre-anchor quiet pass all green, baseline unchanged @850fa26a, creator 22:00Z anchor in flight, current now..."
+  "summary": "23:59Z finisher: P8.2 shipped - budget card and WIP tag removed from #/now (PR #24, squash 94f4306..."
  },
- "heartbeat": 1796508530,
+ "heartbeat": 1796516298,
  "log": [
   {
-   "ts": 1796508854,
+   "ts": 1796516386,
    "by": "finisher",
    "model": "",
-   "text": "now: remove the budget section and drop the WIP tag from #/now (feedback: \"- [ ] Remove budget section...",
+   "text": "docs: remove the WIP tag from #/docs (feedback: \"- [ ] We can also remove the WIP tag from docs\")",
    "status": "current"
+  },
+  {
+   "ts": 1796515200,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "P8.2 shipped end-to-end - PR #24 (app/now-trim, squash 94f4306, deploy run 47586793196 success, in-role...",
+   "status": "done"
+  },
+  {
+   "ts": 1796508000,
+   "by": "creator",
+   "model": "glm-5.4",
+   "text": "22:00Z anchor shipped P7.8 (feedback: no LIVE tag / field label on sketch cards) end-to-end: PR #23 squash...",
+   "status": "done"
+  },
+  {
+   "ts": 1796504400,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "21:59Z tick addendum: live push LANDED f4a545fb9a -> origin/live (parent 4b49d805a7, exit 0, 6732 bytes)",
+   "status": "done"
   },
   {
    "ts": 1796504400,
@@ -103,41 +124,17 @@
    "status": "done"
   },
   {
-   "ts": 1796464800,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "QUIET PASS #5, first POST-planner pass, LAST PRE-ANCHOR, all green (flash OFF-PEAK 0.2x), NO sketch work...",
-   "status": "done"
-  },
-  {
-   "ts": 1796461200,
-   "by": "planner",
-   "model": "glm-5.3-flash",
-   "text": "queued P7.7 (mobile: header nav docs/now/running wraps to a second line, keep one line, sketch tier...",
-   "status": "done"
-  },
-  {
-   "ts": 1796457600,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "QUIET PASS #4 (LAST PRE-ANCHOR), all green (flash OFF-PEAK 0.2x)",
-   "status": "done"
-  },
-  {
    "ts": 0,
-   "by": "finisher",
+   "by": "creator",
    "model": "",
-   "text": "docs: remove the WIP tag from #/docs (feedback: \"- [ ] We can also remove the WIP tag from docs\")",
+   "text": "link every mention of Daniel or 'human' (referring to Daniel) to Daniel's portfolio (feedback: \"- [...",
    "status": "next"
   }
  ],
  "queue": [
   {
    "id": "P8.2",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "finisher",
-   "item": "now: remove the budget section and drop the WIP tag from #/now (feedback: \"- [ ] Remove budget section..."
+   "status": "done"
   },
   {
    "id": "P8.3",
@@ -148,10 +145,7 @@
   },
   {
    "id": "P7.8",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "creator",
-   "item": "sketch cards: remove the LIVE/in-progress tag and the item subsection (fourier analysis, orbital..."
+   "status": "done"
   },
   {
    "id": "P7.9",
@@ -272,6 +266,20 @@
   {
    "id": "P7.2",
    "status": "done"
+  },
+  {
+   "id": "QA-6",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "",
+   "item": "a11y: header wordmark link is 37.7 px tall at 320 (below the 44 px touch-target"
+  },
+  {
+   "id": "QA-7",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "",
+   "item": "copy: 20 em-dash characters remain in the registry about/concept/pitch prose (src/sketches/registry.js)..."
   }
  ],
  "budget": {
