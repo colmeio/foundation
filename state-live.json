@@ -1,22 +1,29 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796530655,
+ "ts": 1796538044,
  "phase": "feedback",
  "last_tick": {
-  "ts": 1796530655,
+  "ts": 1796538044,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "P7.4 shipped - PR #26 squash f9093d8, deploy run 47606971105 success, Pentagram preset removed from the..."
+  "summary": "QA-1 shipped - 44px touch band on range sliders (PR #27, squash 135d5f21, deploy 47617170998 success..."
  },
- "heartbeat": 1796530650,
+ "heartbeat": 1796538019,
  "log": [
   {
-   "ts": 1796530655,
+   "ts": 1796538044,
    "by": "creator",
    "model": "",
    "text": "link every mention of Daniel or 'human' (referring to Daniel) to Daniel's portfolio (feedback: \"- [...",
    "status": "current"
+  },
+  {
+   "ts": 1796533200,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QA-1 shipped end-to-end - PR #27 (app/range-touch-targets, squash 135d5f21, deploy run 47617170998...",
+   "status": "done"
   },
   {
    "ts": 1796529600,
@@ -117,17 +124,10 @@
    "status": "done"
   },
   {
-   "ts": 1796475600,
-   "by": "planner",
-   "model": "glm-5.3-flash",
-   "text": "queued QA-3,QA-4",
-   "status": "done"
-  },
-  {
    "ts": 0,
    "by": "finisher",
    "model": "",
-   "text": "a11y fix: range slider thumbs <44px touch target gallery-wide (QA note on P2.3 - inherited from 01/02, not...",
+   "text": "test rig: docs-run.mjs hardcodes snapshot.queue.length === 8 while main's committed snapshot has 18 items -...",
    "status": "next"
   }
  ],
@@ -157,44 +157,41 @@
   },
   {
    "id": "QA-1",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "finisher",
-   "item": "a11y fix: range slider thumbs <44px touch target gallery-wide (QA note on P2.3 - inherited from 01/02, not..."
+   "status": "done"
   },
   {
    "id": "QA-5",
    "status": "queued",
    "tier": "sketch",
-   "lane": "",
+   "lane": "finisher",
    "item": "test rig: docs-run.mjs hardcodes snapshot.queue.length === 8 while main's committed snapshot has 18 items -..."
   },
   {
    "id": "QA-2",
    "status": "queued",
    "tier": "sketch",
-   "lane": "",
+   "lane": "finisher",
    "item": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA..."
   },
   {
    "id": "QA-3",
    "status": "queued",
    "tier": "sketch",
-   "lane": "",
+   "lane": "finisher",
    "item": "a11y: side-bar toggles drop keyboard focus when blur() suppresses the ring (P7.5 QA note, pre-existing) -..."
   },
   {
    "id": "QA-4",
    "status": "queued",
    "tier": "sketch",
-   "lane": "",
+   "lane": "finisher",
    "item": "laplace: toggleSound double-click race can double-fire audio state (P7.5 QA note, pre-existing) - guard or..."
   },
   {
    "id": "P6",
    "status": "queued",
    "tier": "",
-   "lane": "",
+   "lane": "creator",
    "item": "new sketch 06 per sketches.md mandate (P5 series continues: uncommon formulations, art into science)"
   },
   {
@@ -265,14 +262,14 @@
    "id": "QA-6",
    "status": "queued",
    "tier": "sketch",
-   "lane": "",
+   "lane": "finisher",
    "item": "a11y: header wordmark link is 37.7 px tall at 320 (below the 44 px touch-target"
   },
   {
    "id": "QA-7",
    "status": "queued",
    "tier": "sketch",
-   "lane": "",
+   "lane": "finisher",
    "item": "copy: 20 em-dash characters remain in the registry about/concept/pitch prose (src/sketches/registry.js)..."
   }
  ],
