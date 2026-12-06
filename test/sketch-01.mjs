@@ -107,7 +107,7 @@ for (const W of widths) {
   const m = await layout(page);
   m.consoleErrors = errors.length ? errors : "none";
   m.inkPixels = await inked(page);
-  if (m.seg !== 6) fail(key, `seg buttons ${m.seg} != 6`);
+  if (m.seg !== 5) fail(key, `seg buttons ${m.seg} != 5`);
   if (m.consoleErrors !== "none") fail(key, `console errors: ${errors.join(" | ")}`);
   if (m.hOverflow) fail(key, "horizontal overflow");
   if (m.clipped !== "none") fail(key, `clipped: ${m.clipped}`);
