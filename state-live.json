@@ -1,22 +1,36 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796565862,
+ "ts": 1796574206,
  "phase": "quiet",
  "last_tick": {
-  "ts": 1796565862,
+  "ts": 1796574206,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "14Z quiet verify: baseline unmoved 5cb4643, 21/21 checks PASS, recipe-stale now-chunk hash documented"
+  "summary": "15:59Z finisher: closed the creator P6 handoff - sketch 06-chladni shipped as PR #30 (squash 1489d97..."
  },
- "heartbeat": 1796565862,
+ "heartbeat": 1796573996,
  "log": [
   {
-   "ts": 1796565862,
+   "ts": 1796574206,
    "by": "finisher",
    "model": "",
    "text": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA...",
    "status": "current"
+  },
+  {
+   "ts": 1796572800,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "closed the creator P6 handoff - 5 rigs green (chladni-run 56/56, sketch-06 ALL, shot-06 PROBE...",
+   "status": "done"
+  },
+  {
+   "ts": 1796565600,
+   "by": "creator",
+   "model": "glm-5.4",
+   "text": "P6 sketch 06-chladni built on sketch/06-chladni f1827c6, PR #30 open, QA delegate_task CHANGES REQUESTED +...",
+   "status": "done"
   },
   {
    "ts": 1796565600,
@@ -110,20 +124,6 @@
    "status": "done"
   },
   {
-   "ts": 1796504400,
-   "by": "planner",
-   "model": "glm-5.3-flash",
-   "text": "queued P8.2,P8.3,P7.8,P7.9",
-   "status": "done"
-  },
-  {
-   "ts": 1796497200,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "P8.1 handoff closed + live feed moved to log[]",
-   "status": "done"
-  },
-  {
    "ts": 0,
    "by": "finisher",
    "model": "",
@@ -183,10 +183,7 @@
   },
   {
    "id": "P6",
-   "status": "queued",
-   "tier": "",
-   "lane": "creator",
-   "item": "new sketch 06 per sketches.md mandate (P5 series continues: uncommon formulations, art into science)"
+   "status": "done"
   },
   {
    "id": "P8.1",
@@ -267,8 +264,15 @@
    "id": "QA-8",
    "status": "queued",
    "tier": "sketch",
-   "lane": "",
+   "lane": "finisher",
    "item": "copy: 52 em-dash characters remain in content/agentic-docs.md prose (the #/docs page, PR #23-era class..."
+  },
+  {
+   "id": "QA-9",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "finisher",
+   "item": "copy: em-dashes remain in 02/03/04/05 figcaptions/aria-labels/titles (pre-existing, found by the P6..."
   }
  ],
  "budget": {
