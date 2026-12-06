@@ -57,6 +57,39 @@ async function probe(page) {
   }, { SYNE, SPIN });
 }
 
+async function footerProbe(page) {
+  return page.evaluate(async () => {
+    const a = document.querySelector(".app-footer .foot-human");
+    if (!a) return null;
+    a.scrollIntoView({ block: "center" });
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const r = a.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const hit = (y) => {
+      const el = document.elementFromPoint(x, y);
+      return !!el && (el === a || a.contains(el));
+    };
+    const after = getComputedStyle(a, "::after");
+    const g = document.querySelector(".footer-gh").getBoundingClientRect();
+    const gEl = document.elementFromPoint(g.left + g.width / 2, g.top + g.height / 2);
+    return {
+      href: a.getAttribute("href"),
+      text: a.textContent,
+      title: a.title,
+      h: r.height,
+      hitH: r.height - parseFloat(after.top) - parseFloat(after.bottom),
+      up: hit(r.top - 12),
+      down: hit(r.bottom + 12),
+      far: hit(r.top - 24),
+      ghCenter: !!gEl && (gEl.classList.contains("gh-mark") || gEl.classList.contains("footer-gh")),
+      deco: getComputedStyle(a).textDecorationLine,
+      color: getComputedStyle(a).color,
+      font: getComputedStyle(a).fontFamily.split(",")[0].replace(/"/g, ""),
+      ghBox: [g.width, g.height],
+    };
+  });
+}
+
 for (const W of widths) {
   const page = await browser.newPage({ viewport: { width: W, height: 844 } });
   const errors = [];
@@ -71,6 +104,11 @@ for (const W of widths) {
   check(`home-${W} prose voice is Spinnaker`, r.proseFont === SPIN);
   check(`home-${W} GitHub mark present`, r.ghMark && r.ghLabel === "Foundation on GitHub");
   check(`home-${W} footer copy without Friday`, r.footerText === "made by a machine · reviewed by a human", r.footerText);
+  const f = await footerProbe(page);
+  check(`home-${W} footer links the human to the portfolio`, !!f && f.href === "https://colmeio.github.io/" && f.text === "a human" && f.title === "Daniel Colmenares", f ? `${f.href} ${f.text} ${f.title}` : "missing");
+  check(`home-${W} footer link is Spinnaker, ink-soft, underlined`, !!f && f.font === SPIN && f.color === "rgb(71, 75, 102)" && f.deco === "underline", f ? `${f.font}/${f.color}/${f.deco}` : "missing");
+  check(`home-${W} footer link hit box >= 44 px around an untouched word box`, !!f && f.hitH >= 44 && f.h < 30 && f.up && f.down && !f.far, f ? `hit ${f.hitH.toFixed(1)} box ${f.h.toFixed(1)} up ${f.up} down ${f.down} far ${f.far}` : "missing");
+  check(`home-${W} GitHub mark keeps its 44 px box and its own click`, !!f && f.ghBox[0] === 44 && f.ghBox[1] === 44 && f.ghCenter, f ? f.ghBox.join("x") + " center " + f.ghCenter : "missing");
   check(`home-${W} paper is the cool token`, r.paper === "rgb(246, 247, 255)", r.paper);
   check(`home-${W} no em-dash in chrome`, !r.emDashInChrome);
   check(`home-${W} zero console errors`, errors.length === 0, errors.join(" | "));

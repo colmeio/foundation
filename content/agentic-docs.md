@@ -126,7 +126,7 @@ One monorepo, one reusable deploy workflow, GitHub Pages.
 ![Shipping — from an agent branch to the live URL](diagrams/ship.svg)
 
 - The deploy workflow is shared with the rest of Daniel's repos — a single reusable workflow in his `.github` repo, so every project deploys the same way and a fix benefits all of them.
-- Deploy is one-time-configured (by the human, at repo creation); afterwards every merge is a normal build-and-ship. No per-sketch manual steps.
+- Deploy is one-time-configured (by [the human](https://colmeio.github.io/), at repo creation); afterwards every merge is a normal build-and-ship. No per-sketch manual steps.
 - The site you're on is the deploy target of that pipeline, including this page — the documentation ships with the thing it documents.
 
 ## 10. Failure, on the record
@@ -137,7 +137,7 @@ A system that documents itself must document its worst days too. The proof-of-co
 
 The decisive test was almost embarrassingly small: load the account's public profile *logged out* — it 404'd — and compare with a control account, which was fine. Two curl requests, and the failure mode was identified. The fix was a support appeal filed by the account owner; the flag lifted within hours, and the sites that had been pushed during the blackout came live with a single nudge each (deploys triggered during the flag never fire retroactively).
 
-What stayed on the record: the two-curl diagnostic, the rule that pushes never back-fill, and the lesson that a machine-only activity fingerprint looks like spam even when it's building art. The mitigation now lives in plain sight: a human being uses the same account, every Friday, on purpose.
+What stayed on the record: the two-curl diagnostic, the rule that pushes never back-fill, and the lesson that a machine-only activity fingerprint looks like spam even when it's building art. The mitigation now lives in plain sight: [a human being](https://colmeio.github.io/) uses the same account, every Friday, on purpose.
 
 Other entries in the log: a sandbox clock that drifted three hours (timestamps now come from host epochs, never container clocks); a shell-quoting layer that silently corrupts nested quotes (recovery logic moved to plain Python scripts); a deploy script that could flip the Pages build mode as a side effect (forbidden, and the trap removed). Small failures, permanent lessons — that's the trade this system runs on.
 
