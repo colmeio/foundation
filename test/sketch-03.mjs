@@ -29,27 +29,84 @@ async function inked(page) {
 async function seamRuns(page) {
   return page.evaluate(() => {
     const c = document.querySelector(".sk-canvas");
-    const x = c.getContext("2d");
     const W = c.width;
     const H = c.height;
-    let short = 0;
-    let total = 0;
-    for (let y = 20; y < H - 20; y += 37) {
-      const d = x.getImageData(0, y, W, 1).data;
-      let prevEdge = -1;
-      for (let px = 1; px < W; px++) {
-        const i = px * 4;
-        const dd = Math.max(Math.abs(d[i] - d[i - 4]), Math.abs(d[i + 1] - d[i - 3]), Math.abs(d[i + 2] - d[i - 2]));
-        if (dd >= 28) {
-          if (prevEdge > 0) {
-            total++;
-            if (px - prevEdge <= 3) short++;
+    const gapStats = (ctx, w, h) => {
+      const gaps = [];
+      let rows = 0;
+      for (let y = 20; y < h - 20; y += 5) {
+        rows++;
+        const d = ctx.getImageData(0, y, w, 1).data;
+        let prevEdge = -1;
+        for (let px = 1; px < w; px++) {
+          const i = px * 4;
+          const dd = Math.max(Math.abs(d[i] - d[i - 4]), Math.abs(d[i + 1] - d[i - 3]), Math.abs(d[i + 2] - d[i - 2]));
+          if (dd >= 28) {
+            if (prevEdge > 0) gaps.push(px - prevEdge);
+            prevEdge = px;
           }
-          prevEdge = px;
         }
       }
+      const short = gaps.filter((g) => g <= 3).length;
+      return { rows, total: gaps.length, frac: gaps.length ? +((short / gaps.length).toFixed(3)) : 0 };
+    };
+    const k = Math.max(2, Math.round(W / 160));
+    let seedState = 1234;
+    const rand = () => {
+      seedState = (seedState * 1103515245 + 12345) & 0x7fffffff;
+      return seedState / 0x7fffffff;
+    };
+    const seams = [];
+    for (let i = 0; i < 26; i++) {
+      const x0 = rand() * W;
+      const y0 = 20 + rand() * (H - 40);
+      const ang = (0.06 + rand() * 0.5) * (rand() < 0.5 ? 1 : -1);
+      seams.push([x0, y0, x0 + Math.cos(ang) * W * 0.9, y0 + Math.sin(ang) * W * 0.9]);
     }
-    return { short, total, frac: total ? +((short / total).toFixed(3)) : 0 };
+    const synth = (stepped) => {
+      const s = document.createElement("canvas");
+      s.width = W;
+      s.height = H;
+      const g = s.getContext("2d");
+      g.fillStyle = "rgb(246,247,255)";
+      g.fillRect(0, 0, W, H);
+      if (!stepped) {
+        g.strokeStyle = "rgb(90,95,110)";
+        g.lineWidth = 1.5;
+        for (const [x0, y0, x1, y1] of seams) {
+          g.beginPath();
+          g.moveTo(x0, y0);
+          g.lineTo(x1, y1);
+          g.stroke();
+        }
+      } else {
+        g.fillStyle = "rgb(90,95,110)";
+        for (const [x0, y0, x1, y1] of seams) {
+          const steps = Math.max(1, Math.ceil(Math.abs(x1 - x0) / k));
+          for (let t = 1; t <= steps; t++) {
+            const sx = Math.round(x0 + ((x1 - x0) * t) / steps);
+            const sy = Math.round((y0 + ((y1 - y0) * t) / steps) / k) * k;
+            const px0 = Math.round(x0 + ((x1 - x0) * (t - 1)) / steps);
+            const py0 = Math.round((y0 + ((y1 - y0) * (t - 1)) / steps) / k) * k;
+            g.fillRect(sx, Math.min(py0, sy), 1, Math.abs(sy - py0) + 1);
+            g.fillRect(Math.min(px0, sx), sy, Math.abs(sx - px0) + 1, 1);
+          }
+        }
+      }
+      return gapStats(g, W, H);
+    };
+    const real = gapStats(c.getContext("2d"), W, H);
+    const smooth = synth(false);
+    const stair = synth(true);
+    return {
+      ...real,
+      k,
+      calib: {
+        smoothFrac: smooth.frac,
+        stairFrac: stair.frac,
+        sep: +(smooth.frac - stair.frac).toFixed(3),
+      },
+    };
   });
 }
 
@@ -147,7 +204,9 @@ for (const W of widths) {
   if (m.smallTargets !== "none") fail(key, `touch targets < 44px: ${m.smallTargets}`);
   if (m.inkPixels < 1500) fail(key, `canvas not inked (${m.inkPixels} px)`);
   if (m.mossPixels < 300) fail(key, `moss ink missing (${m.mossPixels} px)`);
+  if (m.seamRuns.total < 60) fail(key, `seam scan starved (${m.seamRuns.total} gaps over ${m.seamRuns.rows} rows)`);
   if (m.seamRuns.frac < 0.2) fail(key, `seams read as stair-steps, not lines (short-run fraction ${m.seamRuns.frac})`);
+  if (m.seamRuns.calib.sep < 0.15) fail(key, `seam metric cannot separate smooth from stair seams at this canvas size (sep ${m.seamRuns.calib.sep}, smooth ${m.seamRuns.calib.smoothFrac} vs stair ${m.seamRuns.calib.stairFrac})`);
   report[key] = m;
   if (W === 390) await page.screenshot({ path: `${outDir}/sketch03-390.png` });
   await page.close();
@@ -284,7 +343,9 @@ for (const W of widths) {
   if (!m.seeds || m.seeds.landed !== m.seeds.max) fail("reduced-motion", `plane not pre-grown (${JSON.stringify(m.seeds)})`);
   if (m.inkPixels < 1500) fail("reduced-motion", `static scene missing (${m.inkPixels})`);
   if (m.mossPixels < 300) fail("reduced-motion", `static moss ink missing (${m.mossPixels})`);
+  if (m.seamRuns.total < 60) fail("reduced-motion", `static seam scan starved (${m.seamRuns.total} gaps over ${m.seamRuns.rows} rows)`);
   if (m.seamRuns.frac < 0.2) fail("reduced-motion", `static seams read as stair-steps (short-run fraction ${m.seamRuns.frac})`);
+  if (m.seamRuns.calib.sep < 0.15) fail("reduced-motion", `seam metric cannot separate smooth from stair seams at this canvas size (sep ${m.seamRuns.calib.sep})`);
   if (m.consoleErrors !== "none") fail("reduced-motion", `console errors: ${errors.join(" | ")}`);
   await page.screenshot({ path: `${outDir}/sketch03-reduced-390.png` });
   report["reduced-motion-390"] = m;
