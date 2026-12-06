@@ -244,7 +244,7 @@
   margin-top: 2px;
 }
 
-.now-source {
+.page .now-source {
   margin-top: 32px;
   font-size: 14px;
   color: var(--ink-faint);
@@ -327,5 +327,9 @@
 
   .now-meta {
     grid-template-columns: 1fr;
+  }
+
+  .page .now-source {
+    margin-top: 48px;
   }
 }
