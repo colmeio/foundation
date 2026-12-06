@@ -111,7 +111,12 @@ async function layout(page) {
         const R = b.getBoundingClientRect();
         return R.height < 43.5 || (b.classList.contains("sk-sound") && R.width < 43.5);
       })
-      .map((b) => b.getAttribute("aria-label") || b.textContent);
+      .map((b) => b.getAttribute("aria-label") || b.textContent)
+      .concat(
+        [...document.querySelectorAll('.sk-ctl input[type="range"]')]
+          .filter((b) => b.getBoundingClientRect().height < 43.5)
+          .map((b) => "range:" + (b.className || b.type)),
+      );
     return {
       vp,
       buttons: buttons.length,

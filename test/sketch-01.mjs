@@ -43,7 +43,12 @@ async function layout(page) {
     const small = seg
       .concat([...document.querySelectorAll(".sk-row button")])
       .filter((b) => b.getBoundingClientRect().height < 43.5)
-      .map((b) => b.textContent);
+      .map((b) => b.textContent)
+      .concat(
+        [...document.querySelectorAll('.sk-ctl input[type="range"]')]
+          .filter((b) => b.getBoundingClientRect().height < 43.5)
+          .map((b) => "range:" + (b.className || b.type)),
+      );
     const row = document.querySelector(".sk-row");
     const rr = row?.getBoundingClientRect();
     const box = (sel) => document.querySelector(sel)?.getBoundingClientRect();
