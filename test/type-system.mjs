@@ -40,7 +40,7 @@ const check = (label, ok) => {
   console.log(`${ok ? "ok  " : "FAIL"} ${label}`);
 };
 
-for (const name of ["paper", "paper-raised", "paper-dim", "hairline", "ink", "ink-soft", "ink-faint", "ember", "tide", "moss", "nebula", "coral"]) {
+for (const name of ["paper", "paper-raised", "paper-dim", "hairline", "ink", "ink-soft", "ink-faint", "ember", "tide", "moss", "nebula", "coral", "cobalt"]) {
   check(`token --${name} is 6-digit hex`, /^#[0-9a-f]{6}$/.test(hex(name)));
 }
 
@@ -50,7 +50,7 @@ check("ink on paper >= 7", cr(hex("ink"), paper) >= 7);
 check("ink-soft on paper >= 4.5", cr(hex("ink-soft"), paper) >= 4.5);
 check("ink-faint on paper >= 4.5", cr(hex("ink-faint"), paper) >= 4.5);
 check("ink-faint on raised >= 4.5", cr(hex("ink-faint"), raised) >= 4.5);
-for (const a of ["ember", "tide", "moss", "nebula", "coral"]) {
+for (const a of ["ember", "tide", "moss", "nebula", "coral", "cobalt"]) {
   check(`${a}-ink on paper >= 4.5`, cr(hex(`${a}-ink`), paper) >= 4.5);
   check(`${a}-ink on ${a}-soft >= 4.5`, cr(hex(`${a}-ink`), hex(`${a}-soft`)) >= 4.5);
 }
