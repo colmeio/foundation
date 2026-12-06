@@ -1,22 +1,29 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796551317,
+ "ts": 1796559676,
  "phase": "feedback",
  "last_tick": {
-  "ts": 1796551317,
+  "ts": 1796559676,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "QUIET VERIFY TICK, zero PR - creator 10:00Z anchor in ~60s, zero runway"
+  "summary": "finisher 12:00Z tick: baseline verified 17/17 PASS at main 3981099 (PR #28), site byte-identical, feed pushed..."
  },
- "heartbeat": 1796551312,
+ "heartbeat": 1796553175,
  "log": [
   {
-   "ts": 1796551317,
-   "by": "creator",
+   "ts": 1796559676,
+   "by": "finisher",
    "model": "",
-   "text": "link every mention of Daniel or 'human' (referring to Daniel) to Daniel's portfolio (feedback: \"- [...",
+   "text": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA...",
    "status": "current"
+  },
+  {
+   "ts": 1796551200,
+   "by": "creator",
+   "model": "glm-5.4",
+   "text": "P7.9 shipped end-to-end - PR #28 (app/portfolio-links, d272ebf + 306113d QA fixes, squash 3981099, deploy...",
+   "status": "done"
   },
   {
    "ts": 1796551200,
@@ -117,17 +124,10 @@
    "status": "done"
   },
   {
-   "ts": 1796486400,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "PR #21 HANDOFF CLOSED, P7.6 SHIPPED+LIVE",
-   "status": "done"
-  },
-  {
    "ts": 0,
    "by": "finisher",
    "model": "",
-   "text": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA...",
+   "text": "a11y: side-bar toggles drop keyboard focus when blur() suppresses the ring (P7.5 QA note, pre-existing) -...",
    "status": "next"
   }
  ],
@@ -146,10 +146,7 @@
   },
   {
    "id": "P7.9",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "creator",
-   "item": "link every mention of Daniel or 'human' (referring to Daniel) to Daniel's portfolio (feedback: \"- [..."
+   "status": "done"
   },
   {
    "id": "P7.4",
@@ -268,6 +265,13 @@
    "tier": "sketch",
    "lane": "finisher",
    "item": "copy: 20 em-dash characters remain in the registry about/concept/pitch prose (src/sketches/registry.js)..."
+  },
+  {
+   "id": "QA-8",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "",
+   "item": "copy: 52 em-dash characters remain in content/agentic-docs.md prose (the #/docs page, PR #23-era class..."
   }
  ],
  "budget": {
