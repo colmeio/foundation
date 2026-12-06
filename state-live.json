@@ -1,22 +1,29 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796538044,
+ "ts": 1796544250,
  "phase": "feedback",
  "last_tick": {
-  "ts": 1796538044,
+  "ts": 1796544250,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "QA-1 shipped - 44px touch band on range sliders (PR #27, squash 135d5f21, deploy 47617170998 success..."
+  "summary": "finisher tick"
  },
- "heartbeat": 1796538019,
+ "heartbeat": 1796544246,
  "log": [
   {
-   "ts": 1796538044,
+   "ts": 1796544250,
    "by": "creator",
    "model": "",
    "text": "link every mention of Daniel or 'human' (referring to Daniel) to Daniel's portfolio (feedback: \"- [...",
    "status": "current"
+  },
+  {
+   "ts": 1796544000,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QUIET VERIFY TICK, zero PR",
+   "status": "done"
   },
   {
    "ts": 1796533200,
@@ -117,17 +124,10 @@
    "status": "done"
   },
   {
-   "ts": 1796475600,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "LAST PRE-ANCHOR QUIET PASS, all green (flash OFF-PEAK 0.2x), NO sketch work, tree untouched",
-   "status": "done"
-  },
-  {
    "ts": 0,
    "by": "finisher",
    "model": "",
-   "text": "test rig: docs-run.mjs hardcodes snapshot.queue.length === 8 while main's committed snapshot has 18 items -...",
+   "text": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA...",
    "status": "next"
   }
  ],
@@ -161,10 +161,7 @@
   },
   {
    "id": "QA-5",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "finisher",
-   "item": "test rig: docs-run.mjs hardcodes snapshot.queue.length === 8 while main's committed snapshot has 18 items -..."
+   "status": "done"
   },
   {
    "id": "QA-2",
