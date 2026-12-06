@@ -1,22 +1,36 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796560225,
+ "ts": 1796565862,
  "phase": "quiet",
  "last_tick": {
-  "ts": 1796560225,
+  "ts": 1796565862,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "finisher 12:0xZ tick: baseline verified 17/17 at 3981099"
+  "summary": "14Z quiet verify: baseline unmoved 5cb4643, 21/21 checks PASS, recipe-stale now-chunk hash documented"
  },
- "heartbeat": 1796560219,
+ "heartbeat": 1796565862,
  "log": [
   {
-   "ts": 1796560225,
+   "ts": 1796565862,
    "by": "finisher",
    "model": "",
    "text": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA...",
    "status": "current"
+  },
+  {
+   "ts": 1796565600,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "QUIET VERIFY TICK, zero PR - creator anchor 14:00Z fired at tick start (14:00:19Z), zero runway per recipe",
+   "status": "done"
+  },
+  {
+   "ts": 1796562000,
+   "by": "planner",
+   "model": "glm-5.3-flash",
+   "text": "planner: skipped (window busy) - finisher next_run_at 13:59Z under 10 min from tick 13:54:09Z",
+   "status": "done"
   },
   {
    "ts": 1796558400,
@@ -107,20 +121,6 @@
    "by": "finisher",
    "model": "glm-5.3-flash",
    "text": "P8.1 handoff closed + live feed moved to log[]",
-   "status": "done"
-  },
-  {
-   "ts": 1796493600,
-   "by": "creator",
-   "model": "glm-5.4",
-   "text": "18:00Z anchor shipped P8.1 #/now CLI-style log end-to-end (PR #22, squash 850fa26a04, deploy run...",
-   "status": "done"
-  },
-  {
-   "ts": 1796490000,
-   "by": "finisher",
-   "model": "glm-5.3-flash",
-   "text": "PRE-ANCHOR QUIET PASS all green, NO sketch work, tree untouched",
    "status": "done"
   },
   {
