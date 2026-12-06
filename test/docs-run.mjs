@@ -57,11 +57,14 @@ ok(!/^#{1,2} /m.test(html), "raw heading markers left");
 ok((html.match(/class="doc-link"/g) || []).length >= 8, "fewer than 8 links rendered");
 const PORTFOLIO = "https://colmeio.github.io/";
 const portfolioLinks = html.match(/href="https:\/\/colmeio\.github\.io\/"/g) || [];
-ok(portfolioLinks.length === 17, "portfolio links " + portfolioLinks.length + " != 17");
-const noSvgNoCaption = html.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<figcaption>[\s\S]*?<\/figcaption>/g, "");
-const withoutPortfolioLinks = noSvgNoCaption.replace(/<a class="doc-link" href="https:\/\/colmeio\.github\.io\/"[^>]*>[\s\S]*?<\/a>/g, "");
-ok(!/Daniel/.test(withoutPortfolioLinks), "unlinked Daniel mention in the docs prose");
+ok(portfolioLinks.length === 18, "portfolio links " + portfolioLinks.length + " != 18 (15 prose + caption + 2 human)");
+ok(!/<a [^>]*>\s*<a /.test(html), "nested anchors in the docs html");
+const noSvg = html.replace(/<svg[\s\S]*?<\/svg>/g, "");
+const withoutPortfolioLinks = noSvg.replace(/<a class="doc-link" href="https:\/\/colmeio\.github\.io\/"[^>]*>[\s\S]*?<\/a>/g, "");
+ok(!/Daniel/.test(withoutPortfolioLinks), "unlinked Daniel mention in the docs prose or captions");
 ok(!/\bhuman being\b/.test(withoutPortfolioLinks), "unlinked human mention in the docs prose");
+const castCaption = (html.match(/<figcaption>[\s\S]*?<\/figcaption>/) || [""])[0];
+ok(/<a class="doc-link" href="https:\/\/colmeio\.github\.io\/" rel="noopener">Daniel<\/a>/.test(castCaption), "cast caption does not link Daniel: " + castCaption.slice(0, 80));
 
 const { HUMAN_URL, linkHuman } = await import("../src/human.js");
 ok(HUMAN_URL === PORTFOLIO, "HUMAN_URL mismatch");
@@ -71,6 +74,7 @@ ok(linkHuman("Daniel's session") === link + "'s session", "linkHuman keeps the p
 ok(linkHuman("Daniela and Daniele") === "Daniela and Daniele", "linkHuman over-matches a longer name");
 ok(linkHuman("&lt;b&gt;Daniel&lt;/b&gt;") === "&lt;b&gt;" + link + "&lt;/b&gt;", "linkHuman must not touch escaped entities");
 ok(linkHuman("no name here") === "no name here", "linkHuman changed text without a mention");
+ok(linkHuman("Daniel", "doc-link") === link.replace("human-link", "doc-link"), "linkHuman custom class");
 ok(html.includes("hermes-agent.nousresearch.com"), "hermes reference missing");
 ok(html.includes("docs.docker.com"), "docker reference missing");
 ok(html.includes("docs.github.com"), "github reference missing");

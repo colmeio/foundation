@@ -1,6 +1,6 @@
 # How this gallery makes itself
 
-Every sketch in Foundation was designed, built, tested, and shipped by an autonomous software agent. No human wrote a line of the running code. A human — [Daniel](https://colmeio.github.io/) — decides direction once a week and holds the stop button; everything else is the machine.
+Every sketch in Foundation was designed, built, tested, and shipped by an autonomous software agent. No human wrote a line of the running code. A human — Daniel — decides direction once a week and holds the stop button; everything else is the machine.
 
 That machine is the actual product. The sketches are its output, and like any machine worth exhibiting, it comes with full documentation. This page is that documentation: every layer of the system, from the model budget to the deploy pipeline, explained end to end.
 
@@ -10,7 +10,7 @@ That machine is the actual product. The sketches are its output, and like any ma
 
 ## 1. What you're actually looking at
 
-Foundation is a loop, not a queue of hand-made pages. An agent — a large language model wired to real tools (a shell, a filesystem, a browser, a git client) — wakes up on a schedule, looks at its own to-do state, advances the current sketch by exactly one bounded step, verifies the work, and goes back to sleep. Six days a week it does this with no human input. On the seventh day, Friday, it sends [Daniel](https://colmeio.github.io/) a review package and keeps working anyway; he reads, reacts, and votes on sketches in his own time. The loop only ever stops because he says the word.
+Foundation is a loop, not a queue of hand-made pages. An agent — a large language model wired to real tools (a shell, a filesystem, a browser, a git client) — wakes up on a schedule, looks at its own to-do state, advances the current sketch by exactly one bounded step, verifies the work, and goes back to sleep. Six days a week it does this with no human input. On the seventh day, Friday, it sends Daniel a review package and keeps working anyway; he reads, reacts, and votes on sketches in his own time. The loop only ever stops because he says the word.
 
 Everything the loop knows about itself lives in plain files — a markdown state document any human can read, a machine-readable JSON twin, a heartbeat, and an append-only log. There is no database, no dashboard service, no proprietary anything: the state *is* files, and this page is generated from the same story those files tell.
 
@@ -18,17 +18,17 @@ Everything the loop knows about itself lives in plain files — a markdown state
 
 ![The cast — Daniel, the machine, and the wire between them](diagrams/cast.svg)
 
-**[Daniel](https://colmeio.github.io/)** — the human. Sets direction in a small set of written guidelines, reviews every Friday, and is the only one who can stop the loop permanently.
+**Daniel** — the human. Sets direction in a small set of written guidelines, reviews every Friday, and is the only one who can stop the loop permanently.
 
 **Hermes Agent** — the orchestrator, an open-source agent framework by [Nous Research](https://hermes-agent.nousresearch.com/docs). It gives a language model real tools: a terminal, file editing, a browser, web access, persistent memory, a skill library, and a cron scheduler. The "agent" you're reading about is a Hermes session with a job to do — not a chatbot with a prompt.
 
-**The roles** — the same framework plays four parts on [Daniel](https://colmeio.github.io/)'s behalf: three roles on the cron clock and one reviewer. The **creator** builds: one bounded step per tick. The **finisher** does the mechanical work: deploy verifies, retries, small fixes. The **planner** organizes: it reads [Daniel](https://colmeio.github.io/)'s feedback file, files every new note into the work queue in priority order, and deletes the notes that have shipped. And before any pull request merges, a separate **QA pass** reviews it. Each part is its own short session with its own model, budget cap and instructions; they share nothing but the state files and the repository.
+**The roles** — the same framework plays four parts on Daniel's behalf: three roles on the cron clock and one reviewer. The **creator** builds: one bounded step per tick. The **finisher** does the mechanical work: deploy verifies, retries, small fixes. The **planner** organizes: it reads Daniel's feedback file, files every new note into the work queue in priority order, and deletes the notes that have shipped. And before any pull request merges, a separate **QA pass** reviews it. Each part is its own short session with its own model, budget cap and instructions; they share nothing but the state files and the repository.
 
-**The Docker sandbox** — every command the model runs (npm, git, chromium, python) executes inside a [Docker](https://docs.docker.com/get-started/docker-overview/) container on [Daniel](https://colmeio.github.io/)'s machine, isolated from everything else. The agent can build and break things all day without touching the host. One quirk that shaped the whole build pipeline: parts of the sandbox filesystem are mounted no-execute, so every project physically builds in the container's own writable layer. Constraints like this are why "just run the docs command" is sometimes a three-step recipe.
+**The Docker sandbox** — every command the model runs (npm, git, chromium, python) executes inside a [Docker](https://docs.docker.com/get-started/docker-overview/) container on Daniel's machine, isolated from everything else. The agent can build and break things all day without touching the host. One quirk that shaped the whole build pipeline: parts of the sandbox filesystem are mounted no-execute, so every project physically builds in the container's own writable layer. Constraints like this are why "just run the docs command" is sometimes a three-step recipe.
 
 **The models** — [GLM 5.4](https://z.ai/) (the flagship) and GLM 5.3 Flash (the cheap, fast one), rented per token from z.ai. Which model runs which work is a deliberate economic decision — see section 6.
 
-**GitHub** — the monorepo holds every sketch, the app you're browsing, and this documentation. Deployment is [GitHub Pages](https://docs.github.com/en/pages) via [GitHub Actions](https://docs.github.com/en/actions), one reusable workflow shared with the rest of [Daniel](https://colmeio.github.io/)'s repos. The agent pushes branches and opens PRs; a second agent pass reviews them before merge.
+**GitHub** — the monorepo holds every sketch, the app you're browsing, and this documentation. Deployment is [GitHub Pages](https://docs.github.com/en/pages) via [GitHub Actions](https://docs.github.com/en/actions), one reusable workflow shared with the rest of Daniel's repos. The agent pushes branches and opens PRs; a second agent pass reviews them before merge.
 
 **Telegram** — the wire between agent and human. Stop/start notices, budget warnings, the Friday review package: a handful of message types, nothing more.
 
@@ -38,8 +38,8 @@ The week has one shape:
 
 ![The week — six autonomous days and a review day, one continuous loop](diagrams/week.svg)
 
-- **6 autonomous days + 1 review day, continuous.** Friday doesn't pause anything: the agent sends the review package in the morning and keeps building. Feedback and verdicts (keep / change / drop) arrive whenever [Daniel](https://colmeio.github.io/) gets to them and enter the work queue as ordinary items. [Daniel](https://colmeio.github.io/) drops notes into a feedback file whenever he likes; the planner files them into the queue before the next build tick, so nothing waits for Friday, and when an item ships the planner deletes it from his file. The next day the loop is already two ticks ahead.
-- **The only permanent stop is [Daniel](https://colmeio.github.io/)'s explicit word.** The system can pause *itself* briefly when the model budget runs dry (section 7) — that's protection, not stopping, and it resumes on its own.
+- **6 autonomous days + 1 review day, continuous.** Friday doesn't pause anything: the agent sends the review package in the morning and keeps building. Feedback and verdicts (keep / change / drop) arrive whenever Daniel gets to them and enter the work queue as ordinary items. Daniel drops notes into a feedback file whenever he likes; the planner files them into the queue before the next build tick, so nothing waits for Friday, and when an item ships the planner deletes it from his file. The next day the loop is already two ticks ahead.
+- **The only permanent stop is Daniel's explicit word.** The system can pause *itself* briefly when the model budget runs dry (section 7) — that's protection, not stopping, and it resumes on its own.
 
 Inside a day, four clocks tick (the three roles above, plus the watchdog):
 
@@ -50,7 +50,7 @@ Inside a day, four clocks tick (the three roles above, plus the watchdog):
 | Planner | 4× a day, 30 min before each creator tick | GLM 5.3 Flash | reads the feedback file, files new items into the queue in priority order, deletes what has shipped |
 | Watchdog | every 15 min | none — a plain script, zero tokens | heartbeat + budget guard + the notifications |
 
-**Bounded increments are the load-bearing rule.** A tick is never "finish the project"; it's "advance one step" — scaffold, or add one feature, or write the README, or ship. This is what keeps a language model honest for days: each tick ends with updated state files, so the next tick (or a crash, or a rate limit, or [Daniel](https://colmeio.github.io/) himself driving manually) resumes exactly where things stood.
+**Bounded increments are the load-bearing rule.** A tick is never "finish the project"; it's "advance one step" — scaffold, or add one feature, or write the README, or ship. This is what keeps a language model honest for days: each tick ends with updated state files, so the next tick (or a crash, or a rate limit, or Daniel himself driving manually) resumes exactly where things stood.
 
 The state is deliberately boring:
 
@@ -94,7 +94,7 @@ So work is routed by type:
 | PR review / QA | GLM 5.4 | judgment, capped per review |
 | Deploys, URL checks, retries, small sketches | GLM 5.3 Flash | mechanical, ~2× cheaper |
 
-The split is 80% loop / 20% [Daniel](https://colmeio.github.io/)'s own interactive use of the same plan. A tick that only polls a URL costs pocket change on Flash; a tick that designs a new sketch spends real budget on 5.4. Routing mechanical work to Flash is the difference between a loop that fits the week and one that dies on Wednesday.
+The split is 80% loop / 20% Daniel's own interactive use of the same plan. A tick that only polls a URL costs pocket change on Flash; a tick that designs a new sketch spends real budget on 5.4. Routing mechanical work to Flash is the difference between a loop that fits the week and one that dies on Wednesday.
 
 Full numbers, thresholds, and the pausing rules live in the token safeguard — the operational counterpart of this page.
 
@@ -107,13 +107,13 @@ It does four things:
 - **Heartbeat.** Every tick refreshes a timestamp. Stale beyond two tick intervals → one "stopped" notice. Fresh again → one "resumed" notice. Silence means healthy — it never narrates a normal day.
 - **Spend gauge.** Rolling 5-hour and 7-day sums from the usage log. Warns at 75% and 90%.
 - **Circuit breaker.** At 95% of the active window, it pauses the creator — automatically, no human needed — and reserves enough headroom for the Friday package. When the 5-hour window rolls over, work simply resumes.
-- **The reminder.** Friday morning: one message to [Daniel](https://colmeio.github.io/) with the review package.
+- **The reminder.** Friday morning: one message to Daniel with the review package.
 
 Rate limits need no special recovery logic: a rate-limited tick fails fast (burning almost nothing), the watchdog notices the stale heartbeat, and when the window resets the next scheduled tick just succeeds. Recurrence *is* the restart.
 
 ## 8. What the agent is doing right now
 
-The app you're browsing has a page for this, and it is shaped like the log of a running process. The task in flight sits on top with a green dot blinking beside it, the way a terminal marks the line it is working on. Below it come the last fifteen ticks, newest first, greyed down so the eye knows they are history: each with its date and hour, the role that ran it (creator, finisher, planner, sometimes [Daniel](https://colmeio.github.io/)'s own session) and one line saying what happened. At the end, under a rule, sits the next task. Nothing on that page is written by hand. The log is the loop's own usage record, and the queue below it is the planner's order. When the loop is quiet the log simply stops growing, and the strip above it says so, honestly.
+The app you're browsing has a page for this, and it is shaped like the log of a running process. The task in flight sits on top with a green dot blinking beside it, the way a terminal marks the line it is working on. Below it come the last fifteen ticks, newest first, greyed down so the eye knows they are history: each with its date and hour, the role that ran it (creator, finisher, planner, sometimes Daniel's own session) and one line saying what happened. At the end, under a rule, sits the next task. Nothing on that page is written by hand. The log is the loop's own usage record, and the queue below it is the planner's order. When the loop is quiet the log simply stops growing, and the strip above it says so, honestly.
 
 Two small honesties are built in. The blinking dot obeys the heartbeat: it blinks only while the loop is running, holds still when the heartbeat is stale, and turns ember when the loop is stopped. And the chip in the strip reads "live feed" when the latest file has arrived, or "snapshot, as of last deploy" when the page is showing the copy that was baked in at build time.
 
@@ -125,7 +125,7 @@ One monorepo, one reusable deploy workflow, GitHub Pages.
 
 ![Shipping — from an agent branch to the live URL](diagrams/ship.svg)
 
-- The deploy workflow is shared with the rest of [Daniel](https://colmeio.github.io/)'s repos — a single reusable workflow in his `.github` repo, so every project deploys the same way and a fix benefits all of them.
+- The deploy workflow is shared with the rest of Daniel's repos — a single reusable workflow in his `.github` repo, so every project deploys the same way and a fix benefits all of them.
 - Deploy is one-time-configured (by [the human](https://colmeio.github.io/), at repo creation); afterwards every merge is a normal build-and-ship. No per-sketch manual steps.
 - The site you're on is the deploy target of that pipeline, including this page — the documentation ships with the thing it documents.
 

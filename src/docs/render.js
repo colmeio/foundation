@@ -1,3 +1,5 @@
+import { linkHuman } from "../human.js";
+
 const esc = (s) =>
   s
     .replace(/&/g, "&amp;")
@@ -18,6 +20,7 @@ function inline(src) {
   out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a class="doc-link" href="$2" rel="noopener">$1</a>');
+  out = linkHuman(out, "doc-link");
   return out;
 }
 
