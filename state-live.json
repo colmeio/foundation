@@ -1,22 +1,29 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796580301,
+ "ts": 1796587216,
  "phase": "quiet",
  "last_tick": {
-  "ts": 1796580301,
+  "ts": 1796587216,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "17:59Z finisher quiet verify: baseline main 1489d97 confirmed live, full-tree 33/33 byte-identical, registry..."
+  "summary": "finisher tick"
  },
- "heartbeat": 1796580297,
+ "heartbeat": 1796581188,
  "log": [
   {
-   "ts": 1796580301,
+   "ts": 1796587216,
    "by": "finisher",
    "model": "",
-   "text": "now: add breathing room above the \"Fed by ...\" live-source line on mobile so it doesn't sit tight against the...",
+   "text": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA...",
    "status": "current"
+  },
+  {
+   "ts": 1796580000,
+   "by": "creator",
+   "model": "glm-5.4",
+   "text": "P7.10 SHIPPED CLEAN end-to-end, no handoff - PR #31 app/now-source-spacing d4dbff1 (one QA-fix amend), squash...",
+   "status": "done"
   },
   {
    "ts": 1796580000,
@@ -117,27 +124,17 @@
    "status": "done"
   },
   {
-   "ts": 1796508000,
-   "by": "creator",
-   "model": "glm-5.4",
-   "text": "22:00Z anchor shipped P7.8 (feedback: no LIVE tag / field label on sketch cards) end-to-end: PR #23 squash...",
-   "status": "done"
-  },
-  {
    "ts": 0,
    "by": "finisher",
    "model": "",
-   "text": "voronoi QA follow-up: seamRuns staircase metric discriminates only on the 1440 leg (P7.3 QA...",
+   "text": "a11y: side-bar toggles drop keyboard focus when blur() suppresses the ring (P7.5 QA note, pre-existing) -...",
    "status": "next"
   }
  ],
  "queue": [
   {
    "id": "P7.10",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "finisher",
-   "item": "now: add breathing room above the \"Fed by ...\" live-source line on mobile so it doesn't sit tight against the..."
+   "status": "done"
   },
   {
    "id": "QA-2",
@@ -178,7 +175,7 @@
    "id": "QA-9",
    "status": "queued",
    "tier": "sketch",
-   "lane": "",
+   "lane": "finisher",
    "item": "copy: em-dashes remain in 02/03/04/05 figcaptions/aria-labels/titles (pre-existing, found by the P6..."
   },
   {
@@ -280,6 +277,20 @@
   {
    "id": "QA-7",
    "status": "done"
+  },
+  {
+   "id": "QA-10",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "",
+   "item": "shell: .page p { margin: 0 0 14px } (0,1,1) also overrides .page-kicker { margin: 0 0 18px } (0,1,0) in..."
+  },
+  {
+   "id": "QA-11",
+   "status": "queued",
+   "tier": "sketch",
+   "lane": "",
+   "item": "now: .now-meta still declares grid-template-columns: 1.2fr 1fr with a single child (.now-block) since the..."
   }
  ],
  "budget": {
