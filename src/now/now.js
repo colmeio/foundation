@@ -1,4 +1,5 @@
 import { subscribe, loopWord } from "../live/feed.js";
+import { linkHuman } from "../human.js";
 import "./now.css";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -26,8 +27,6 @@ const stamp = (ts) => {
   return MONTHS[d.getUTCMonth()] + " " + pad(d.getUTCDate()) + " " + pad(d.getUTCHours()) + "Z";
 };
 
-const head = (s) => String(s || "").split(" (")[0].trim();
-
 function stripHtml(v) {
   const word = loopWord(v);
   return `
@@ -42,8 +41,8 @@ function rowHtml(e) {
   const time = e.ts
     ? `<time class="log-time" datetime="${new Date(e.ts * 1000).toISOString()}">${label}</time>`
     : `<span class="log-time">${label}</span>`;
-  const by = e.model ? `<span class="log-by" title="${esc(e.model)}">${esc(e.by)}</span>` : `<span class="log-by">${esc(e.by)}</span>`;
-  return `<li class="log-row" data-status="${e.status}"><span class="log-dot" aria-hidden="true"></span>${time}${by}<span class="log-text">${esc(e.text)}</span></li>`;
+  const by = e.model ? `<span class="log-by" title="${esc(e.model)}">${linkHuman(esc(e.by))}</span>` : `<span class="log-by">${linkHuman(esc(e.by))}</span>`;
+  return `<li class="log-row" data-status="${e.status}"><span class="log-dot" aria-hidden="true"></span>${time}${by}<span class="log-text">${linkHuman(esc(e.text))}</span></li>`;
 }
 
 function logHtml(v) {
@@ -61,7 +60,7 @@ function queueHtml(v, current) {
           .map((q) => {
             const tag = [q.tier, q.lane].filter(Boolean).join(", ");
             const isCurrent = current && current.text === q.item && current.text;
-            return `<li${isCurrent ? ` data-current="true"` : ""}><span class="q-id">${esc(q.id)}</span><span class="q-body">${esc(q.item || q.id)}${tag ? `<span class="q-tag">${esc(tag)}</span>` : ""}</span></li>`;
+            return `<li${isCurrent ? ` data-current="true"` : ""}><span class="q-id">${esc(q.id)}</span><span class="q-body">${linkHuman(esc(q.item || q.id))}${tag ? `<span class="q-tag">${esc(tag)}</span>` : ""}</span></li>`;
           })
           .join("")}
       </ul>

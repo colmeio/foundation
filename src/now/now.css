@@ -264,6 +264,19 @@
   text-decoration-color: var(--ember);
 }
 
+.human-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px;
+  transition: color var(--t-fast) var(--ease-soft), text-decoration-color var(--t-fast) var(--ease-soft);
+}
+
+.human-link:hover {
+  color: var(--ember-ink);
+  text-decoration-color: var(--ember);
+}
+
 .now-sr {
   position: absolute;
   width: 1px;

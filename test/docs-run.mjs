@@ -55,6 +55,22 @@ ok(!html.includes("flowchart"), "mermaid source leaked into html");
 ok(!/^#{1,2} /m.test(html), "raw heading markers left");
 
 ok((html.match(/class="doc-link"/g) || []).length >= 8, "fewer than 8 links rendered");
+const PORTFOLIO = "https://colmeio.github.io/";
+const portfolioLinks = html.match(/href="https:\/\/colmeio\.github\.io\/"/g) || [];
+ok(portfolioLinks.length === 17, "portfolio links " + portfolioLinks.length + " != 17");
+const noSvgNoCaption = html.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<figcaption>[\s\S]*?<\/figcaption>/g, "");
+const withoutPortfolioLinks = noSvgNoCaption.replace(/<a class="doc-link" href="https:\/\/colmeio\.github\.io\/"[^>]*>[\s\S]*?<\/a>/g, "");
+ok(!/Daniel/.test(withoutPortfolioLinks), "unlinked Daniel mention in the docs prose");
+ok(!/\bhuman being\b/.test(withoutPortfolioLinks), "unlinked human mention in the docs prose");
+
+const { HUMAN_URL, linkHuman } = await import("../src/human.js");
+ok(HUMAN_URL === PORTFOLIO, "HUMAN_URL mismatch");
+const link = '<a class="human-link" href="https://colmeio.github.io/" rel="noopener">Daniel</a>';
+ok(linkHuman("REDIRECTED by Daniel 2026-12-04") === "REDIRECTED by " + link + " 2026-12-04", "linkHuman plain name");
+ok(linkHuman("Daniel's session") === link + "'s session", "linkHuman keeps the possessive outside the anchor");
+ok(linkHuman("Daniela and Daniele") === "Daniela and Daniele", "linkHuman over-matches a longer name");
+ok(linkHuman("&lt;b&gt;Daniel&lt;/b&gt;") === "&lt;b&gt;" + link + "&lt;/b&gt;", "linkHuman must not touch escaped entities");
+ok(linkHuman("no name here") === "no name here", "linkHuman changed text without a mention");
 ok(html.includes("hermes-agent.nousresearch.com"), "hermes reference missing");
 ok(html.includes("docs.docker.com"), "docker reference missing");
 ok(html.includes("docs.github.com"), "github reference missing");

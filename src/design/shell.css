@@ -118,7 +118,7 @@ strong {
   font-size: 13.5px;
 }
 
-.app-footer a {
+.footer-gh {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -130,7 +130,7 @@ strong {
   transition: color var(--t-fast) var(--ease-soft), background-color var(--t-fast) var(--ease-soft);
 }
 
-.app-footer a:hover {
+.footer-gh:hover {
   color: var(--ink);
   background: var(--paper-dim);
 }
@@ -141,8 +141,29 @@ strong {
   transition: transform var(--t-med) var(--ease-out);
 }
 
-.app-footer a:hover .gh-mark {
+.footer-gh:hover .gh-mark {
   transform: rotate(-8deg) scale(1.08);
+}
+
+.foot-human {
+  position: relative;
+  display: inline-block;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 4px;
+  transition: color var(--t-fast) var(--ease-soft), text-decoration-color var(--t-fast) var(--ease-soft);
+}
+
+.foot-human::after {
+  content: "";
+  position: absolute;
+  inset: -14px 0;
+}
+
+.foot-human:hover {
+  color: var(--ember-ink);
+  text-decoration-color: var(--ember);
 }
 
 .page {

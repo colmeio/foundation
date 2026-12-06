@@ -216,6 +216,26 @@ const probeNow = (page) => page.evaluate(() => {
     emDash: /[—–]/.test(document.querySelector(".now").textContent),
     tickClass: log?.classList.contains("now-tick") || false,
     sr: document.querySelector("#now-sr")?.textContent || "",
+    humanLinks: [...document.querySelectorAll(".log-text a, .log-by a, .q-body a")].map((a) => a.getAttribute("href") + "|" + a.textContent),
+    humanLinkStyle: (() => {
+      const a = document.querySelector(".log-text a");
+      if (!a) return null;
+      const cs = getComputedStyle(a);
+      return { deco: cs.textDecorationLine, color: cs.color, parentColor: getComputedStyle(a.parentElement).color, mono: cs.fontFamily };
+    })(),
+    unlinkedHuman: (() => {
+      const bad = [];
+      const w = document.createTreeWalker(document.querySelector(".now"), NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        if (n.parentElement.closest("a")) continue;
+        if (/\bDaniel\b/.test(n.nodeValue)) bad.push(n.nodeValue.trim().slice(0, 40));
+      }
+      return bad;
+    })(),
+    footerHuman: (() => {
+      const a = document.querySelector(".app-footer .foot-human");
+      return a ? a.getAttribute("href") + "|" + a.textContent : "missing";
+    })(),
   };
 });
 const MOSS = "rgb(60, 201, 106)";
@@ -267,6 +287,10 @@ const INK_FAINT = "rgb(107, 111, 142)";
   if (m.hOverflow) fail("now-live", "horizontal overflow");
   if (m.clipped !== "none") fail("now-live", "clipped: " + m.clipped);
   if (m.tickClass) fail("now-live", "flash class on first paint");
+  if (m.humanLinks.length < 2 || !m.humanLinks.every((l) => l === "https://colmeio.github.io/|Daniel")) fail("now-live", "human links: " + m.humanLinks.join(" ; "));
+  if (m.unlinkedHuman.length) fail("now-live", "unlinked Daniel on the page: " + m.unlinkedHuman.join(" ; "));
+  if (!m.humanLinkStyle || m.humanLinkStyle.deco !== "underline" || m.humanLinkStyle.color !== m.humanLinkStyle.parentColor || !/mono/i.test(m.humanLinkStyle.mono)) fail("now-live", "human link style: " + JSON.stringify(m.humanLinkStyle));
+  if (m.footerHuman !== "https://colmeio.github.io/|a human") fail("now-live", "footer human link: " + m.footerHuman);
   if (m.consoleErrors !== "none") fail("now-live", "console: " + errors.join(" | "));
   report["now-live"] = m;
   await page.screenshot({ path: outDir + "/now-390.png", fullPage: true });
