@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 const exe = process.env.PROBE_CHROME || "/root/.cache/ms-playwright/chromium-1255/chrome-linux-arm64/chrome";
 const base = process.env.PROBE_BASE || "http://localhost:4173/";
 const outDir = process.env.PROBE_SHOTS || "/root/foundation-ops/shots";
-const ids = ["01-epicycles", "02-laplace", "03-voronoi", "04-ulam", "05-turing"];
+const ids = ["01-epicycles", "02-laplace", "03-voronoi", "04-ulam", "05-turing", "06-chladni"];
 
 const browser = await chromium.launch({ executablePath: exe, args: ["--no-sandbox"] });
 let pass = 0;

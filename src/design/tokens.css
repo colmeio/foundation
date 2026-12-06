@@ -22,6 +22,9 @@
   --coral: #ff6b96;
   --coral-ink: #c41f58;
   --coral-soft: #ffdde7;
+  --cobalt: #2f5bff;
+  --cobalt-ink: #1a3cc7;
+  --cobalt-soft: #dfe7ff;
 
   --font-display: "Syne Variable", "Syne", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Spinnaker", ui-sans-serif, system-ui, sans-serif;
@@ -67,6 +70,12 @@
   --accent: var(--coral);
   --accent-ink: var(--coral-ink);
   --accent-soft: var(--coral-soft);
+}
+
+[data-accent="cobalt"] {
+  --accent: var(--cobalt);
+  --accent-ink: var(--cobalt-ink);
+  --accent-soft: var(--cobalt-soft);
 }
 
 * {

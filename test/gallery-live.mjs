@@ -85,8 +85,8 @@ async function layout(page, W, errors, tag) {
   });
   if (errors.length) bad("layout-" + tag, "console: " + errors.join(" | "));
   if (m.hOverflow) bad("layout-" + tag, W + " horizontal overflow " + m.view);
-  if (m.rooms.length !== 5) bad("layout-" + tag, "rooms " + m.rooms.length);
-  if (m.atlas !== 5) bad("layout-" + tag, "atlas links " + m.atlas);
+  if (m.rooms.length !== 6) bad("layout-" + tag, "rooms " + m.rooms.length);
+  if (m.atlas !== 6) bad("layout-" + tag, "atlas links " + m.atlas);
   for (const l of m.lines) if (l.over) bad("layout-" + tag, W + " hero line overflow " + JSON.stringify(l));
   for (const r of m.rooms) {
     if (r.overflow) bad("layout-" + tag, W + " title clipped: " + r.title);
@@ -152,6 +152,21 @@ for (const W of widths) {
   if (live5.one || live5.two) bad("unmount-" + W, "rooms 1/2 still mounted " + JSON.stringify(live5));
   if (live5.canvases > 2) bad("unmount-" + W, "too many canvases " + live5.canvases);
   ok("unmount-" + W, "room 5 live, 1/2 disposed, canvases " + live5.canvases);
+
+  await page.evaluate(() => document.getElementById("room-06-chladni").scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(2600);
+  const live6 = await page.evaluate(() => ({
+    six: document.querySelector('.room-stage[data-id="06-chladni"]').classList.contains("live"),
+    five: !!document.querySelector('.room-stage[data-id="05-turing"] .sk-canvas'),
+    four: !!document.querySelector('.room-stage[data-id="04-ulam"] .sk-canvas'),
+    canvases: document.querySelectorAll(".sk-canvas").length,
+    accent: document.getElementById("room-06-chladni").dataset.accent,
+  }));
+  if (!live6.six) bad("unmount-" + W, "room 6 not live");
+  if (live6.five || live6.four) bad("unmount-" + W, "rooms 4/5 still mounted " + JSON.stringify(live6));
+  if (live6.canvases > 2) bad("unmount-" + W, "too many canvases at room 6 " + live6.canvases);
+  if (live6.accent !== "cobalt") bad("unmount-" + W, "room 6 accent " + live6.accent);
+  ok("unmount-" + W, "room 6 live, 4/5 disposed, canvases " + live6.canvases + ", accent " + live6.accent);
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(300);

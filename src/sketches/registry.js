@@ -3,6 +3,7 @@ import shot02 from "./02-laplace/shot.jpg";
 import shot03 from "./03-voronoi/shot.jpg";
 import shot04 from "./04-ulam/shot.jpg";
 import shot05 from "./05-turing/shot.jpg";
+import shot06 from "./06-chladni/shot.jpg";
 
 export const sketches = [
   {
@@ -98,6 +99,25 @@ export const sketches = [
         "This is the Gray–Scott reaction, the cleanest laboratory version of Turing's idea. Every cell of a 192-wide grid holds two numbers: u, the feeder chemical, and v, the coral one. Each step, u turns into v wherever they meet, and the more v is already there the faster it grows, while both are washed away at a steady drip. And u spreads twice as fast as v. That speed mismatch is the entire trick: the fast feeder outruns the slow bloomer, so every lump of coral ends up ringed by the starvation it caused, and the even page breaks into spots on its own. The recipes in the side bar are points on John Pearson's 1993 map of this system: pairs of feed rate and wash rate with names like mitosis, coral and labyrinth. Switching one does not clear the page: the same chemicals simply reorganize under the new rules, spots melting into lanes or lanes dissolving into breathing rings. The grid wraps around its edges like a torus, so patterns leaving one side re-enter the other, and every random choice comes from one seeded generator: the same seed always grows the same coat.",
       play:
         "Paint on the canvas to press your own brush of seed chemical into the page, then watch the coat regrow around it. The side bar steers the chemistry. Recipe picks the regime: mitosis for splitting spots, pulses for solitons that breathe, coral for a slow reef, labyrinth for mazes, worms for restless lanes; speed sets how fast time flows; brush sets your painting width. Keyboard: space pauses, r resets to the five original seeds, 1–5 switch recipes.",
+    },
+  },
+  {
+    id: "06-chladni",
+    title: "Chladni Plate",
+    pitch: "A plate is made to sing and the sand on it runs to the quiet places: standing waves drawn in grains.",
+    concept: "In 1787 Ernst Chladni drew a violin bow across a metal plate covered with sand, and the sand jumped into curves. Where the plate shakes the sand is bounced away; where it stands still the sand collects. The curves are a picture of silence: the nodal lines of a standing wave.",
+    accent: "cobalt",
+    shot: shot06,
+    shotW: 1496,
+    shotH: 1124,
+    mount: () => import("./06-chladni/sketch.js").then((m) => m.mount),
+    about: {
+      seeing:
+        "A square plate with sand scattered evenly over it. Then the hum starts and the grains take off: each one slides toward the nearest quiet line and settles there, and in two seconds the scattered dust has become a drawing of dark curves. The lines are where the plate is not moving. Change the figure and the lines travel: the sand does not snap to the new pattern, it flows there, every grain following the ground as it shifts under it. Drag a finger across the plate and the line is wiped away, then heals.",
+      how:
+        "A standing wave on a square plate can be written as one short rule. For every point of the plate the rule takes two whole numbers, m and n, and returns how far the plate moves there: the product of two cosines along x and y, minus the same product with the two numbers swapped. Wherever that value crosses zero the plate is still, and those zero crossings are the curves the sand finds. In the sketch every grain reads the slope under it and steps downhill toward the nearest zero, with a little random tumble thrown in, the way real grains bounce on a vibrating plate; near the line the shaking fades, so the grain slows and comes to rest. Two hundred years ago this was a surprise on a brass plate. Here it is computed for every grain sixty times a second. The diagonal through the middle is always a line, because swapping the two numbers flips the sign of the rule. You hear nothing: the sketch is silent on purpose, the singing happens only in the numbers. Every tumble comes from one seeded generator, so the same seed scatters the same dust.",
+      play:
+        "Drag across the plate to stir the sand off its lines and watch it settle again. The side bar chooses the figure: the presets jump to four classic pairs, and the m and n sliders pick any pair from 1 to 8, with the sand flowing between figures as you move them. Sand sets how many grains are on the plate. Keyboard: space pauses, s scatters, r resets, 1 to 4 pick the presets.",
     },
   },
 ];
