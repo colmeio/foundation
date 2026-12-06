@@ -68,27 +68,10 @@ function queueHtml(v, current) {
     </section>`;
 }
 
-function budgetHtml(v) {
-  const t = (v.budget && v.budget.telemetry) || {};
-  const c = (v.budget && v.budget.caps) || {};
-  const lines = [];
-  if (t.window_pct_at_kickoff != null) {
-    lines.push(`<p class="now-note"><b>${esc(t.window_pct_at_kickoff)}%</b> of the weekly quota used${t.as_of ? `, dashboard read ${esc(head(t.as_of))}` : ""}</p>`);
-  }
-  if (t.credits_used || t.reset) {
-    lines.push(`<p class="now-note">${t.credits_used ? `${esc(t.credits_used)} credits` : ""}${t.credits_used && t.reset ? ", " : ""}${t.reset ? `window resets ${esc(head(t.reset))}` : ""}</p>`);
-  }
-  if (!lines.length) lines.push('<p class="now-note">no budget telemetry recorded</p>');
-  if (Object.keys(c).length) {
-    lines.push(`<p class="now-note">credit caps per tick: creator ${esc(c.creator)}, finisher ${esc(c.finisher)}, qa ${esc(c.qa)}</p>`);
-  }
-  return `<section class="now-block"><h2>budget</h2>${lines.join("")}</section>`;
-}
-
 export function render(el) {
   el.innerHTML = `
     <article class="page now">
-      <p class="page-kicker enter" style="--i:1">the live log <span class="wip-tag">work in progress</span></p>
+      <p class="page-kicker enter" style="--i:1">the live log</p>
       <h1 class="enter" style="--i:2">What the agent is doing now</h1>
       <p class="now-lede enter" style="--i:3">The loop's own log, newest first: the task in flight on top, the last fifteen ticks below it, the next task at the end. When the loop is quiet, this page says so, honestly.</p>
       <div class="now-strip enter" style="--i:4" id="now-strip"></div>
@@ -118,7 +101,7 @@ export function render(el) {
     strip.innerHTML = stripHtml(v);
     log.dataset.loop = word;
     log.innerHTML = logHtml(v);
-    meta.innerHTML = queueHtml(v, current) + budgetHtml(v);
+    meta.innerHTML = queueHtml(v, current);
     if (!first && sig !== prevSig) {
       for (const node of [strip, log, meta]) {
         node.classList.remove("now-tick");

@@ -213,7 +213,6 @@ const probeNow = (page) => page.evaluate(() => {
     queueRows: document.querySelectorAll(".now-queue li").length,
     queueCount: document.querySelector(".now-count")?.textContent || "",
     currentMarked: document.querySelectorAll('.now-queue li[data-current="true"]').length,
-    budgetPct: document.querySelector(".now-note b")?.textContent || "",
     emDash: /[—–]/.test(document.querySelector(".now").textContent),
     tickClass: log?.classList.contains("now-tick") || false,
     sr: document.querySelector("#now-sr")?.textContent || "",
@@ -262,7 +261,6 @@ const INK_FAINT = "rgb(107, 111, 142)";
   if (m.queueRows !== fixtureA.queue.filter((q) => q.status !== "done").length) fail("now-live", "queue rows " + m.queueRows);
   if (m.queueCount !== `${doneA} of ${fixtureA.queue.length} done`) fail("now-live", "queue count: " + m.queueCount);
   if (m.currentMarked !== 1) fail("now-live", "current queue mark " + m.currentMarked);
-  if (m.budgetPct !== String(snapshot.budget.telemetry.window_pct_at_kickoff) + "%") fail("now-live", "budget pct: " + m.budgetPct);
   if (m.headerState !== "running" || m.headerWord !== "running") fail("now-live", "dot: " + m.headerState + "/" + m.headerWord);
   if (m.day.length < 5) fail("now-live", "day missing: " + m.day);
   if (m.emDash) fail("now-live", "em-dash on the page");
