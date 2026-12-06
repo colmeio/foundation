@@ -1,22 +1,29 @@
 {
  "loop": "foundation",
  "status": "running",
- "ts": 1796516386,
+ "ts": 1796523042,
  "phase": "feedback",
  "last_tick": {
-  "ts": 1796516386,
+  "ts": 1796523042,
   "by": "finisher",
   "model": "glm-5.3-flash",
-  "summary": "23:59Z finisher: P8.2 shipped - budget card and WIP tag removed from #/now (PR #24, squash 94f4306..."
+  "summary": "P8.3 shipped - WIP pill off #/docs, .wip-tag CSS deleted site-wide (PR #25, squash 808b70d, run..."
  },
- "heartbeat": 1796516298,
+ "heartbeat": 1796523038,
  "log": [
   {
-   "ts": 1796516386,
-   "by": "finisher",
+   "ts": 1796523042,
+   "by": "creator",
    "model": "",
-   "text": "docs: remove the WIP tag from #/docs (feedback: \"- [ ] We can also remove the WIP tag from docs\")",
+   "text": "link every mention of Daniel or 'human' (referring to Daniel) to Daniel's portfolio (feedback: \"- [...",
    "status": "current"
+  },
+  {
+   "ts": 1796522400,
+   "by": "finisher",
+   "model": "glm-5.3-flash",
+   "text": "P8.3 shipped end-to-end - PR #25 (app/docs-wip-trim, squash 808b70d, deploy run 47596678270 success...",
+   "status": "done"
   },
   {
    "ts": 1796515200,
@@ -117,17 +124,10 @@
    "status": "done"
   },
   {
-   "ts": 1796464800,
-   "by": "creator",
-   "model": "glm-5.4",
-   "text": "SHIPPED P7.5 end-to-end, no handoff",
-   "status": "done"
-  },
-  {
    "ts": 0,
-   "by": "creator",
+   "by": "finisher",
    "model": "",
-   "text": "link every mention of Daniel or 'human' (referring to Daniel) to Daniel's portfolio (feedback: \"- [...",
+   "text": "epicycles: remove the Pentagram preset from the shape picker",
    "status": "next"
   }
  ],
@@ -138,10 +138,7 @@
   },
   {
    "id": "P8.3",
-   "status": "queued",
-   "tier": "sketch",
-   "lane": "finisher",
-   "item": "docs: remove the WIP tag from #/docs (feedback: \"- [ ] We can also remove the WIP tag from docs\")"
+   "status": "done"
   },
   {
    "id": "P7.8",
