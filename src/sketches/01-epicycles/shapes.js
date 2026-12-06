@@ -52,28 +52,6 @@ export const SHAPES = [
       }),
   },
   {
-    id: "star",
-    label: "Pentagram",
-    points: () => {
-      const v = [];
-      for (let k = 0; k < 5; k++) {
-        const a = -Math.PI / 2 + (k * TAU) / 5;
-        v.push({ x: Math.cos(a), y: Math.sin(a) });
-      }
-      const order = [0, 2, 4, 1, 3];
-      const pts = [];
-      for (let i = 0; i < 5; i++) {
-        const a = v[order[i]];
-        const b = v[order[(i + 1) % 5]];
-        for (let j = 0; j < 80; j++) {
-          const u = j / 80;
-          pts.push({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
-        }
-      }
-      return normalize(pts);
-    },
-  },
-  {
     id: "trefoil",
     label: "Trefoil",
     points: () =>
