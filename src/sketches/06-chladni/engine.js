@@ -1,6 +1,6 @@
 const PI = Math.PI;
 
-export function mulberry32(seed) {
+function mulberry32(seed) {
   let a = seed >>> 0;
   return function () {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -21,20 +21,20 @@ export const PRESETS = [
 export const MODE_MAX = 8;
 export const GRAINS_MIN = 2000;
 export const GRAINS_MAX = 12000;
-export const SPEED = 0.42;
-export const NEAR = 0.1;
-export const AMBIENT = 0.05;
+const SPEED = 0.42;
+const NEAR = 0.1;
+const AMBIENT = 0.05;
 export const ENTRANCE = 2.2;
 export const WAKE_SPAN = 1.1;
 export const WAKE_RAMP = 0.35;
 export const QUIET = 0.03;
-export const MODE_EASE = 6;
-export const SLIDE = 0.25;
-export const SLIDE_MIN = 0.15;
-export const SLIDE_MAX = 0.5;
-export const LIFT = 0.3;
-export const FLIGHT = 0.5;
-export const FLIGHT_EASE = 0.12;
+const MODE_EASE = 6;
+const SLIDE = 0.25;
+const SLIDE_MIN = 0.15;
+const SLIDE_MAX = 0.5;
+const LIFT = 0.3;
+const FLIGHT = 0.5;
+const FLIGHT_EASE = 0.12;
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
@@ -72,8 +72,8 @@ export function makeWorld(seed, opts = {}) {
     nt: opts.n ?? DEFAULTS.n,
     age: 0,
     jitter: 1,
-    step: 0,
     quiet: 0,
+    airborne: 0,
   };
   w.x = new Float32Array(w.count);
   w.y = new Float32Array(w.count);
@@ -107,7 +107,7 @@ export function setMode(w, m, n) {
   lift(w, LIFT);
 }
 
-export function lift(w, radius) {
+function lift(w, radius) {
   for (let i = 0; i < w.count; i++) {
     const th = w.rng() * 2 * PI;
     const r = radius * Math.sqrt(w.rng());
@@ -212,7 +212,7 @@ export function step(w, dt, still = false) {
     gradientInto(g, px, py, m, n);
     const gl = Math.hypot(g[0], g[1]);
     const near = Math.abs(a) < QUIET;
-    if (!near && Math.abs(a) > 2 * QUIET) spread[i] = 0;
+    if (Math.abs(a) > 2 * QUIET) spread[i] = 0;
     if (near && !spread[i] && gl > 1e-6) {
       spread[i] = 1;
       slide[i] = SLIDE_MIN + (SLIDE_MAX - SLIDE_MIN) * rng();
@@ -244,7 +244,6 @@ export function step(w, dt, still = false) {
     if (x[i] !== nx || y[i] !== ny) dir[i] = -dir[i];
     if (near) quiet++;
   }
-  w.step++;
   w.quiet = quiet / w.count;
   w.airborne = airborne / w.count;
   return w.quiet;
@@ -256,12 +255,4 @@ export function settle(w, steps = 420, dt = 1 / 60) {
   w.n = w.nt;
   w.fly.fill(0);
   for (let i = 0; i < steps; i++) step(w, dt, true);
-}
-
-export function modeLabel(w) {
-  return `${Math.round(w.mt)}, ${Math.round(w.nt)}`;
-}
-
-export function quietPct(w) {
-  return Math.round(w.quiet * 100);
 }

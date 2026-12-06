@@ -1,4 +1,4 @@
-import { amplitude, gradientInto, makeWorld, step, settle, scatterAll, setGrains, setMode, stir, PRESETS, QUIET, MODE_MAX, WAKE_SPAN, WAKE_RAMP } from "../src/sketches/06-chladni/engine.js";
+import { amplitude, gradientInto, makeWorld, step, settle, scatterAll, setGrains, setMode, stir, PRESETS, QUIET, MODE_MAX, WAKE_SPAN, WAKE_RAMP, ENTRANCE } from "../src/sketches/06-chladni/engine.js";
 
 let pass = 0;
 let fail = 0;
@@ -192,7 +192,7 @@ for (let i = 0; i < wf.count; i++) {
 ok("the hum wakes the plate from the centre outward", coreMax < rimMin, `core max ${coreMax.toFixed(3)} < rim min ${rimMin.toFixed(3)}`);
 let wakeMax = 0;
 for (let i = 0; i < wf.count; i++) wakeMax = Math.max(wakeMax, wf.wake[i]);
-ok("every grain is awake before the entrance ends", wakeMax < 2.2 - WAKE_RAMP, `latest wake ${wakeMax.toFixed(3)} s`);
+ok("every grain is awake before the entrance ends", wakeMax < ENTRANCE - WAKE_RAMP, `latest wake ${wakeMax.toFixed(3)} s`);
 const x0 = wf.x.slice();
 const y0 = wf.y.slice();
 for (let s = 0; s < 24; s++) step(wf, 1 / 60, true);
@@ -214,7 +214,7 @@ for (let s = 0; s < 30; s++) step(wg, 1 / 60, true);
 const qEarly = wg.quiet;
 for (let s = 0; s < 150; s++) step(wg, 1 / 60, true);
 ok("the entrance is choreographed: few grains are quiet at half a second, most by three", qEarly < 0.35 && wg.quiet > 0.9, `${(qEarly * 100).toFixed(1)}% -> ${(wg.quiet * 100).toFixed(1)}%`);
-ok("wake span is a positive fraction of the entrance", WAKE_SPAN > 0 && WAKE_SPAN < 2.2);
+ok("wake span is a positive fraction of the entrance", WAKE_SPAN > 0 && WAKE_SPAN < ENTRANCE);
 
 const ws = makeWorld(51, { m: 1, n: 3 });
 settle(ws);

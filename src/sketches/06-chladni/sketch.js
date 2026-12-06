@@ -55,6 +55,7 @@ export function mount(root) {
   let last = null;
   let lastHud = 0;
   let fps = 60;
+  let dirty = true;
 
   function syncPause() {
     pauseBtn.textContent = params.paused ? "play" : "pause";
@@ -82,12 +83,14 @@ export function mount(root) {
     setMode(world, m, n);
     syncPresets();
     if (params.reduced) settle(world);
+    dirty = true;
     hud();
   }
 
   function scatter() {
     scatterAll(world);
     if (params.reduced) settle(world);
+    dirty = true;
     hud();
   }
 
@@ -106,7 +109,10 @@ export function mount(root) {
     if (dt > 0) fps = fps * 0.9 + (1 / dt) * 0.1;
     last = ts;
     if (!params.paused) step(world, dt);
-    scene.render(world);
+    if (!params.paused || dirty) {
+      scene.render(world);
+      dirty = false;
+    }
     if (ts - lastHud > 250) {
       lastHud = ts;
       hud();
@@ -119,6 +125,7 @@ export function mount(root) {
     if (p.u < -0.05 || p.u > 1.05 || p.v < -0.05 || p.v > 1.05) return;
     stir(world, Math.min(1, Math.max(0, p.u)), Math.min(1, Math.max(0, p.v)), 0.09);
     if (params.reduced) settle(world);
+    dirty = true;
   }
 
   canvas.addEventListener("pointerdown", (e) => {
@@ -136,11 +143,13 @@ export function mount(root) {
     grainsIn.value = c;
     grainsOut.textContent = c.toLocaleString("en-US");
     if (params.reduced) settle(world);
+    dirty = true;
     hud();
   });
 
   pauseBtn.addEventListener("click", (e) => {
     params.paused = !params.paused;
+    dirty = true;
     syncPause();
     if (e.detail > 0) e.currentTarget.blur();
   });
@@ -162,6 +171,7 @@ export function mount(root) {
     if (e.code === "Space") {
       e.preventDefault();
       params.paused = !params.paused;
+      dirty = true;
       syncPause();
       return;
     }

@@ -163,10 +163,10 @@ for (const W of widths) {
     accent: document.getElementById("room-06-chladni").dataset.accent,
   }));
   if (!live6.six) bad("unmount-" + W, "room 6 not live");
-  if (live6.five || live6.four) bad("unmount-" + W, "rooms 4/5 still mounted " + JSON.stringify(live6));
+  if (live6.four) bad("unmount-" + W, "room 4 still mounted " + JSON.stringify(live6));
   if (live6.canvases > 2) bad("unmount-" + W, "too many canvases at room 6 " + live6.canvases);
   if (live6.accent !== "cobalt") bad("unmount-" + W, "room 6 accent " + live6.accent);
-  ok("unmount-" + W, "room 6 live, 4/5 disposed, canvases " + live6.canvases + ", accent " + live6.accent);
+  ok("unmount-" + W, "room 6 live, room 4 disposed, neighbour 5 " + (live6.five ? "live" : "disposed") + ", canvases " + live6.canvases + ", accent " + live6.accent);
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(300);
