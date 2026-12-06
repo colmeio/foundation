@@ -244,19 +244,6 @@
   margin-top: 2px;
 }
 
-.now-note {
-  font-size: 14px;
-  color: var(--ink-soft);
-  line-height: 1.5;
-  margin: 0 0 9px;
-}
-
-.now-note b {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--ink);
-}
-
 .now-source {
   margin-top: 32px;
   font-size: 14px;

@@ -75,7 +75,7 @@ for (const W of widths) {
   check(`home-${W} no em-dash in chrome`, !r.emDashInChrome);
   check(`home-${W} zero console errors`, errors.length === 0, errors.join(" | "));
 
-  for (const [hash, name, wantWip] of [["#/docs", "docs", 1], ["#/now", "now", 1], ["#/sketch/01-epicycles", "sketch", 0]]) {
+  for (const [hash, name, wantWip] of [["#/docs", "docs", 1], ["#/now", "now", 0], ["#/sketch/01-epicycles", "sketch", 0]]) {
     const errs = [];
     page.removeAllListeners("console");
     page.removeAllListeners("pageerror");
