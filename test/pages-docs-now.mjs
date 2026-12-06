@@ -241,12 +241,27 @@ const probeNow = (page) => page.evaluate(() => {
       const a = document.querySelector(".app-footer .foot-human");
       return a ? a.getAttribute("href") + "|" + a.textContent : "missing";
     })(),
+    source: (() => {
+      const src = document.querySelector(".now-source");
+      const block = document.querySelector(".now-block");
+      if (!src || !block) return null;
+      const cs = getComputedStyle(src);
+      return {
+        gap: +(src.getBoundingClientRect().top - block.getBoundingClientRect().bottom).toFixed(1),
+        marginTop: cs.marginTop,
+        fontSize: cs.fontSize,
+        color: cs.color,
+        links: src.querySelectorAll("a").length,
+        linkColor: getComputedStyle(src.querySelector("a")).color,
+      };
+    })(),
   };
 });
 const MOSS = "rgb(60, 201, 106)";
 const EMBER = "rgb(255, 111, 28)";
 const INK = "rgb(27, 29, 48)";
 const INK_FAINT = "rgb(107, 111, 142)";
+const INK_SOFT = "rgb(71, 75, 102)";
 
 
 {
@@ -297,6 +312,9 @@ const INK_FAINT = "rgb(107, 111, 142)";
   if (m.unlinkedHuman.length) fail("now-live", "unlinked Daniel on the page: " + m.unlinkedHuman.join(" ; "));
   if (!m.humanLinkStyle || m.humanLinkStyle.deco !== "underline" || m.humanLinkStyle.color !== m.humanLinkStyle.parentColor || !/mono/i.test(m.humanLinkStyle.mono)) fail("now-live", "human link style: " + JSON.stringify(m.humanLinkStyle));
   if (m.footerHuman !== "https://colmeio.github.io/|a human") fail("now-live", "footer human link: " + m.footerHuman);
+  if (!m.source || m.source.marginTop !== "48px" || m.source.fontSize !== "14px" || m.source.color !== INK_FAINT || m.source.gap < 44)
+    fail("now-live", "footnote under the queue: " + JSON.stringify(m.source));
+  if (m.source && (m.source.links !== 3 || m.source.linkColor !== INK_SOFT)) fail("now-live", "footnote links: " + JSON.stringify(m.source));
   if (m.consoleErrors !== "none") fail("now-live", "console: " + errors.join(" | "));
   report["now-live"] = m;
   await page.screenshot({ path: outDir + "/now-390.png", fullPage: true });
@@ -397,9 +415,12 @@ for (const W of [320, 1440]) {
   if (m.timeXs.length !== 1 || m.textXs.length !== 1) fail(key, "columns misaligned: " + m.timeXs + " / " + m.textXs);
   if (m.dotTimeGap > 6) fail(key, "dot/time gap " + m.dotTimeGap);
   if (W === 320 && m.textBelowTime !== true) fail(key, "320: text should wrap under the head");
-  if (W === 1440 && m.textSameLine !== true) fail(key, "1440: text should share the head line");
+  if (W === 1440 && m.textSameLine !== true) fail(key, "text should share the head line");
+  const wantTop = W === 320 ? "48px" : "32px";
+  const wantGap = W === 320 ? 44 : 31;
+  if (!m.source || m.source.marginTop !== wantTop || m.source.gap < wantGap) fail(key, "footnote under the queue: " + JSON.stringify(m.source));
   if (m.consoleErrors !== "none") fail(key, "console: " + errors.join(" | "));
-  report[key] = { vp: m.vp, rows: m.rows, timeX: m.timeXs, textX: m.textXs, dotTimeGap: m.dotTimeGap, textSameLine: m.textSameLine, textBelowTime: m.textBelowTime };
+  report[key] = { vp: m.vp, rows: m.rows, timeX: m.timeXs, textX: m.textXs, dotTimeGap: m.dotTimeGap, textSameLine: m.textSameLine, textBelowTime: m.textBelowTime, source: m.source };
   await page.screenshot({ path: outDir + "/now-" + W + ".png", fullPage: W === 1440 });
   await page.close();
 }
@@ -416,8 +437,9 @@ for (const W of [320, 1440]) {
   if (parseFloat(m.dotDuration) > 0.001) fail("now-reduced", "blink not reduced: " + m.dotDuration);
   if (parseFloat(m.logDuration) > 0.001) fail("now-reduced", "entrance not reduced: " + m.logDuration);
   if (m.dotBg !== MOSS || m.loopState !== "running") fail("now-reduced", "dot should stay solid moss: " + m.dotBg);
+  if (!m.source || m.source.gap < 44) fail("now-reduced", "footnote gap at rest: " + JSON.stringify(m.source));
   if (errors.length) fail("now-reduced", "console: " + errors.join(" | "));
-  report["now-reduced"] = { dotDuration: m.dotDuration, logDuration: m.logDuration, dotBg: m.dotBg };
+  report["now-reduced"] = { dotDuration: m.dotDuration, logDuration: m.logDuration, dotBg: m.dotBg, source: m.source };
   await page.close();
 }
 
